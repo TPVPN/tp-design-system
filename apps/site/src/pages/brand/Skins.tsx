@@ -189,7 +189,7 @@ export default function SkinsPage() {
         <div className="two">
           <div>
             <h3 className="cap-title">按日程自动换</h3>
-            <p className="cap">官网可以照上面的日程自己换，两个节日之间穿常设。</p>
+            <p className="cap">官网照上面的日程自己换。一个节日过完，第二天就换下一个。</p>
           </div>
           <div>
             <h3 className="cap-title">手动指定</h3>
