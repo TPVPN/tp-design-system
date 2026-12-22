@@ -161,7 +161,7 @@ export default function MotionPage() {
           }
         >
           {RECIPES.map((r) => (
-            <tr key={r.scene} className="transition-colors hover:bg-bg-surface-hover">
+            <tr key={r.scene}>
               <td className="font-medium text-fg-primary">{r.scene}</td>
               <td className="font-mono text-[12px] text-fg-secondary">{r.props}</td>
               <td className="font-mono text-[12px] whitespace-nowrap text-fg-secondary tnum">{r.duration}</td>

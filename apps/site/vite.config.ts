@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -27,9 +29,30 @@ function workspaceAtAlias(): Plugin {
   };
 }
 
-export default defineConfig({
+/** `vite preview` serves pages like the host does: clean URLs, and status 404 with 404.html for anything else. */
+function previewPages(): Plugin {
+  const dist = fileURLToPath(new URL('./dist', import.meta.url));
+  return {
+    name: 'tpvpn:preview-pages',
+    configurePreviewServer(server) {
+      return () => {
+        server.middlewares.use((req, res) => {
+          const route = decodeURIComponent(((req as { originalUrl?: string }).originalUrl ?? req.url ?? '/').split(/[?#]/)[0]!).replace(/\/$/, '');
+          const file = path.join(dist, route === '' ? 'index.html' : `${route}.html`);
+          const found = file.startsWith(dist) && existsSync(file);
+          res.statusCode = found ? 200 : 404;
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(readFileSync(found ? file : path.join(dist, '404.html')));
+        });
+      };
+    },
+  };
+}
+
+export default defineConfig(({ isSsrBuild, isPreview }) => ({
+  appType: isPreview ? 'mpa' : 'spa',
   base: process.env.BASE_PATH ?? '/',
-  plugins: [workspaceAtAlias(), react(), tailwindcss()],
+  plugins: [workspaceAtAlias(), react(), tailwindcss(), previewPages()],
   resolve: {
     dedupe: ['react', 'react-dom', 'react-router', 'motion', 'radix-ui'],
   },
@@ -41,9 +64,12 @@ export default defineConfig({
   preview: { port: 5181 },
   build: {
     target: 'es2022',
+    // scripts/prerender.mjs links each page's own chunk and styles from the manifest
+    manifest: !isSsrBuild,
+    copyPublicDir: !isSsrBuild,
     sourcemap: false,
     chunkSizeWarningLimit: 900,
-    rollupOptions: {
+    rollupOptions: isSsrBuild ? undefined : {
       output: {
         manualChunks(id) {
           // shiki core/engine/theme share one lazy chunk; each grammar stays its own on-demand chunk
@@ -56,4 +82,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

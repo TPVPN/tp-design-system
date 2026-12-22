@@ -1,6 +1,6 @@
 # 规范文档索引 / Documentation Index
 
-本目录是 TP VPN Design System 的**书面规范**，与文档站页面一一对应。所有数值来自 [`BRIEF.md`](BRIEF.md)（唯一事实来源）；若本目录任何文件与 BRIEF 冲突，以 BRIEF 为准并回写修正。
+本目录是 TP VPN Design System 的**书面规范**，与文档站页面一一对应。2.0 起分两套：官网、海报、社媒等公开视觉以 [16](16-press-visual.md) 为准；App 与后台界面以 [`BRIEF.md`](BRIEF.md) 和 01–11 为准。
 
 | # | 文件 | 主题 | 站点路由 |
 |---|---|---|---|
@@ -19,6 +19,8 @@
 | 12 | [12-voice-and-i18n.md](12-voice-and-i18n.md) | 语调、可宣称能力表、五语言 UI 文案对照 | `/brand/voice` |
 | 13 | [13-platform-integration.md](13-platform-integration.md) | Web / Flutter / iOS / Android / Figma 接入步骤与代码 | `/platforms` |
 | 14 | [14-governance.md](14-governance.md) | 版本、贡献流程、token 变更评审、废弃策略 | `/changelog` |
+| 15 | [15-visual-refresh.md](15-visual-refresh.md) | 2026-09 的界面升级记录 | — |
+| 16 | [16-press-visual.md](16-press-visual.md) | **2.0 主视觉**：网点画面、色彩、字体、版面 | `/brand/*` |
 | — | [STATUS.md](STATUS.md) | 项目状态：集成核查、通过的命令、占位页面、与 BRIEF 的偏差 | — |
 
 ## 写作约定 / Conventions

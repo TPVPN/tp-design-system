@@ -1,16 +1,27 @@
-import type { VariantProps } from 'class-variance-authority';
+import type { ComponentProps } from 'react';
 import { Link, type LinkProps } from 'react-router';
-import { buttonVariants } from '@tpvpn/ui/components/ui/button';
 import { cn } from '@/lib/cn';
 
-export type ButtonLinkProps = LinkProps & VariantProps<typeof buttonVariants>;
-
-/**
- * React Router <Link> that looks exactly like the kit's <Button> (same cva variants),
- * for in-app navigation CTAs. For external URLs use `<a className={buttonVariants({...})}>`.
- */
-export function ButtonLink({ variant = 'primary', size = 'md', pill = false, className, ...props }: ButtonLinkProps) {
-  return <Link className={cn(buttonVariants({ variant, size, pill }), className)} {...props} />;
+interface Look {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
 }
 
-export { buttonVariants };
+/** Classes of the site's own button (site.css `.btn`): ink on white, brand blue on hover. */
+export const buttonVariants = ({ variant = 'primary', size = 'md' }: Look = {}): string => `btn btn-${variant} btn-${size}`;
+
+/** In-app navigation as a button. */
+export function ButtonLink({ variant, size, className, ...props }: LinkProps & Look) {
+  return <Link className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+}
+
+/** Download or external link as a button. */
+export function ButtonAnchor({ variant, size, className, children, ...props }: ComponentProps<'a'> & Look) {
+  return (
+    <a className={cn(buttonVariants({ variant, size }), className)} {...props}>
+      {children}
+    </a>
+  );
+}
+
+export type ButtonLinkProps = ComponentProps<typeof ButtonLink>;

@@ -1,9 +1,13 @@
-/* Fonts first (self-hosted variable fonts via @fontsource) */
+/* Fonts. Inter only sets the App and console previews; the site itself uses TP Display, TP Text and Allo (site.css). */
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/noto-sans-devanagari';
+@import './assets/fonts/display.css';
+@import './assets/fonts/misans/text.css';
 
 /* The UI kit brings Tailwind + the TP token theme (+ shadcn variable mapping) */
 @import '@tpvpn/ui/styles.css';
+/* The look of this site: printed pictures, flat plates, ink rules (docs/16-press-visual.md) */
+@import './site.css';
 /* Scan the kit's sources so its utility classes are generated for this app too */
 @source '../../../packages/ui/src';
 
@@ -13,20 +17,15 @@
 @theme {
   --animate-page-in: page-in var(--duration-moderate, 300ms) var(--ease-decelerate, cubic-bezier(0, 0, 0.2, 1)) both;
   --animate-fade-in: fade-in var(--duration-quick, 150ms) ease-out both;
-  --animate-glow-breathe: glow-breathe 7s ease-in-out infinite;
 }
 
 @keyframes page-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-@keyframes glow-breathe {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50% { opacity: 0.9; transform: scale(1.04); }
 }
 
 /* ------------------------------------------------------------------ */
@@ -44,7 +43,7 @@
   }
   body {
     min-height: 100dvh;
-    background: var(--color-bg-canvas, #fafbff);
+    background: #fff;
     color: var(--color-fg-primary, #0f172a);
     font-family: var(--font-sans);
     font-feature-settings: 'cv11', 'ss01';
@@ -54,7 +53,7 @@
   }
   :lang(hi) { font-family: var(--font-devanagari, var(--font-sans)); }
   :lang(zh-HK), :lang(zh-Hant) { font-family: var(--font-sans-hk, var(--font-sans)); }
-  ::selection { background: rgb(22 119 255 / 0.18); }
+  ::selection { background: #ffd84d; color: #0b0820; }
   h1, h2, h3 { text-wrap: balance; }
   :focus-visible {
     outline: 2px solid var(--color-blue-500, #1677ff);
@@ -78,45 +77,10 @@
 /* Article-width breakpoints, independent of the navigation rails. */
 .doc-content { container-type: inline-size; }
 .doc-content :where(p, li) { overflow-wrap: anywhere; }
-.doc-title {
-  font-size: clamp(2rem, 5cqi, 3rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-  overflow-wrap: anywhere;
-}
-.doc-title:lang(zh) { letter-spacing: 0; }
-.doc-page-header { position: relative; }
-.doc-page-header::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 40px;
-  height: 2px;
-  background: var(--color-blue-500);
-}
 
 /* ------------------------------------------------------------------ */
 /* Utilities                                                           */
 /* ------------------------------------------------------------------ */
-/* Hero backdrop: the token canvas glow (blue → cyan radial) … */
-@utility hero-glow {
-  background-image: var(
-    --gradient-canvas-glow,
-    radial-gradient(60% 50% at 50% 0%, rgb(22 119 255 / 0.1) 0%, rgb(0 198 255 / 0.04) 45%, rgb(250 251 255 / 0) 100%)
-  );
-}
-/* … plus a faint 24px grid that fades out towards the edges */
-@utility hero-grid {
-  background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 15%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 15%, transparent 100%);
-}
 @utility bg-checker {
   background-color: #fff;
   background-image:

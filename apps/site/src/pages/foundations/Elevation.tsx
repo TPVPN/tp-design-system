@@ -77,7 +77,7 @@ export default function ElevationPage() {
         eyebrow="基础 · Foundations"
         title="阴影层级"
         en="Elevation"
-        description="Light only，阴影是唯一的层级手段。环境光为蓝灰 rgb(15 23 42)，绝不用纯黑；五级阴影配合 slate-200 描边，品牌 glow 只留给主操作与连接状态。"
+        description="界面里用阴影区分层级。官网和海报不用阴影。环境光为蓝灰 rgb(15 23 42)，绝不用纯黑；五级阴影配合 slate-200 描边，品牌 glow 只留给主操作与连接状态。"
       />
 
       <Section id="levels" title="五级阴影" en="Levels" description="一个屏幕最多两个层级同时出现（例如卡片 level-1 + 浮层 level-3）。">

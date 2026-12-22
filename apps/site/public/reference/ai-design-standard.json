@@ -1,17 +1,718 @@
 {
-  "brand": "TP VPN",
-  "revision": "2026-09-04-mobile-social",
-  "mode": "light-only",
-  "immutable": { "primary": "#1677FF", "logo": "/brand/logo/svg/tp-vpn-logo-horizontal.svg", "logoRule": "Use official SVG unchanged; never ask a generator to draw the logo." },
-  "palette": { "canvas": "#FAFBFF", "surface": "#FFFFFF", "text": "#0F172A", "secondaryText": "#475569", "primary": "#1677FF", "smallTextLink": "#0759C8", "ratio": "75% white or near-white, 15–20% primary blue, remaining cool neutrals" },
-  "typography": { "socialEnglish": "Inter", "socialChinese": ["PingFang SC", "Noto Sans SC"], "iOS": "System SF and system CJK fallback; Dynamic Type", "android": "System Roboto and system CJK fallback; sp", "headline": "1–2 lines; Chinese 8–16 characters or English 3–7 words; one primary language per asset" },
-  "composition": { "subjects": 1, "landscapeArtZone": "right 50%", "landscapeTextZone": "left 45%", "generatedSafeMargin": "8%", "layoutSafeMargin": "6% minimum", "storyTopBottomSafeZone": "12% internal recommendation; verify target platform preview", "ctaMaximum": 1 },
-  "materials": ["matte white ceramic", "frosted glass", "soft daylight", "subtle contact shadows"],
-  "avoid": ["dark backgrounds", "neon", "purple-pink gradients", "chrome", "busy decorative particles", "AI-generated text or logo", "fake product UI", "unverified speed or coverage claims", "absolute security or anonymity claims", "free or guest mode"],
-  "workflow": ["read this file", "choose one theme", "generate text-free art with recorded prompt", "overlay official SVG and editable type", "recompose for each ratio", "review mobile readability and factual claims", "export source and finished asset"],
-  "internalFormats": { "landscape": [1200, 800], "square": [1080, 1080], "portrait": [1080, 1350], "story": [1080, 1920] },
-  "mobile": { "iOSTargetPt": 44, "androidTargetDp": 48, "contentMargin": "16 compact; 20–24 standard", "icons": "Lucide for Web sketches; SF Symbols on iOS and Material Symbols on Android with matching meaning", "states": ["disconnected", "connecting", "connected", "error"], "motion": "120ms press, 180ms content transition, native sheet; no perpetual decorative loops", "reducedMotion": "remove rotation, scale and translation; preserve state text and actions" },
-  "assets": { "themes": ["connection", "global", "protection", "flow"], "images": "/reference/social/{theme}.png", "editableLandscapeTemplates": "/reference/social/{theme}.svg", "prompts": "/reference/social/prompts.json", "guide": "/reference/AI-DESIGN-GUIDE.md" },
-  "acceptance": ["official logo unchanged", "primary blue unchanged", "light background", "one focal subject", "no accidental text", "no headline overflow", "text contrast at least 4.5:1", "correct target ratio and safe area", "no unsupported claims", "source art and prompt retained"],
-  "scope": "Design references and Web interaction demos; not proof of native build, VPN connection or security capabilities."
+  "name": "TP brand standard for designers and AI agents",
+  "version": "2.0.0",
+  "updated": "2026-12-22",
+  "language": "zh-CN",
+  "scope": {
+    "applies_to": [
+      "website",
+      "posters",
+      "social",
+      "WeChat",
+      "video",
+      "print"
+    ],
+    "not_for": "App and admin UI. Those use the design tokens at https://brand.tpvpn.com/platforms"
+  },
+  "names": {
+    "product_zh": "TP 加速器",
+    "product_other_languages": "TP VPN",
+    "short": "TP",
+    "url": "tpvpn.com"
+  },
+  "slogan": {
+    "zh-CN": [
+      "隔山海",
+      "不隔网"
+    ],
+    "zh-HK": [
+      "隔山海",
+      "不隔網"
+    ],
+    "en": [
+      "Oceans away,",
+      "still connected."
+    ],
+    "es": [
+      "Lejos en el mapa,",
+      "cerca en la red."
+    ],
+    "hi": [
+      "समुद्र पार भी",
+      "कनेक्टेड रहें"
+    ],
+    "rule": "One slogan per piece. During a season use the seasonal slogan instead."
+  },
+  "logo": {
+    "file": "https://brand.tpvpn.com/brand/logo/svg/tp-vpn-logo-mark.svg",
+    "color": "#1677FF",
+    "never": [
+      "redraw",
+      "recolour",
+      "generate with an image model",
+      "shadow, outline, gradient, rotation",
+      "combine with the swallow or seasonal objects"
+    ],
+    "on_pictures": {
+      "tile": "#FFFFFF, opaque",
+      "radius": "0.42 x mark height",
+      "padding": "0.24 x mark height; 0.42 on the right",
+      "text": "TP 加速器 in MiSans 600, 0.58 x mark height, #0B0820",
+      "position": "top left",
+      "count": 1
+    }
+  },
+  "picture": {
+    "idea": "A river landscape of karst mountains printed in square dots. One surreal object stands in the river. A small pixel swallow flies by.",
+    "print": {
+      "method": "Bayer 8x8 ordered dithering",
+      "shape": "square dots on one grid",
+      "inks": "flat colours from the plate only",
+      "blend": "dots mix two neighbouring inks of the same band, never two bands"
+    },
+    "bands": {
+      "sky": "2-6 inks",
+      "moon": "2-6 inks",
+      "land": "2-6 inks",
+      "sea": "2-6 inks",
+      "obj": "2-6 inks"
+    },
+    "composition": [
+      "one main object per screen",
+      "title above or left of the object, never over its face",
+      "portrait and landscape are composed separately",
+      "particles sparse, in three sizes",
+      "same landscape and same swallow in every season"
+    ],
+    "scaling": "whole multiples only, nearest neighbour (image-rendering: pixelated)",
+    "never": [
+      "smooth gradients, blur, glow, glass, drop shadows",
+      "photographs and 3D renders without the dot print",
+      "real people",
+      "real landmarks as trademarks, third-party characters, official emblems",
+      "app logos inside a picture",
+      "dense repeating holes or bumps",
+      "text drawn by an image model"
+    ]
+  },
+  "colour": {
+    "brand_blue": "#1677FF",
+    "link": "#0B57DC",
+    "ink": "#0B0820",
+    "ink_soft": "#45415A",
+    "ink_muted": "#5D5A70",
+    "paper": "#FFFFFF",
+    "ice": "#F1EEF9",
+    "line": "#D9D5E6",
+    "flat_plates": {
+      "dawn": "#ffd3df",
+      "night": "#c9d0ff",
+      "network": "#bfe0ff",
+      "route": "#ffc24d",
+      "tunnel": "#d3c4ff",
+      "stele": "#ffc6d5",
+      "devices": "#ffd84d",
+      "moons": "#a8ecd0",
+      "china": "#ffb347",
+      "ai": "#e2d1ff",
+      "game": "#c3f59a",
+      "bridge": "#ffd84d",
+      "lighthouse": "#cdd3ff",
+      "frame": "#b8f2d6",
+      "relief": "#ffd3df"
+    },
+    "press_plates": {
+      "dawn": {
+        "sky": [
+          "#cfe6ff",
+          "#ffffff",
+          "#ffe1ea",
+          "#ffa9c0",
+          "#ff7d9c"
+        ],
+        "moon": [
+          "#ffe27a",
+          "#ffc21a"
+        ],
+        "land": [
+          "#ffe9ee",
+          "#bdefd9",
+          "#1db48c",
+          "#1677ff",
+          "#0a2aa0"
+        ],
+        "sea": [
+          "#fff4f7",
+          "#ffb9cc",
+          "#5ba8ff",
+          "#1677ff",
+          "#1677ff"
+        ],
+        "obj": [
+          "#ffffff",
+          "#ff4326"
+        ],
+        "title": "#ff4326"
+      },
+      "night": {
+        "sky": [
+          "#0a0f45",
+          "#1626a0",
+          "#2f55f5",
+          "#7fb2ff",
+          "#ffc9da"
+        ],
+        "moon": [
+          "#fff7cf",
+          "#ffd84d"
+        ],
+        "land": [
+          "#5d8cff",
+          "#2a49e0",
+          "#1424a0",
+          "#0b1360",
+          "#070a33"
+        ],
+        "sea": [
+          "#ffe9a8",
+          "#6e9bff",
+          "#2236d0",
+          "#101a7c",
+          "#0a0f45"
+        ],
+        "obj": [
+          "#ffe27a",
+          "#ff7d9c",
+          "#3a1488"
+        ],
+        "title": "#ff5c7a"
+      },
+      "globe": {
+        "sky": [
+          "#1068e6",
+          "#1068e6",
+          "#3f90ff"
+        ],
+        "moon": [
+          "#ffffff",
+          "#ffffff"
+        ],
+        "land": [
+          "#0a2aa0",
+          "#0fa587",
+          "#7fe3a8",
+          "#ffe98a",
+          "#ffffff"
+        ],
+        "sea": [
+          "#0b3fc4",
+          "#1677ff",
+          "#3f90ff"
+        ],
+        "obj": [
+          "#ffd23a",
+          "#ffd23a"
+        ],
+        "title": "#ffffff"
+      },
+      "china": {
+        "sky": [
+          "#e5271e",
+          "#ff4a2b",
+          "#ff8240",
+          "#ffc24a",
+          "#ffe08a"
+        ],
+        "moon": [
+          "#fff6d6",
+          "#ffe9a0"
+        ],
+        "land": [
+          "#ffc24a",
+          "#ff7a3a",
+          "#d9201f",
+          "#8e0f2e",
+          "#4a0a2a"
+        ],
+        "sea": [
+          "#ffd978",
+          "#ff9a45",
+          "#e5271e",
+          "#9e1230",
+          "#6a0d2c"
+        ],
+        "obj": [
+          "#ffe9b0",
+          "#c2182a",
+          "#5a0a2a"
+        ],
+        "title": "#ffffff"
+      },
+      "ai": {
+        "sky": [
+          "#4a1fd6",
+          "#7343ff",
+          "#a987ff",
+          "#e3c8ff",
+          "#ffe3f3"
+        ],
+        "moon": [
+          "#ffffff",
+          "#ffd9f2"
+        ],
+        "land": [
+          "#e3c8ff",
+          "#a06cff",
+          "#5b2be0",
+          "#2c1192",
+          "#160a54"
+        ],
+        "sea": [
+          "#f3dcff",
+          "#b48cff",
+          "#5b2be0",
+          "#2c1192",
+          "#210d74"
+        ],
+        "obj": [
+          "#ffffff",
+          "#ff7bc4",
+          "#5b1fc0"
+        ],
+        "title": "#ffffff"
+      },
+      "game": {
+        "sky": [
+          "#007a63",
+          "#00a87e",
+          "#4fdba0",
+          "#c6f89a",
+          "#f6ffb8"
+        ],
+        "moon": [
+          "#ffffff",
+          "#fff27a"
+        ],
+        "land": [
+          "#c6f89a",
+          "#3ccb92",
+          "#008a6c",
+          "#00554f",
+          "#05302f"
+        ],
+        "sea": [
+          "#deffb0",
+          "#5fe0a6",
+          "#008a6c",
+          "#00554f",
+          "#05403e"
+        ],
+        "obj": [
+          "#fff27a",
+          "#ff5a3c",
+          "#7a1238"
+        ],
+        "title": "#ffffff"
+      },
+      "biz": {
+        "sky": [
+          "#0b55d9",
+          "#1677ff",
+          "#63b0ff",
+          "#c5e6ff",
+          "#fff3c4"
+        ],
+        "moon": [
+          "#ffe27a",
+          "#ffc21a"
+        ],
+        "land": [
+          "#ddf1ff",
+          "#7cc2ff",
+          "#1a6ff0",
+          "#0a37a8",
+          "#071e66"
+        ],
+        "sea": [
+          "#fff3c4",
+          "#8fd0ff",
+          "#1677ff",
+          "#0a37a8",
+          "#082b86"
+        ],
+        "obj": [
+          "#ffe27a",
+          "#ff9a1f",
+          "#a33a08"
+        ],
+        "title": "#ffffff"
+      },
+      "ember": {
+        "sky": [
+          "#ff5a1f",
+          "#ff7a2e",
+          "#ffa63d",
+          "#ffd75e",
+          "#fff0b0"
+        ],
+        "moon": [
+          "#fff6d6",
+          "#ffe9a0"
+        ],
+        "land": [
+          "#ffe08a",
+          "#ff9a45",
+          "#e0431f",
+          "#8a1240",
+          "#3a0838"
+        ],
+        "sea": [
+          "#fff0b0",
+          "#ffb04a",
+          "#ff6a28",
+          "#b0204a",
+          "#6a0f44"
+        ],
+        "obj": [
+          "#ffffff",
+          "#fff3b8",
+          "#1677ff",
+          "#0a2aa0"
+        ],
+        "title": "#ffffff"
+      },
+      "violet": {
+        "sky": [
+          "#0b0820",
+          "#1b0f5c",
+          "#3a1fb8",
+          "#7c4dff",
+          "#c9b2ff"
+        ],
+        "moon": [
+          "#ffffff",
+          "#ffd9f2"
+        ],
+        "land": [
+          "#7c4dff",
+          "#4522c8",
+          "#24107a",
+          "#130a48",
+          "#0b0820"
+        ],
+        "sea": [
+          "#c9b2ff",
+          "#7c4dff",
+          "#3a1fb8",
+          "#1b0f5c",
+          "#0b0820"
+        ],
+        "obj": [
+          "#ffffff",
+          "#ff7bc4",
+          "#7c4dff",
+          "#2c1192"
+        ],
+        "title": "#ffffff"
+      },
+      "rose": {
+        "sky": [
+          "#ffffff",
+          "#ffe6ee",
+          "#ffc6d5",
+          "#ff9db8",
+          "#ff7d9c"
+        ],
+        "moon": [
+          "#ffffff",
+          "#ffe9a0"
+        ],
+        "land": [
+          "#fff0f4",
+          "#ffb3c7",
+          "#e8557f",
+          "#a01350",
+          "#4a0530"
+        ],
+        "sea": [
+          "#fff6f8",
+          "#ffc6d5",
+          "#ff8fae",
+          "#d8456f",
+          "#a01350"
+        ],
+        "obj": [
+          "#ffffff",
+          "#ffb9cb",
+          "#c4285f",
+          "#36051e"
+        ],
+        "title": "#b80f4a"
+      },
+      "noon": {
+        "sky": [
+          "#ffc21a",
+          "#ffd23a",
+          "#ffe27a",
+          "#fff2be",
+          "#ffffff"
+        ],
+        "moon": [
+          "#ffffff",
+          "#fff2be"
+        ],
+        "land": [
+          "#fff2be",
+          "#8fe0c0",
+          "#12a57a",
+          "#0b57c8",
+          "#0a2a8c"
+        ],
+        "sea": [
+          "#ffffff",
+          "#bfe0ff",
+          "#5ba8ff",
+          "#1677ff",
+          "#0b4fd0"
+        ],
+        "obj": [
+          "#ffffff",
+          "#ff8fb8",
+          "#ff4326",
+          "#4a0a3a"
+        ],
+        "title": "#0b0820"
+      },
+      "tide": {
+        "sky": [
+          "#06363a",
+          "#0a5a5c",
+          "#0f8a84",
+          "#5fd0b8",
+          "#d8f7d8"
+        ],
+        "moon": [
+          "#fffbe0",
+          "#ffd84d",
+          "#0f8a84",
+          "#0a4a4e"
+        ],
+        "land": [
+          "#a8ecd0",
+          "#38b49c",
+          "#0c7a78",
+          "#074a50",
+          "#042a30"
+        ],
+        "sea": [
+          "#fff3b8",
+          "#8fe6cc",
+          "#1a9c90",
+          "#07666a",
+          "#064046"
+        ],
+        "obj": [
+          "#fffbe0",
+          "#ffd84d",
+          "#0a4a4e"
+        ],
+        "title": "#fff3b8"
+      },
+      "harbor": {
+        "sky": [
+          "#2a49e0",
+          "#5d7cff",
+          "#a9b8ff",
+          "#ffd3df",
+          "#ffb39a"
+        ],
+        "moon": [
+          "#fff6d6",
+          "#ffe08a"
+        ],
+        "land": [
+          "#ffd3df",
+          "#a9a4ff",
+          "#4a55e0",
+          "#1a2390",
+          "#0b1050"
+        ],
+        "sea": [
+          "#ffe08a",
+          "#ffb8c4",
+          "#8a93ff",
+          "#2f49d8",
+          "#14208c"
+        ],
+        "obj": [
+          "#ffffff",
+          "#ff5a3c",
+          "#8c0f3a"
+        ],
+        "title": "#ffffff"
+      },
+      "mint": {
+        "sky": [
+          "#ffffff",
+          "#e2fbef",
+          "#b8f2d6",
+          "#7fe0bc",
+          "#3ac49a"
+        ],
+        "moon": [
+          "#fff6c8",
+          "#ffe27a"
+        ],
+        "land": [
+          "#ecfdf4",
+          "#a8ecd0",
+          "#38b49c",
+          "#0c6e80",
+          "#083a5c"
+        ],
+        "sea": [
+          "#ffffff",
+          "#c6f6e2",
+          "#6fd8c0",
+          "#1c96a0",
+          "#0c5a78"
+        ],
+        "obj": [
+          "#ffffff",
+          "#5ba8ff",
+          "#1677ff",
+          "#0a2aa0"
+        ],
+        "title": "#0a4a5c"
+      }
+    },
+    "rules": [
+      "Dark and light pictures are both allowed",
+      "About five main colours per skin",
+      "Neighbouring screens change hue",
+      "Text on flat plates is ink #0B0820",
+      "Body text at least 4.5:1, titles of 24px or more at least 3:1 against the largest ink behind them",
+      "The blue of the logo and the swallow never changes with a season"
+    ]
+  },
+  "type": {
+    "title": {
+      "family": "WDXL Lubrifont SC",
+      "weight": 400,
+      "licence": "SIL OFL 1.1",
+      "min_size_px": 22
+    },
+    "text_zh": {
+      "family": "MiSans",
+      "weights": [
+        400,
+        600
+      ],
+      "licence": "Xiaomi MiSans licence"
+    },
+    "latin": {
+      "family": "Allo",
+      "licence": "SIL OFL 1.1"
+    },
+    "hindi": {
+      "family": "Noto Sans Devanagari",
+      "licence": "SIL OFL 1.1"
+    },
+    "title_rules": [
+      "at most 8 Chinese characters per line, at most 2 lines",
+      "break at the comma or by hand, never inside a word",
+      "seasonal slogan: 2 lines of 3 characters, no punctuation",
+      "no faux bold, outline, shadow or slant"
+    ]
+  },
+  "layout": {
+    "info_bar": {
+      "fill": "#FFFFFF",
+      "radius_px": 16,
+      "holds": "one title, one or two lines, QR code"
+    },
+    "rule": "3px solid #0B0820",
+    "card_radius_px": [
+      16,
+      24
+    ],
+    "no": [
+      "eyebrow labels above titles",
+      "gradient cards",
+      "remarks next to pictures"
+    ]
+  },
+  "motion": {
+    "one_verb_per_skin": {
+      "xmas": "fall",
+      "newyear": "bloom",
+      "spring": "surge",
+      "lantern": "rise",
+      "bloom": "drift",
+      "canton": "sail"
+    },
+    "rules": [
+      "slow, continuous, with weight",
+      "the picture is complete on the first frame",
+      "a still replaces motion when reduced motion is on"
+    ]
+  },
+  "copy": {
+    "voice": "Short statements in plain words. Facts only.",
+    "banned_zh": [
+      "赋能",
+      "极致",
+      "无缝",
+      "守护",
+      "一站式",
+      "全方位",
+      "生态",
+      "闭环",
+      "重新定义",
+      "最快",
+      "100%",
+      "永不",
+      "零延迟",
+      "绝对安全",
+      "军事级",
+      "完全匿名",
+      "致力于",
+      "不仅……更……"
+    ],
+    "never_claim": [
+      "speed figures or multiples",
+      "availability",
+      "access to a named platform, show or region",
+      "partnership without written permission",
+      "zero logs or full anonymity",
+      "a completed audit",
+      "desktop, router or TV versions"
+    ],
+    "dates": {
+      "poster": "12.24, 01.01, 04.15",
+      "lunar": "正月初一, 正月十五",
+      "english_spring": "Lunar New Year"
+    },
+    "audience": "people outside mainland China"
+  },
+  "ai_workflow": [
+    "Read this file and the prompts",
+    "Generate the picture only: no logo, no letters, no UI",
+    "Print the picture in the plate's inks with ordered dithering",
+    "Set title, logo tile and info bar as live type and vectors",
+    "Check with the acceptance list"
+  ],
+  "acceptance": [
+    "one main object, readable in a thumbnail",
+    "dots are whole squares on one grid",
+    "only inks of the chosen plate",
+    "title is live type in WDXL Lubrifont SC and breaks correctly",
+    "official logo on a white tile, once",
+    "contrast passes",
+    "every statement appears on tpvpn.com",
+    "no missing glyphs"
+  ],
+  "archived": {
+    "1.0 light-mode KV": "Retired on 2026-12-22. Do not use its prompts or its light-only rule for new public work."
+  }
 }

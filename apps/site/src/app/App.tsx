@@ -1,15 +1,18 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
-import { DOC_ITEMS, HOME, PAGES, pageTitle, preloadPage } from '@/app/routes';
+import { DOC_ITEMS, HOME, PAGES, pageDescription, pageTitle, preloadPage, SITE } from '@/app/routes';
 import { ScrollToTop } from '@/app/ScrollToTop';
 import { DocsLayout } from '@/components/layout/DocsLayout';
 import { HomeLayout } from '@/components/layout/HomeLayout';
 import NotFound from '@/pages/NotFound';
 
-function DocumentTitle() {
+/** Keeps title, description and canonical in step while moving between prerendered pages. */
+function DocumentMeta() {
   const { pathname } = useLocation();
   useEffect(() => {
     document.title = pageTitle(pathname);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', pageDescription(pathname));
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE.origin + pathname);
   }, [pathname]);
   return null;
 }
@@ -40,7 +43,7 @@ function useIdlePrefetch() {
     const next = () => {
       if (cancelled) return;
       // one route per idle slice — keeps this off the main thread during interaction
-      if (i < paths.length) preloadPage(paths[i++]!);
+      if (i < paths.length) void preloadPage(paths[i++]!);
       if (i < paths.length) handle = idle(next);
     };
     handle = idle(next);
@@ -59,7 +62,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <DocumentTitle />
+      <DocumentMeta />
       <Routes>
         <Route element={<HomeLayout />}>
           <Route index element={<Home />} />

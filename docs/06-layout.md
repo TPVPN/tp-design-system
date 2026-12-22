@@ -2,6 +2,8 @@
 
 > 站点路由：`/foundations/spacing` · token 源：`packages/tokens/src/primitives/dimension.json`、`src/semantic/layout.json` · 产物：CSS `--tp-space-*`、`--tp-radius-*`、`--tp-size-*`；Tailwind `--spacing: 0.25rem`、`--radius-*`、`--breakpoint-*`、`--container-*`
 
+> **适用范围（2.0）**：本文适用于 App 与后台界面。官网、海报、社媒、公众号见 [16-press-visual.md](16-press-visual.md)。
+
 ## 1. 间距 / Spacing
 
 4pt 网格。token 名与 Tailwind 单位一致（`space.4` = 16px = Tailwind `p-4`）。

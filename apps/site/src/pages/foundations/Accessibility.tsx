@@ -182,7 +182,7 @@ export default function AccessibilityPage() {
           }
         >
           {TOUCH_RULES.map(([k, v]) => (
-            <tr key={k} className="transition-colors hover:bg-bg-surface-hover">
+            <tr key={k}>
               <td className="font-medium text-fg-primary">{k}</td>
               <td className="font-mono text-[12px] text-fg-secondary tnum">{v}</td>
             </tr>
@@ -214,7 +214,7 @@ export default function AccessibilityPage() {
           }
         >
           {KEYBOARD.map(([k, v]) => (
-            <tr key={k} className="transition-colors hover:bg-bg-surface-hover">
+            <tr key={k}>
               <td className="font-medium text-fg-primary">{k}</td>
               <td className="text-fg-secondary">{v}</td>
             </tr>
@@ -233,7 +233,7 @@ export default function AccessibilityPage() {
           }
         >
           {ARIA.map(([k, v]) => (
-            <tr key={k} className="transition-colors hover:bg-bg-surface-hover">
+            <tr key={k}>
               <td className="font-medium text-fg-primary">{k}</td>
               <td className="font-mono text-[12px] text-fg-secondary">{v}</td>
             </tr>

@@ -323,7 +323,7 @@ function formatRedeemCode(raw: string) {
               <strong>36</strong>（<code>h-control-sm</code>）：桌面端密集表单、表格内联编辑、筛选栏。
             </li>
             <li>
-              <strong>44</strong>（默认）：App 与官网所有表单；这是触控最小尺寸。
+              <strong>44</strong>（默认）：App 与后台所有表单；这是触控最小尺寸。
             </li>
             <li>
               <strong>52</strong>（<code>h-control-lg</code>）：登录 / 兑换等单字段页面，与 lg 按钮等高。

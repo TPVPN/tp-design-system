@@ -1,28 +1,102 @@
-import { useState } from 'react';
-import { PageHeader, Section } from '@/components/docs';
-import '../mobile/mobile.css';
-import './social.css';
-const KVS = [
- { key: 'connection', title: '连接，简单一点。', en: 'A clearer connection.', label: '01 / Connection', description: '蓝色路径穿过白色圆环，以单一视觉焦点表达简单与连接。' },
- { key: 'global', title: '世界，近在眼前。', en: 'A world within reach.', label: '02 / Global', description: '磨砂球体与蓝色轨道，适合全球连接主题。' },
- { key: 'protection', title: '安心，自在前行。', en: 'Move with confidence.', label: '03 / Protection', description: '白色盾牌与蓝色核心，适合保护与安心主题。' },
- { key: 'flow', title: '让专注，自然流动。', en: 'Find your flow.', label: '04 / Flow', description: '流动路径汇聚为清晰方向，适合工作与日常连接内容。' },
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router';
+import { ButtonAnchor, ButtonLink, Callout, DocTable, PageHeader, Section } from '@/components/docs';
+import seasons from '@/generated/skins.json';
+import { asset, brandUrl } from '@/lib/assets';
+
+const ENTRIES: { to: string; title: string; text: string; plate: string }[] = [
+  { to: '/brand/posters', title: '海报标准', text: '竖版、小红书、方图、横版、印刷。', plate: '#ffb347' },
+  { to: '/brand/wechat', title: '公众号标准', text: '头图、次图、分隔条、关注卡、转发图。', plate: '#c3f59a' },
+  { to: '/brand/skins', title: '节日皮肤库', text: '每个节日一套画面和标语。', plate: '#c9d0ff' },
+  { to: '/brand/motion', title: '动效标准', text: '竖版和横版短片。', plate: '#ffc6d5' },
 ];
-export default function Social() {
- const [format, setFormat] = useState('landscape');
- const [language, setLanguage] = useState('zh');
- return <><PageHeader eyebrow="TP VPN / Social studio" title="明亮、清晰，一眼就是 TP" en="One brand. More possibilities." description="四套 Light Mode 主视觉，配套可编辑版式与完整生成提示词。" />
- <Section id="main-kv" title="主视觉参考库" en="Main KV collection" description="切换比例与语言，查看同一套视觉的不同排版。">
-  <div className="social-toolbar"><label>版式<select value={format} onChange={e => setFormat(e.target.value)}><option value="landscape">横版 · 3:2</option><option value="square">方形 · 1:1</option><option value="portrait">竖版 · 4:5</option><option value="story">Story · 9:16</option></select></label><label>标题语言<select value={language} onChange={e => setLanguage(e.target.value)}><option value="zh">中文</option><option value="en">English</option></select></label></div>
-  <div className="social-collection">{KVS.map(kv => <article key={kv.key} className="social-item"><div className={`social-kv ${format}`}><img className="social-art" src={`/reference/social/${kv.key}.png`} alt={kv.description} width={1536} height={1024} loading="lazy" /><img className="social-logo" src="/brand/logo/svg/tp-vpn-logo-horizontal.svg" alt="TP VPN" /><div className="social-copy"><span>CONNECT WITH CLARITY</span><h3 lang={language}>{language === 'zh' ? kv.title : kv.en}</h3><p>{language === 'zh' ? '连接世界，从清晰开始。' : 'Less friction. More possibility.'}</p></div><span className="social-signature">TP VPN · Brand concept</span></div><div className="social-caption"><div><p className="social-label">{kv.label}</p><p>{kv.description}</p></div><div className="social-downloads"><a href={`/reference/social/${kv.key}.png`} download>原图 PNG ↗</a><a href={`/reference/social/${kv.key}.svg`} download>排版 SVG ↗</a></div></div></article>)}</div>
- </Section>
- <Section id="standards" title="每张素材，共用一套标准"><div className="reference-grid">{[
- ['颜色与材质', '全 Light Mode；白 / 极浅灰约 75%，品牌蓝 #1677FF 约 15–20%，其余留给中性色。柔和日光、哑光陶瓷、磨砂玻璃，不用暗黑、霓虹或重金属。'],
- ['Logo 与安全区', '只引用官方 SVG，禁止 AI 重绘。建议横版宽度约画布 12–16%；距边至少 6%，周围保留不少于标识高度一半的空白。'],
- ['字体与文案', '英文 Inter；中文优先 PingFang SC / Noto Sans SC。单张只用一种主语言；标题 1–2 行，中文 8–16 字或英文 3–7 词。正文最多两行。'],
- ['构图与可读性', '主物体一个，视觉焦点一个。文字和物体分区；禁止在复杂材质上压小字。重要文字对比度至少 4.5:1；CTA 每张最多一个。'],
- ['模板尺寸', '内部交付规格：横版 1200×800、方形 1080×1080、竖版 1080×1350、Story 1080×1920。Story 顶 / 底预留约 12% 界面安全区，发布前按目标平台预览。'],
- ['发布检查', '核对 Logo、语言、文字溢出、移动端可读性及素材清晰度。没有实测依据不写节点数、速度、零日志或绝对安全；不出现免费 / 游客模式。']
- ].map(([title, body]) => <article className="reference-card" key={title}><h3>{title}</h3><p>{body}</p></article>)}</div></Section>
- <Section id="assets" title="拿去继续设计" description="SVG 为 1200 × 800 横版，包含嵌入图像、未改动的官方矢量 Logo 与可编辑英文文字。方形、竖版和 Story 在上方展示重排参考；正式发布前在设计工具中按目标尺寸导出。"><div className="flex flex-wrap gap-6"><a className="reference-download" href="/reference/social/prompts.json" download>4 套原始生成提示词 ↗</a><a className="reference-download" href="/reference/ai-design-standard.json" download>AI 品牌规则 JSON ↗</a><a className="reference-download" href="/reference/AI-DESIGN-GUIDE.md" download>设计师 / Agent 使用说明 ↗</a></div></Section></>;
+
+const PROFILE: { place: string; use: string; file?: string }[] = [
+  { place: '头像', use: 'Logo 图形居中，白底。全年不换，节日也不加帽子、灯笼。', file: 'avatar-1024.png' },
+  { place: '封面', use: '当季皮肤的横版画面，标题在左。' },
+  { place: '名称', use: '中文 TP 加速器，其他语言 TP VPN。' },
+  { place: '简介', use: '隔山海，不隔网。人在海外，用 TP。' },
+  { place: '链接', use: 'tpvpn.com' },
+];
+
+const OLD: { key: string; title: string }[] = [
+  { key: 'connection', title: '连接' },
+  { key: 'global', title: '全球' },
+  { key: 'protection', title: '保护' },
+  { key: 'flow', title: '专注' },
+];
+
+export default function SocialPage() {
+  return (
+    <>
+      <PageHeader title="社媒素材" en="Social" description="社媒素材按海报标准出图。1.0 的四张主视觉已归档。" actions={<ButtonLink to="/brand/posters">海报标准</ButtonLink>} />
+
+      <Section id="entries" title="按用途找">
+        <div className="grid gap-3 @min-[560px]:grid-cols-2">
+          {ENTRIES.map((e) => (
+            <Link key={e.to} to={e.to} className="group flex min-h-44 flex-col justify-between rounded-[20px] p-6 transition-shadow hover:shadow-[0_0_0_3px_var(--ink)]" style={{ background: e.plate }}>
+              <span className="flex items-start justify-between gap-4">
+                <span className="display text-[2.25rem]">{e.title}</span>
+                <ArrowRight className="mt-1.5 size-7 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+              <span className="text-[16px]">{e.text}</span>
+            </Link>
+          ))}
+        </div>
+        {seasons.length > 0 && (
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {seasons.slice(0, 3).map((s) => (
+              <img key={s.id} src={asset(`media/skins/${s.id}.webp`)} alt={`${s.title.join('，')}，竖版海报`} width={1080} height={1920} loading="lazy" className="w-full rounded-[clamp(10px,2cqi,20px)]" />
+            ))}
+          </div>
+        )}
+      </Section>
+
+      <Section id="profile" title="账号装扮">
+        <DocTable
+          caption="账号装扮"
+          head={
+            <>
+              <th className="w-28">位置</th>
+              <th>用法</th>
+              <th className="w-28">文件</th>
+            </>
+          }
+        >
+          {PROFILE.map((p) => (
+            <tr key={p.place}>
+              <td className="font-semibold">{p.place}</td>
+              <td>{p.use}</td>
+              <td>
+                {p.file ? (
+                  <ButtonAnchor href={brandUrl.social(p.file)} download size="sm" variant="outline">
+                    PNG
+                  </ButtonAnchor>
+                ) : (
+                  '—'
+                )}
+              </td>
+            </tr>
+          ))}
+        </DocTable>
+      </Section>
+
+      <Section id="archive" title="旧版 KV 归档" description="2026 年 9 月到 12 月使用的四张浅色 3D 主视觉。从 2026-12-22 起不再用于新素材。">
+        <div className="grid grid-cols-2 gap-3 @min-[720px]:grid-cols-4">
+          {OLD.map((k) => (
+            <figure key={k.key} className="ice-tile overflow-hidden p-2">
+              <img src={asset(`reference/social/${k.key}.png`)} alt={`1.0 主视觉：${k.title}`} width={1536} height={1024} loading="lazy" className="w-full rounded-[13px]" />
+              <figcaption className="flex items-center justify-between gap-2 py-2 pr-1 pl-2 text-[15px] font-medium">
+                {k.title}
+                <ButtonAnchor href={asset(`reference/social/${k.key}.png`)} download size="sm" variant="ghost" aria-label={`下载旧版 KV：${k.title}`}>
+                  PNG
+                </ButtonAnchor>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <Callout tone="warning">已经发布的旧图不用撤。要更新时换成当季皮肤，不在旧图上改字。旧提示词停用，新提示词见「AI 设计标准」。</Callout>
+      </Section>
+    </>
+  );
 }

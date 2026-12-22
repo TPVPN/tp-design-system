@@ -84,7 +84,7 @@ export function TypeRoleCard({ role, value, description, sample, lang }: TypeRol
 
   return (
     <article className="overflow-hidden rounded-lg border border-border-default bg-bg-surface shadow-level-1" aria-label={`字阶 ${role}`}>
-      <div className="overflow-x-auto border-b border-border-subtle px-6 py-5">
+      <div className="app-scope overflow-x-auto border-b border-border-subtle px-6 py-5">
         <p style={style} className="m-0 text-fg-primary" lang={lang}>
           {sample}
         </p>

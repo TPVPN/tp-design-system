@@ -43,7 +43,7 @@ export function ColorRamp({ name, steps, base = 500, label, className }: ColorRa
           </span>
         )}
       </div>
-      <div className="flex h-14 overflow-hidden rounded-lg shadow-level-1 ring-1 ring-black/5" role="list" onMouseLeave={() => setHover(null)}>
+      <div className="flex h-16 overflow-hidden rounded-[14px]" role="list" onMouseLeave={() => setHover(null)}>
         {steps.map((s) => {
           const isBase = String(s.step) === String(base);
           const textOn = bestTextOn(s.hex);
@@ -84,7 +84,7 @@ export function ColorRamp({ name, steps, base = 500, label, className }: ColorRa
                   className="rounded-xs px-1 font-mono text-[10px] uppercase"
                   style={{ color: textOn, background: textOn === PAPER ? 'rgb(0 0 0 / 0.35)' : 'rgb(255 255 255 / 0.35)' }}
                 >
-                  {isCopied ? 'Copied' : s.hex.replace('#', '')}
+                  {isCopied ? '已复制' : s.hex.replace('#', '')}
                 </span>
               </span>
             </button>

@@ -245,7 +245,7 @@ export default function DownloadsPage() {
         eyebrow="下载 · Downloads"
         title="下载中心"
         en="Downloads"
-        description={`品牌资产、App Icon、社交图、国旗、字体与全部 Token 产物。所有文件都由 packages/brand 与 packages/tokens 构建脚本生成并提交，当前版本 v${manifest.version}。`}
+        description="Logo、图标、国旗、设计 Token 与 AI 标准。"
         actions={
           <>
             <a href={downloadUrl(PACKS.all)} download={PACKS.all} className={buttonVariants({ size: 'lg' })}>
@@ -259,8 +259,17 @@ export default function DownloadsPage() {
         }
       />
 
-      <Section id="new-references" title="移动端与社媒参考" description="本次新增素材独立下载；下方品牌 ZIP 保持原有内容。">
-        <div className="flex flex-wrap gap-4"><ButtonLink to="/brand/social" variant="outline">4 套 Main KV</ButtonLink><ButtonLink to="/brand/ai-guidelines" variant="outline">AI 设计标准</ButtonLink><ButtonLink to="/platforms/ios" variant="outline">iOS 组件</ButtonLink><ButtonLink to="/platforms/android" variant="outline">Android 组件</ButtonLink></div>
+      <Section id="visuals" title="画面与文案">
+        <Grid cols={3}>
+          <DownloadCard title="AI 设计标准" description="规则与全部色值。" href={asset('reference/ai-design-standard.json')} formats={['JSON']} />
+          <DownloadCard title="提示词" description="画面、反向词与构图。" href={asset('reference/prompts.json')} formats={['JSON']} />
+          <DownloadCard title="设计指南" description="流程、禁忌与验收。" href={asset('reference/AI-DESIGN-GUIDE.md')} formats={['MD']} />
+        </Grid>
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <ButtonLink to="/brand/skins">节日皮肤素材</ButtonLink>
+          <ButtonLink to="/brand/posters" variant="outline">海报</ButtonLink>
+          <ButtonLink to="/brand/wechat" variant="outline">公众号</ButtonLink>
+        </div>
       </Section>
       <Section id="overview" title="总览" en="Overview">
         <Grid cols={4} gap="sm">
@@ -317,7 +326,7 @@ export default function DownloadsPage() {
         </p>
       </Section>
 
-      <Section id="social" title="基础社交资产" en="Social assets" description="头像、分享卡片与封面。新的 Light Mode 主视觉见上方 Main KV 素材库。">
+      <Section id="social" title="基础社交资产" en="Social assets" description="头像照常使用。分享图和封面用当季皮肤，见「节日皮肤库」；这里的三张属于 1.0。">
         <Grid cols={2} className="my-6">
           {SOCIAL_ITEMS.map((item) => (
             <DownloadCard
@@ -334,7 +343,7 @@ export default function DownloadsPage() {
         </Grid>
       </Section>
 
-      <Section id="fonts" title="字体 · Inter" en="Fonts" description="站点与 App 使用 Inter 变量字体；资产包提供 5 个静态字重 TTF，用于字标描边与设计稿。">
+      <Section id="fonts" title="Inter 字体" en="Fonts" description="Inter 用于 App、后台和 Logo 字标。官网与海报字体见「字体」页。">
         <DocTable
           caption="Inter 字重与下载"
           head={
@@ -355,8 +364,8 @@ export default function DownloadsPage() {
                   {meta.name} <span className="text-fg-muted tabular">{meta.weight}</span>
                 </td>
                 <td>
-                  <span className="text-title-md text-fg-primary" style={{ fontWeight: meta.weight }}>
-                    为可信连接而设计 0123456789
+                  <span className="app-scope text-title-md text-fg-primary" style={{ fontWeight: meta.weight }}>
+                    Connected 0123456789
                   </span>
                 </td>
                 <td>

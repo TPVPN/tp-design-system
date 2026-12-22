@@ -2,6 +2,8 @@
 
 > 站点路由：`/brand/typography`（品牌）· `/foundations/typography`（token）· token 源：`packages/tokens/src/semantic/typography.json` · 产物：CSS `--tp-typography-<role>-font-size / -line-height / -font-weight / -letter-spacing`；Tailwind `--text-<role>` + `--text-<role>--line-height / --font-weight / --letter-spacing`；Dart `TpTokens.typography<Role>`（`TextStyle`）
 
+> **适用范围（2.0）**：本文适用于 App 与后台界面。官网、海报、社媒、公众号见 [16-press-visual.md](16-press-visual.md)。
+
 ## 1. 字体族 / Font Families
 
 | 用途 | 首选 | 回退 | 备注 |
@@ -31,10 +33,10 @@ CSS 字体栈：
 
 | token | 尺寸 | 字重 | 字距 | 用途 |
 |---|---|---|---|---|
-| `display-2xl` | 72 / 76 | 800 | -0.025em | 官网首屏 |
-| `display-xl` | 64 / 68 | 800 | -0.02em | 官网首屏 |
-| `display-lg` | 48 / 52 | 700 | -0.02em | 官网区块标题 |
-| `display-md` | 40 / 44 | 700 | -0.02em | 官网次级 |
+| `display-2xl` | 72 / 76 | 800 | -0.025em | 大屏与演示 |
+| `display-xl` | 64 / 68 | 800 | -0.02em | 大屏与演示 |
+| `display-lg` | 48 / 52 | 700 | -0.02em | 大屏与演示 |
+| `display-md` | 40 / 44 | 700 | -0.02em | 大屏与演示 |
 | `display-sm` | 32 / 40 | 700 | -0.01em | App 显示标题（「已连接」） |
 | `title-lg` | 24 / 32 | 600 | -0.01em | 页面标题 |
 | `title-md` | 20 / 28 | 600 | -0.005em | 模块标题 |

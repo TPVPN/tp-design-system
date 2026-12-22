@@ -126,7 +126,7 @@ export function TokenTable({ rows, caption, showReference, className }: TokenTab
       {rows.map((row) => {
         const copied = copiedKey === row.name;
         return (
-          <tr key={row.name} className="transition-colors hover:bg-bg-surface-hover">
+          <tr key={row.name}>
             {hasPreview && <td>{row.preview ? <TokenPreview kind={row.preview} value={row.value} /> : null}</td>}
             <td>
               <button
@@ -141,7 +141,7 @@ export function TokenTable({ rows, caption, showReference, className }: TokenTab
                 <span className="truncate">{row.name}</span>
                 {copied && (
                   <span className="inline-flex items-center gap-0.5 text-[11px] font-medium">
-                    <Check className="size-3" aria-hidden /> Copied
+                    <Check className="size-3" aria-hidden /> 已复制
                   </span>
                 )}
               </button>

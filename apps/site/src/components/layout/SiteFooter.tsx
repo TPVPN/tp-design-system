@@ -1,95 +1,77 @@
 import { Link } from 'react-router';
-import { SITE } from '@/app/routes';
+import { NAV, SITE } from '@/app/routes';
 import { LogoMark } from '@/components/brand/LogoMark';
+import { asset } from '@/lib/assets';
 
-const COLUMNS: { title: string; links: { label: string; to?: string; href?: string }[] }[] = [
-  {
-    title: '品牌',
-    links: [
-      { label: 'Logo', to: '/brand/logo' },
-      { label: 'App Icon', to: '/brand/app-icon' },
-      { label: '品牌色彩', to: '/brand/color' },
-      { label: '字体', to: '/brand/typography' },
-      { label: '语调与文案', to: '/brand/voice' },
-      { label: '社媒与主视觉', to: '/brand/social' },
-      { label: 'AI 设计标准', to: '/brand/ai-guidelines' },
-    ],
-  },
-  {
-    title: '资源',
-    links: [
-      { label: '组件总览', to: '/components' },
-      { label: '平台接入', to: '/platforms' },
-      { label: '下载中心', to: '/downloads' },
-      { label: '网站地图', to: '/sitemap' },
-      { label: '更新日志', to: '/changelog' },
-      { label: 'GitHub', href: SITE.github },
-    ],
-  },
-  {
-    title: '法律',
-    links: [
-      { label: '代码许可 (MIT)', href: `${SITE.github}/tp-design-system/blob/main/LICENSE` },
-      { label: '品牌资产许可', href: `${SITE.github}/tp-design-system/blob/main/LICENSE-BRAND.md` },
-      { label: '第三方许可', href: `${SITE.github}/tp-design-system/blob/main/README.md#licenses` },
-    ],
-  },
+const REPO = `${SITE.github}/tp-design-system`;
+const LEGAL: { label: string; href: string }[] = [
+  { label: '品牌资产许可', href: `${REPO}/blob/main/LICENSE-BRAND.md` },
+  { label: '代码许可（MIT）', href: `${REPO}/blob/main/LICENSE` },
+  { label: 'WDXL Lubrifont（OFL）', href: asset('licenses/WDXLLubrifont-OFL.txt') },
+  { label: 'Allo（OFL）', href: asset('licenses/Allo-OFL.txt') },
+  { label: 'Noto Sans Devanagari（OFL）', href: asset('licenses/NotoSansDevanagari-OFL.txt') },
+  { label: 'MiSans 许可协议', href: asset('licenses/MiSans-Font-License-Agreement.pdf') },
 ];
-
-const FOUNDATIONS = ['Tailwind CSS', 'shadcn/ui', 'Radix', 'Lucide', 'Inter', 'circle-flags'];
+const linkClass = 'inline-flex min-h-9 items-center text-[15px] text-fg-secondary hover:text-[var(--deep)]';
 
 export function SiteFooter() {
+  const columns = NAV.filter((s) => ['brand', 'visual', 'foundations'].includes(s.id));
+  const more = NAV.filter((s) => !columns.includes(s)).flatMap((s) => s.items.filter((i) => i.path === s.path || s.items.length <= 4));
   return (
-    <footer className="border-t border-border-default bg-bg-surface">
-      <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]">
-          <div className="max-w-xs">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <LogoMark size={28} title="" />
-              <span className="font-semibold tracking-tight text-fg-primary">{SITE.shortName}</span>
-              <span className="text-fg-muted">{SITE.label}</span>
-              <span className="sr-only"> · 首页</span>
+    <footer className="relative border-t-[3px] border-[var(--ink)] bg-white px-[var(--gut)] pt-14 pb-10">
+      <div className="mx-auto max-w-[1500px]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 xl:grid-cols-[1.5fr_repeat(4,minmax(0,1fr))]">
+          <div className="col-span-2 md:col-span-4 xl:col-span-1">
+            <Link to="/" className="inline-block" aria-label={`${SITE.product} ${SITE.label}，首页`}>
+              <LogoMark size={56} title="" />
             </Link>
-            <p className="mt-4 text-sm leading-6 text-fg-secondary">
-              为可信连接而设计。跨 iOS、Android、Web 与 Figma 的品牌、Token、组件与资产。
+            <p className="display mt-5 text-[2rem]">
+              隔山海，
+              <br className="hidden xl:inline" />
+              不隔网。
             </p>
-            <p className="mt-3 font-mono text-xs text-fg-muted">v{SITE.version}</p>
           </div>
-          {COLUMNS.map((col) => (
-            <div key={col.title}>
-              <p className="eyebrow mb-4 text-fg-muted">{col.title}</p>
-              <ul className="flex flex-col gap-2.5">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    {l.to ? (
-                      <Link to={l.to} className="text-sm text-fg-secondary transition-colors hover:text-fg-primary">
-                        {l.label}
-                      </Link>
-                    ) : (
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-fg-secondary transition-colors hover:text-fg-primary"
-                      >
-                        {l.label}
-                      </a>
-                    )}
+          {columns.map((section) => (
+            <div key={section.id}>
+              <p className="display mb-2 text-[1.375rem]">{section.title}</p>
+              <ul>
+                {section.items.map((item) => (
+                  <li key={item.path}>
+                    <Link to={item.path} className={linkClass}>
+                      {item.title}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+          <div>
+            <p className="display mb-2 text-[1.375rem]">界面与下载</p>
+            <ul>
+              {more.map((item) => (
+                <li key={item.path}>
+                  <Link to={item.path} className={linkClass}>
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a href={REPO} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-border-subtle pt-6 text-xs text-fg-muted md:flex-row md:items-center md:justify-between">
-          <p>© {SITE.year} TP VPN. 品牌资产保留所有权利；代码以 MIT 许可发布。</p>
-          <p>
-            Built on open-source foundations:{' '}
-            {FOUNDATIONS.map((f, i) => (
-              <span key={f}>
-                {i > 0 && <span aria-hidden> · </span>}
-                <span className="text-fg-secondary">{f}</span>
-              </span>
+        <div className="mt-12 flex flex-col gap-x-10 gap-y-3 border-t border-[var(--line)] pt-5 text-[14px] text-fg-muted lg:flex-row lg:items-start lg:justify-between">
+          <p className="shrink-0">
+            © {SITE.year} TP VPN　v{SITE.version}　{SITE.updated}
+          </p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1">
+            {LEGAL.map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--deep)]">
+                {l.label}
+              </a>
             ))}
           </p>
         </div>

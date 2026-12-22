@@ -1,0 +1,41 @@
+{
+  "timezone": "Asia/Hong_Kong",
+  "base": "base",
+  "skins": [
+    {
+      "id": "base", "zh": "常设", "en": "Everyday", "window": null, "day": null,
+      "slogan": ["隔山海", "不隔网"], "verb": "飞", "verbEn": "Fly",
+      "scene": "晨雾里的江山，燕子贴着江面往前飞。"
+    },
+    {
+      "id": "xmas", "zh": "圣诞", "en": "Christmas", "window": ["2026-12-24", "2026-12-26"], "day": "2026-12-24",
+      "slogan": ["平安夜", "报平安"], "verb": "落", "verbEn": "Fall",
+      "scene": "雪落江谷，江心一只雪球，球里的房子亮着灯。"
+    },
+    {
+      "id": "newyear", "zh": "元旦", "en": "New Year", "window": ["2026-12-27", "2027-01-03"], "day": "2027-01-01",
+      "slogan": ["跨时区", "跨新年"], "verb": "绽", "verbEn": "Burst",
+      "scene": "江心一座能走进去的大钟，钟外是夜，钟里天已经亮了。"
+    },
+    {
+      "id": "spring", "zh": "春节", "en": "Spring Festival", "window": ["2027-01-04", "2027-02-12"], "day": "2027-02-06", "note": "羊年",
+      "slogan": ["隔万里", "也团圆"], "verb": "涌", "verbEn": "Surge",
+      "scene": "金羊从祥云里走出来，两岸挂着红灯笼。"
+    },
+    {
+      "id": "lantern", "zh": "元宵", "en": "Lantern Festival", "window": ["2027-02-13", "2027-02-21"], "day": "2027-02-20",
+      "slogan": ["灯万盏", "月一轮"], "verb": "升", "verbEn": "Rise",
+      "scene": "大月亮升过山脊，一盏走马灯停在江心。"
+    },
+    {
+      "id": "bloom", "zh": "春日", "en": "Bloom", "window": ["2027-02-22", "2027-04-05"], "day": null,
+      "slogan": ["春风度", "万重山"], "verb": "飘", "verbEn": "Drift",
+      "scene": "油菜花梯田上空，小船牵着一只大燕子风筝。"
+    },
+    {
+      "id": "canton", "zh": "广交会", "en": "Canton Fair", "window": ["2027-04-06", "2027-05-05"], "day": null,
+      "slogan": ["通四海", "达五洲"], "verb": "行", "verbEn": "Sail",
+      "scene": "红帆大船载着货柜，沿四月的珠江往前走。"
+    }
+  ]
+}

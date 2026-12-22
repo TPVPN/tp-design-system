@@ -1,4 +1,5 @@
-import { NavLink } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router';
 import { NAV, preloadPage } from '@/app/routes';
 import { cn } from '@/lib/cn';
 
@@ -8,35 +9,37 @@ export interface SidebarNavProps {
   className?: string;
 }
 
-/** Grouped navigation list — shared by the desktop sidebar and the mobile sheet. */
+/** Grouped navigation list — shared by the desktop sidebar and the mobile drawer. */
 export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
+  const { pathname } = useLocation();
+  const ref = useRef<HTMLElement>(null);
+
+  // Bring the current page into view inside the rail (never scrolls the page itself).
+  useEffect(() => {
+    const link = ref.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    const rail = link?.closest<HTMLElement>('[data-rail]');
+    if (!link || !rail) return;
+    const top = link.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+    if (top < 0 || top > rail.clientHeight - 60) rail.scrollTop += top - rail.clientHeight / 3;
+  }, [pathname]);
+
   return (
-    <nav aria-label="文档导航" className={cn('flex flex-col gap-7', className)}>
+    <nav ref={ref} aria-label="全部页面" className={cn('side-nav flex flex-col gap-7', className)}>
       {NAV.map((section) => (
         <div key={section.id}>
-          <p className="eyebrow mb-2 px-3 text-fg-secondary">
-            {section.title}
-          </p>
-          <ul className="flex flex-col gap-px">
+          <p className="side-title">{section.title}</p>
+          <ul className="flex flex-col gap-0.5">
             {section.items.map((item) => (
               <li key={item.path}>
-                <NavLink
+                <Link
                   to={item.path}
-                  end
+                  aria-current={pathname === item.path ? 'page' : undefined}
                   onClick={onNavigate}
                   onMouseEnter={() => preloadPage(item.path)}
                   onFocus={() => preloadPage(item.path)}
-                  className={({ isActive }) =>
-                    cn(
-                      'group flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors duration-200',
-                      isActive
-                        ? 'bg-blue-50 font-medium text-blue-700'
-                        : 'text-fg-secondary hover:bg-bg-surface-hover hover:text-fg-primary',
-                    )
-                  }
                 >
-                  <span>{item.title}</span>
-                </NavLink>
+                  {item.title}
+                </Link>
               </li>
             ))}
           </ul>
@@ -46,10 +49,10 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
   );
 }
 
-/** Sticky 260px desktop sidebar (≥ md). */
+/** Desktop rail (≥ lg). */
 export function Sidebar() {
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[216px] shrink-0 overflow-y-auto overscroll-contain border-r border-border-subtle py-8 pr-5 lg:block">
+    <aside data-rail className="sticky top-[var(--header-h)] hidden h-[calc(100dvh-var(--header-h))] w-[212px] shrink-0 overflow-y-auto overscroll-contain py-9 pr-4 lg:block">
       <SidebarNav />
     </aside>
   );

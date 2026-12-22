@@ -1,6 +1,6 @@
 {
   "generatedFrom": "build-assets.mjs",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "files": [
     {
       "path": "app-icon/android/ic_launcher-144.png",
@@ -1108,7 +1108,7 @@
     },
     {
       "path": "packs/tp-vpn-brand-assets-all.zip",
-      "bytes": 1469308,
+      "bytes": 1469301,
       "width": null,
       "height": null,
       "kind": "pack",
@@ -1140,7 +1140,7 @@
     },
     {
       "path": "packs/tp-vpn-social-kit.zip",
-      "bytes": 58069,
+      "bytes": 58062,
       "width": null,
       "height": null,
       "kind": "pack",
@@ -1172,7 +1172,7 @@
     },
     {
       "path": "social/twitter-header-1500x500.png",
-      "bytes": 25460,
+      "bytes": 25455,
       "width": 1500,
       "height": 500,
       "kind": "social",

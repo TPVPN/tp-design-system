@@ -321,7 +321,7 @@ export default function IconographyPage() {
           {SCENES.map((s) => {
             const Icon = sceneIcon[s.tone];
             return (
-              <tr key={s.tone} className="transition-colors hover:bg-bg-surface-hover">
+              <tr key={s.tone}>
                 <td>
                   <span className="inline-flex items-center gap-2 text-fg-primary">
                     <Icon size={20} strokeWidth={STROKE_DEFAULT} className="text-fg-secondary" aria-hidden />

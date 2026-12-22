@@ -1,0 +1,17 @@
+{
+  "name": "@tpvpn/press",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Print engine and seasonal skins, synced from the product site (sync.mjs)",
+  "exports": {
+    ".": "./index.js",
+    "./skins.json": "./skins.json"
+  },
+  "scripts": {
+    "sync": "node sync.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}

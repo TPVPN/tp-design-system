@@ -1,36 +1,69 @@
-# TP VPN · AI design handoff
+# TP 品牌设计指南（设计师与 AI Agent）
 
-Revision: 2026-09-04-mobile-social. All new references use Light Mode.
+版本 2.0.0，2026-12-22。适用于官网、海报、社媒、公众号、短片和印刷。App 与后台界面不用本文，用设计 Token：https://brand.tpvpn.com/platforms
 
-## Read first
+配套文件：
 
-1. Fetch https://brand.tpvpn.com/reference/ai-design-standard.json.
-2. Fetch https://brand.tpvpn.com/reference/social/prompts.json for the four exact Image Gen prompts.
-3. Use the official logo at https://brand.tpvpn.com/brand/logo/svg/tp-vpn-logo-horizontal.svg unchanged.
+- `ai-design-standard.json`：机器可读的全部规则和色值
+- `prompts.json`：画面提示词、反向提示词和构图
 
-## Generate, then typeset
+## 一句话
 
-Choose ONE theme: connection, global, protection, or flow. Generate a text-free image with a near-white background and #1677FF accent. Keep the left 45% quiet and put the hero subject in the right 50%. Use matte ceramic, frosted glass and soft daylight. Preserve the full generation prompt. Never generate logos, text, invented UI, metrics, or security claims.
+一条江、几座山、一件大东西，用几种平涂墨色印成方形网点；标题超大，文字放在白色圆角条里。
 
-Place the official vector logo and editable headline in a separate layout layer. English uses Inter; Chinese uses PingFang SC or Noto Sans SC. Do not fake bold. Do not mix Chinese and English headlines at equal prominence. Reference headlines are brand concepts, not validated product claims.
+## 流程
 
-## Deliverables
+1. 读 `ai-design-standard.json`。选一块色版（`colour.press_plates`），或按「皮肤配色」配一块新的。
+2. 用 `prompts.json` 生成画面底稿。底稿里不能有文字、Logo、界面和人。
+3. 底稿印成网点：缩到成品的 1/4 到 1/6，用 Bayer 8×8 有序抖动，天、月、山、水、物各用自己那条墨带，再用最近邻整数倍放大。
+4. 排字：标题 WDXL Lubrifont SC，正文 MiSans，拉丁字母 Allo。文字是活字，不让模型画。
+5. 放 Logo：官方 SVG，垫白色圆角底，左上角，一次。
+6. 放信息条：白色，圆角 16，一个小标题、一到两行说明、二维码。
+7. 按验收清单检查。
 
-The four source PNGs are 1536 × 1024. Each matching SVG is a self-contained 1200 × 800 landscape composition with embedded source art, unchanged vector logo and editable English typography. Install Inter before editing. Chinese alternatives appear in the website preview; use a licensed installed Chinese font when typesetting.
+仓库里的 `packages/campaign` 直接从同一套三维画面出图。能用它就不用图像模型。
 
-For square 1080 × 1080, portrait 1080 × 1350 or Story 1080 × 1920, recompose instead of cropping the finished landscape. Place headline above art; preserve logo clearance. Reserve approximately 12% at Story top/bottom for platform chrome and check the actual publishing preview. These are internal templates, not claims about every platform's current requirements.
+## 必须
 
-## Mobile UI
+- 一屏一个主角，缩略图里一眼认得出。
+- 网点是正方形，全图同一格子，只用整数倍缩放。
+- 每套皮肤 5 种左右主色，明快，不发灰。
+- 标题和背后面积最大的墨色至少 3:1，正文至少 4.5:1。
+- 中文标题一行不超过 8 个字，最多两行，在逗号处断。
+- 节日标语两行，每行 3 个字，不加标点。
+- 江山、燕子、Logo 每个节日都一样。
 
-Review /platforms/ios, /platforms/android and /platforms/mobile-motion. Web sketches use Lucide icons with matching semantics, not pixel-identical native controls. Native implementation should use SwiftUI and SF Symbols, or Compose Material 3 and Material icons. Keep minimum 44 pt iOS / 48 dp Android touch targets, system font scaling, safe-area handling, semantic labels, keyboard/back behavior and reduced-motion alternatives. Connection success must come from the real VPN engine, never from an animation timer.
+## 不要
 
-The .swift and .kt files are integration references, not compiled release artifacts. Compile in the actual app, connect real state and permissions, then test VoiceOver/TalkBack, large text, back dismissal and device sizes.
+- 平滑渐变、模糊、发光、玻璃、投影。
+- 照片，没有印成网点的 3D 渲染图。
+- 真人、真实建筑的商标、第三方角色、官方标志、应用图标。
+- 密集重复的小孔和小颗粒。
+- 标题上方的小标签，图片旁边的备注。
+- 重画、改色、旋转 Logo，把 Logo 直接压在网点上。
 
-## Final check
+深色画面可以用，夜景和高饱和颜色也可以用。1.0 的「只用浅色」规则已经停用。
 
-- Official logo and #1677FF unchanged; all assets remain light.
-- One clear focal object, no stray glyphs, no stretched geometry.
-- Readable headline, correct language, safe margins and contrast.
-- No invented node counts, speed, no-log certification or absolute anonymity.
-- No free/guest flow. Any trial messaging requires confirmed pricing and auto-conversion terms.
-- Keep source art, editable layout and the exact prompt together.
+## 文案
+
+- 中文叫「TP 加速器」，其他语言叫 “TP VPN”，第二次提到写「TP」。
+- 标语：隔山海，不隔网。/ Oceans away, still connected.
+- 短句，说人话，只写事实。
+- 不写：赋能、极致、无缝、守护、一站式、最快、100%、永不、零延迟、绝对安全、军事级、完全匿名。
+- 不承诺：提速倍数、延迟数字、可用率、能看某个平台、合作关系、零日志、审计已完成、电脑版。
+- 官网没写的，素材里也不写。
+
+## 验收
+
+- [ ] 一个主角，缩略图读得出
+- [ ] 网点完整，没有半格和摩尔纹
+- [ ] 只用了所选色版的墨色
+- [ ] 标题是活字，断行正确，没有缺字
+- [ ] 官方 Logo，白底，只出现一次
+- [ ] 对比度合格
+- [ ] 每句话都能在 tpvpn.com 找到
+- [ ] 竖版躲开手机状态栏和底部按钮
+
+## 归档
+
+`social/` 里的四张图和 `social/prompts.json` 属于 1.0，2026-12-22 起停用，只作记录。

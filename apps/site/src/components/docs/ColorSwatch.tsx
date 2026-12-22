@@ -10,7 +10,7 @@ export function ContrastBadge({ fg, bg, label }: { fg: string; bg: string; label
     <span
       className={cn(
         'inline-flex items-center gap-1 rounded-xs px-1.5 py-0.5 text-[11px] font-medium tnum',
-        pass ? 'bg-status-success-bg text-status-success-fg' : 'bg-bg-surface-sunken text-fg-secondary',
+        pass ? 'bg-[#b8f2d6] text-fg-primary' : 'bg-[var(--hover)] text-fg-primary',
       )}
       title={`${label}：对比度 ${ratio}:1 · ${grade}`}
     >
@@ -26,7 +26,7 @@ export interface ColorSwatchProps {
   hex: string;
   /** Display label (defaults to `name`) */
   label?: string;
-  /** Show contrast vs white and vs ink (slate-900) */
+  /** Show contrast vs white and vs ink (#0F172A) */
   contrast?: boolean;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
@@ -36,7 +36,7 @@ export interface ColorSwatchProps {
 export function ColorSwatch({ name, hex, label, contrast = false, size = 'md', className }: ColorSwatchProps) {
   const { copied, copy } = useCopy();
   const textOn = bestTextOn(hex);
-  const heights = { sm: 'h-12', md: 'h-20', lg: 'h-28' } as const;
+  const heights = { sm: 'h-16', md: 'h-28', lg: 'h-40' } as const;
 
   return (
     <button
@@ -44,11 +44,11 @@ export function ColorSwatch({ name, hex, label, contrast = false, size = 'md', c
       onClick={() => void copy(hex)}
       aria-label={`${label ?? name} ${hex}，点击复制`}
       className={cn(
-        'group w-full overflow-hidden rounded-lg border border-border-default bg-bg-surface text-left shadow-level-1 transition-[box-shadow,border-color] duration-200 hover:border-border-strong hover:shadow-level-2',
+        'group w-full min-w-0 text-left',
         className,
       )}
     >
-      <div className={cn('relative', heights[size])} style={{ background: hex }}>
+      <div className={cn('relative rounded-[16px] shadow-[inset_0_0_0_1.5px_rgb(11_8_32/0.1)] transition-shadow duration-200 group-hover:shadow-[inset_0_0_0_3px_var(--ink)]', heights[size])} style={{ background: hex }}>
         <span
           className={cn(
             'absolute inset-0 flex items-center justify-center text-sm font-medium transition-opacity duration-200',
@@ -57,11 +57,11 @@ export function ColorSwatch({ name, hex, label, contrast = false, size = 'md', c
           style={{ color: textOn }}
           aria-live="polite"
         >
-          {copied ? 'Copied' : ''}
+          {copied ? '已复制' : ''}
         </span>
       </div>
-      <div className="px-3 py-2.5">
-        <p className="truncate text-sm font-medium text-fg-primary">{label ?? name}</p>
+      <div className="px-1 py-2.5">
+        <p className="truncate text-[15px] font-semibold text-fg-primary">{label ?? name}</p>
         <p className="mt-0.5 font-mono text-xs text-fg-muted uppercase">{hex}</p>
         {contrast && (
           <div className="mt-2 flex flex-wrap gap-1.5">

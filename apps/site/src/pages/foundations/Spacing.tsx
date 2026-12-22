@@ -24,12 +24,12 @@ const SPACE_USAGE: Record<string, string> = {
   '5': '按钮 md 横向',
   '6': '卡片间距、平板边距、按钮 lg 横向',
   '8': '区块间距、桌面边距',
-  '10': '官网区块内间距',
-  '12': '官网区块内间距',
-  '16': '官网区块间距',
-  '20': '官网大区块',
-  '24': '官网大区块',
-  '32': '官网首屏上下',
+  '10': '大区块内间距',
+  '12': '大区块内间距',
+  '16': '区块间距',
+  '20': '大区块',
+  '24': '大区块',
+  '32': '引导页上下',
 };
 
 const SPACES = tokensByPrefix('space')
@@ -322,7 +322,7 @@ export default function SpacingPage() {
             return (
               <div key={b.path} className="rounded-lg border border-border-default bg-bg-canvas p-4 shadow-level-1">
                 <div
-                  className={cn('flex h-16 items-center justify-center rounded-md bg-bg-surface font-mono text-[12px] text-fg-secondary tnum', isFocus && 'border border-border-focus shadow-focus')}
+                  className={cn('app-scope flex h-16 items-center justify-center rounded-md bg-bg-surface font-mono text-[12px] text-fg-secondary tnum', isFocus && 'border border-border-focus shadow-focus')}
                   style={isFocus ? undefined : { border: `${value} solid var(--color-border-strong)` }}
                   aria-hidden
                 >
@@ -355,7 +355,7 @@ export default function SpacingPage() {
           }
         >
           {grids.map((g) => (
-            <tr key={g.id} className="transition-colors hover:bg-bg-surface-hover">
+            <tr key={g.id}>
               <td className="font-medium text-fg-primary">{g.label}</td>
               <td className="font-mono text-[12px] text-fg-secondary tnum">{g.range}</td>
               <td className="font-mono text-[12px] text-fg-secondary tnum">{g.columns}</td>

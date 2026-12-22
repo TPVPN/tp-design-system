@@ -44,6 +44,12 @@ jobs:
       - name: Build brand assets
         run: pnpm build:brand
 
+      - name: Heading font covers every character on the site
+        run: pnpm fonts:check
+
+      - name: Generate site assets
+        run: pnpm --filter @tpvpn/site assets
+
       - name: Typecheck
         run: pnpm typecheck
 

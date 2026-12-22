@@ -1,9 +1,9 @@
 .reference-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px }
-.reference-card { border:1px solid #e2e8f0;border-radius:20px;padding:24px;background:white }
-.reference-card h3 { font-size:18px;font-weight:600;margin-bottom:10px }
-.reference-card p { font-size:15px;line-height:1.8;color:#475569 }
-.reference-download { display:inline-flex;align-items:center;min-height:44px;color:#0759c8;font-weight:500;gap:8px;text-decoration:underline;text-underline-offset:4px }
-.native-demo { padding:24px 12px;background:#f1f5fb;border:1px solid #e2e8f0;border-radius:24px }
+.reference-card { border-radius:20px;padding:24px;background:var(--ice) }
+.reference-card h3 { font-size:20px;font-weight:600;margin-bottom:8px }
+.reference-card p { font-size:16px;line-height:1.75;color:var(--soft) }
+.reference-download { display:inline-flex;align-items:center;min-height:44px;color:var(--deep);font-weight:600;gap:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px }
+.native-demo { padding:24px 12px;background:var(--ice);border-radius:24px }
 .native-phone { width:370px;max-width:100%;margin:auto;background:#fafbff;border:1px solid #dbe3ef;border-radius:36px;overflow:hidden;box-shadow:0 12px 32px #0f172a0a;color:#0f172a }
 .native-phone.android { border-radius:24px }
 .native-status { display:flex;justify-content:space-between;padding:16px 24px 8px;font-size:12px;font-weight:600 }

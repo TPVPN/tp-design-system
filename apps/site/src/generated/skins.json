@@ -1,0 +1,56 @@
+[
+  {
+    "id": "xmas",
+    "title": [
+      "平安夜",
+      "报平安"
+    ],
+    "date": "12.24",
+    "wide": true
+  },
+  {
+    "id": "newyear",
+    "title": [
+      "跨时区",
+      "跨新年"
+    ],
+    "date": "01.01",
+    "wide": true
+  },
+  {
+    "id": "spring",
+    "title": [
+      "隔万里",
+      "也团圆"
+    ],
+    "date": "正月初一",
+    "wide": true
+  },
+  {
+    "id": "lantern",
+    "title": [
+      "灯万盏",
+      "月一轮"
+    ],
+    "date": "正月十五",
+    "wide": true
+  },
+  {
+    "id": "bloom",
+    "title": [
+      "春风度",
+      "万重山"
+    ],
+    "date": "",
+    "wide": true
+  },
+  {
+    "id": "canton",
+    "title": [
+      "通四海",
+      "达五洲"
+    ],
+    "date": "04.15",
+    "wide": true
+  }
+]

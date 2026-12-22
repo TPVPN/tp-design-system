@@ -1,0 +1,21 @@
+{
+  "zh": {
+    "brand": "TP 加速器",
+    "date": "正月十五",
+    "title": ["灯万盏", "月一轮"],
+    "lead": "今晚看同一个月亮",
+    "body": "看元宵晚会，和家里视频，陪爸妈猜灯谜。\n自有节点覆盖亚洲、欧洲与美洲。",
+    "url": "tpvpn.com",
+    "follow": "扫码下载 TP 加速器"
+  },
+  "en": {
+    "brand": "TP VPN",
+    "date": "02.20",
+    "title": ["All lamps", "One moon"],
+    "titleScale": 0.76,
+    "lead": "Same moon as home tonight",
+    "body": "Watch the gala, call the family, guess a riddle.\nOur own servers in Asia, Europe and the Americas.",
+    "url": "tpvpn.com",
+    "follow": "Scan to get TP VPN"
+  }
+}

@@ -4,25 +4,27 @@
 
 <h1 align="center">TP VPN Design System</h1>
 
-<p align="center">一套跨平台的品牌、设计 token、组件与资产体系 —— 一处定义，Web / Flutter / iOS / Android / Figma 同步使用。</p>
+<p align="center">隔山海，不隔网。TP 加速器（TP VPN）的品牌标准、节日皮肤、设计 token、组件与素材。</p>
 
 <p align="center">
   <a href="https://brand.tpvpn.com/"><img alt="Docs" src="https://img.shields.io/badge/docs-brand.tpvpn.com-1677FF" /></a>
-  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-1.0.0-0F172A" /></a>
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-2.0.0-0F172A" /></a>
   <a href="LICENSE"><img alt="Licence: MIT (code)" src="https://img.shields.io/badge/code-MIT-22C55E" /></a>
   <a href="LICENSE-BRAND.md"><img alt="Brand assets: all rights reserved" src="https://img.shields.io/badge/brand%20assets-all%20rights%20reserved-64748B" /></a>
   <img alt="pnpm 11" src="https://img.shields.io/badge/pnpm-11-F69220" />
   <img alt="Node 24" src="https://img.shields.io/badge/node-24-339933" />
-  <img alt="Light mode only" src="https://img.shields.io/badge/theme-light%20only-FAFBFF?labelColor=1677FF" />
 </p>
 
 ---
 
 ## 简介
 
-TP VPN Design System 是 TP VPN（基于 WireGuard 的商业 VPN）全部产品线的**唯一视觉与交互事实来源**：iOS / Android Flutter App、官网 `tp-web`、后台 `tp-admin`、未来的桌面端、营销物料与应用商店素材都从这里取值。
+2.0 分两套标准：
 
-设计标准：**Light Mode Only**。极简、克制、高级 —— 大量留白、清晰的字阶层级、单一品牌蓝 `#1677FF` 作为唯一强调色、微妙的蓝调阴影与渐变。所有数值、命名与契约以 [`docs/BRIEF.md`](docs/BRIEF.md) 为准。
+- **公开视觉**（官网、海报、社媒、公众号、短片、印刷）：网点山水。江山画面印成方形网点，多色平涂，超大标题，一只像素燕子，白色圆角信息条。见 [`docs/16-press-visual.md`](docs/16-press-visual.md)。
+- **App 与后台界面**：沿用设计 token 与组件库，以 [`docs/BRIEF.md`](docs/BRIEF.md) 为准。
+
+Logo 两边都一样，没有改动。
 
 文档站：**https://brand.tpvpn.com/**（Vercel 托管，见「部署」）。
 
@@ -33,7 +35,9 @@ TP VPN Design System 是 TP VPN（基于 WireGuard 的商业 VPN）全部产品�
 | `packages/tokens` | `@tpvpn/tokens` | W3C DTCG 格式的 token 源（primitives → semantic → component），Style Dictionary v4 编译为 CSS、Tailwind v4 `@theme`、JSON、Dart、Swift、Kotlin、Android XML、Figma Tokens Studio |
 | `packages/brand` | `@tpvpn/brand` | Logo SVG 源（字标已描边为 path）、Inter 字体（OFL）、62 面 circle-flags 圆形国旗、生成脚本；产出 Logo / App Icon / 社交图 PNG 与 ZIP 下载包 |
 | `packages/ui` | `@tpvpn/ui` | React 19 组件库：shadcn/ui（new-york，Radix 基座）按 TP token 换肤 + VPN 专属组件（ConnectionButton、NodeCard、CountryListItem、Tag、TabBar、UsageMeter、PlanCard 等） |
-| `apps/site` | `@tpvpn/site` | 文档与 Demo 站（Vite 7 + React 19 + Tailwind 4 + React Router 7 + Motion），部署到 Vercel |
+| `packages/campaign` | — | 节日出图：海报、公众号图、短片 |
+| `packages/press` | `@tpvpn/press` | 网点画面引擎与节日皮肤 |
+| `apps/site` | `@tpvpn/site` | 品牌站（Vite 7 + React 19 + Tailwind 4 + React Router 7），逐页预渲染，部署到 Vercel |
 | `docs/` | — | 书面规范（Markdown），与站点内容一一对应，见 [`docs/README.md`](docs/README.md) |
 
 ## 目录结构
@@ -58,10 +62,10 @@ tp-design-system/
 │       └── src/{components/ui,components/tp,lib,styles.css,theme.css,index.ts}
 ├── apps/
 │   └── site/                  # @tpvpn/site  文档 & Demo 站
-│       ├── scripts/sync-assets.mjs   # 构建前把 brand/dist、tokens/dist 复制进 public/
-│       └── src/{app,pages,components,content,lib}
+│       ├── scripts/                  # sync-assets · build-media · fonts · prerender
+│       └── src/{app,pages,components,data,generated,lib}
 ├── .github/workflows/         # ci.yml（Vercel 通过自己的 GitHub App 部署，不需要 Action）
-├── vercel.json                 # Vercel 构建 / 输出 / SPA 回退配置
+├── vercel.json                 # Vercel 构建 / 输出 / 缓存配置
 ├── README.md · CHANGELOG.md · CONTRIBUTING.md
 └── LICENSE (MIT, 代码) · LICENSE-BRAND.md (品牌资产：保留所有权利)
 ```
@@ -83,6 +87,7 @@ pnpm dev              # 启动文档站  → http://localhost:5180
 | `pnpm build:tokens` | 编译 token，写入 `packages/tokens/dist/**` |
 | `pnpm build:brand` | 生成 Logo / App Icon / 社交图与 ZIP，写入 `packages/brand/dist/**` |
 | `pnpm build:site` | 同步资产到 `apps/site/public/` 并构建站点到 `apps/site/dist/` |
+| `pnpm fonts:check` | 检查标题字体是否缺字；`pnpm --filter @tpvpn/site fonts` 重新生成 |
 | `pnpm typecheck` | 所有包 `tsc --noEmit` |
 | `pnpm preview` | 预览构建产物 → http://localhost:5181 |
 
@@ -195,7 +200,7 @@ Surface(color = TpTokens.colorBgSurface, shape = RoundedCornerShape(TpTokens.rad
   "buildCommand": "corepack enable && corepack prepare pnpm@11.9.0 --activate && pnpm build:tokens && pnpm build:brand && pnpm --filter @tpvpn/site build",
   "installCommand": "corepack enable && corepack prepare pnpm@11.9.0 --activate && pnpm install --frozen-lockfile",
   "outputDirectory": "apps/site/dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true
 }
 ```
 
@@ -206,13 +211,13 @@ Surface(color = TpTokens.colorBgSurface, shape = RoundedCornerShape(TpTokens.rad
 3. **Project → Settings → Domains**，添加 `brand.tpvpn.com`。Vercel 会给出一条 CNAME 记录（通常是 `cname.vercel-dns.com`）；在 `tpvpn.com` 的 DNS 服务商处为 `brand` 子域名添加这条 CNAME，等待解析生效（Vercel 面板会自动检测并签发证书）。
 4. 之后每次 push 到 `main` 都会自动触发生产部署；其它分支 / PR 会得到各自的预览 URL。**不需要 GitHub Actions** 做部署——那是 GitHub Pages 的模式，Vercel 用自己的 GitHub App 监听仓库。
 
-因为是自定义根域名（不是 `/some-path/` 子路径），`vite.config.ts` 的 `base` 保持默认值 `'/'` 即可，**不需要设置 `BASE_PATH` 环境变量**；`apps/site/scripts/postbuild.mjs` 生成的 `dist/404.html` 在 Vercel 上是多余的（已用 `rewrites` 做 SPA 回退），留着无害。
+因为是自定义根域名（不是 `/some-path/` 子路径），`vite.config.ts` 的 `base` 保持默认值 `'/'` 即可，**不需要设置 `BASE_PATH` 环境变量**；构建时 `apps/site/scripts/prerender.mjs` 为每个路由写一个 HTML（`/brand/color` → `dist/brand/color.html`，由 `cleanUrls` 提供无后缀地址），其他地址由 Vercel 返回 `dist/404.html` 和 404 状态码。**不要加回 `rewrites` 全局回退**，否则未知地址会返回 200。
 
 [`ci.yml`](.github/workflows/ci.yml) 在 PR 与 push 时构建 token / brand / site、类型检查，并校验提交的 `dist/` 产物与源一致——这是代码质量闸门，独立于 Vercel 的部署流程。
 
 ## 版本策略
 
-- 遵循 [语义化版本](https://semver.org/lang/zh-CN/)，整个仓库使用同一版本号（当前 **1.0.0**）。
+- 遵循 [语义化版本](https://semver.org/lang/zh-CN/)，整个仓库使用同一版本号（当前 **2.0.0**）。
 - **token 即 API**：删除或重命名任一 semantic / component token → major；新增 token 或新增输出格式 → minor；仅调整数值且不影响契约（例如微调阴影透明度）→ patch。
 - 品牌资产（Logo 构成、色值）变更视为 major，需设计负责人评审。
 - 详见 [`docs/14-governance.md`](docs/14-governance.md) 与 [`CHANGELOG.md`](CHANGELOG.md)。
@@ -225,7 +230,11 @@ Surface(color = TpTokens.colorBgSurface, shape = RoundedCornerShape(TpTokens.rad
 | [shadcn/ui](https://ui.shadcn.com) | MIT | 26 个基础组件（new-york 风格），按 TP token 换肤 |
 | [Radix UI](https://www.radix-ui.com) | MIT | 无障碍交互基座 |
 | [Lucide](https://lucide.dev) | ISC | 图标 |
-| [Inter](https://rsms.me/inter/) | SIL OFL 1.1 | 主字体，字标描边 |
+| [Inter](https://rsms.me/inter/) | SIL OFL 1.1 | App 与后台界面字体，字标描边 |
+| [WDXL Lubrifont SC](https://github.com/NightFurySL2001/WD-XL-font) | SIL OFL 1.1 | 标题 |
+| [Allo](https://allo.joshpuckett.me) | SIL OFL 1.1 | 拉丁字母与数字 |
+| [Noto Sans Devanagari](https://github.com/notofonts/devanagari) | SIL OFL 1.1 | 印地语 |
+| MiSans（npm [`misans`](https://www.npmjs.com/package/misans)） | 小米 MiSans 许可协议 | 中文正文，构建时裁剪，不入库 |
 | [circle-flags](https://github.com/HatScripts/circle-flags) | MIT | 62 面圆形国旗 |
 | [Style Dictionary](https://styledictionary.com) | Apache-2.0 | token 编译 |
 
@@ -240,14 +249,14 @@ Surface(color = TpTokens.colorBgSurface, shape = RoundedCornerShape(TpTokens.rad
 
 ## English
 
-**TP VPN Design System** is the single source of truth for brand, design tokens, UI components and downloadable assets across every TP VPN surface — the Flutter app (iOS / Android), the Next.js marketing site, the admin console, future desktop clients and marketing collateral. Light mode only; one brand blue (`#1677FF`); restrained, premium, minimal. All values are defined in [`docs/BRIEF.md`](docs/BRIEF.md).
+Brand standard, seasonal skins, design tokens, UI components and downloads for **TP VPN** (TP 加速器). Version 2.0 has two standards. Public visuals (website, posters, social, WeChat, film, print) use the halftone landscape described in [`docs/16-press-visual.md`](docs/16-press-visual.md). App and console interfaces keep the tokens and components defined in [`docs/BRIEF.md`](docs/BRIEF.md). The logo is unchanged in both.
 
 **Packages**
 
 - `@tpvpn/tokens` — W3C DTCG token sources compiled with Style Dictionary v4 into CSS variables, a Tailwind v4 `@theme`, JSON, Dart, Swift, Kotlin/Compose, Android XML and a Figma Tokens Studio file.
 - `@tpvpn/brand` — logo sources (wordmark outlined to paths), Inter (OFL), circle-flags (MIT) and the generator that produces logo PNGs, app icons, social images and ZIP packs.
 - `@tpvpn/ui` — React 19 component kit: shadcn/ui (Radix) primitives themed with TP tokens plus VPN-specific components.
-- `@tpvpn/site` — the documentation and demo site (Vite 7 + React 19 + Tailwind 4), deployed on Vercel at <https://brand.tpvpn.com/> (see `vercel.json` and the deployment section above).
+- `@tpvpn/site` — the brand site (Vite 7 + React 19 + Tailwind 4, one prerendered HTML file per route), deployed on Vercel at <https://brand.tpvpn.com/> (see `vercel.json` and the deployment section above).
 
 **Quick start**
 

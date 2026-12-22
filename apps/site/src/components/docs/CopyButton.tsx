@@ -20,14 +20,14 @@ export function CopyButton({ text, label, className, size = 'md' }: CopyButtonPr
       onClick={() => void copy(text)}
       aria-label={copied ? '已复制' : (label ?? '复制')}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-sm border border-border-default bg-bg-surface font-medium text-fg-secondary transition-colors duration-200 hover:border-border-strong hover:text-fg-primary',
+        'inline-flex shrink-0 items-center gap-1.5 rounded-[8px] whitespace-nowrap bg-white font-medium text-fg-primary shadow-[inset_0_0_0_1.5px_var(--ink)] transition-colors duration-200 hover:bg-[var(--ink)] hover:text-white',
         size === 'sm' ? 'h-7 px-2 text-[11px]' : 'h-8 px-2.5 text-xs',
-        copied && 'border-status-success-border bg-status-success-bg text-status-success-fg hover:text-status-success-fg',
+        copied && 'bg-[#b8f2d6] hover:bg-[#b8f2d6] hover:text-fg-primary',
         className,
       )}
     >
       {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
-      <span aria-live="polite">{copied ? 'Copied' : label}</span>
+      <span aria-live="polite">{copied ? '已复制' : label}</span>
     </button>
   );
 }

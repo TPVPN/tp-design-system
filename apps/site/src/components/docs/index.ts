@@ -4,6 +4,7 @@
  */
 export { PageHeader, type PageHeaderProps } from './PageHeader';
 export { Section, SubSection, AnchorHeading, type SectionProps, type SubSectionProps } from './Section';
+export { Phrases } from './Phrases';
 export { Prose } from './Prose';
 export { Callout, type CalloutProps, type CalloutTone } from './Callout';
 export { DoDont, type DoDontProps } from './DoDont';
@@ -16,7 +17,7 @@ export { ColorRamp, type ColorRampProps, type ColorRampStep } from './ColorRamp'
 export { PropsTable, type PropsTableProps, type PropRow } from './PropsTable';
 export { DownloadCard, type DownloadCardProps } from './DownloadCard';
 export { DocTable } from './DocTable';
-export { ButtonLink, buttonVariants, type ButtonLinkProps } from './ButtonLink';
+export { ButtonLink, ButtonAnchor, buttonVariants, type ButtonLinkProps } from './ButtonLink';
 export { Grid, type GridProps } from './Grid';
 export { Kbd } from './Kbd';
 export { Pill, type PillProps, type PillTone } from './Pill';

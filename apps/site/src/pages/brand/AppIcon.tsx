@@ -222,7 +222,7 @@ export default function AppIconPage() {
           {IOS_ICON_ENTRIES.map((e, i) => {
             const px = iosPixelSize(e);
             return (
-              <tr key={`${e.filename}-${e.idiom}-${e.size}-${i}`} className="transition-colors hover:bg-bg-surface-hover">
+              <tr key={`${e.filename}-${e.idiom}-${e.size}-${i}`}>
                 <td>
                   <img src={brandUrl.appIcon('ios', e.filename)} alt="" width={28} height={28} draggable={false} style={{ borderRadius: IOS_MASK_RADIUS }} />
                 </td>
@@ -290,7 +290,7 @@ export default function AppIconPage() {
               const file = `ic_launcher-${size}.png`;
               const info = brandFile(`app-icon/android/${file}`);
               return (
-                <tr key={size} className="transition-colors hover:bg-bg-surface-hover">
+                <tr key={size}>
                   <td>
                     <img src={brandUrl.appIconAndroid(size)} alt="" width={28} height={28} draggable={false} />
                   </td>
@@ -324,7 +324,7 @@ export default function AppIconPage() {
             const info = brandFile(`app-icon/web/${file}`);
             const meta = WEB_META[file];
             return (
-              <tr key={file} className="transition-colors hover:bg-bg-surface-hover">
+              <tr key={file}>
                 <td>
                   <img src={brandUrl.appIconWeb(file)} alt="" width={28} height={28} draggable={false} />
                 </td>

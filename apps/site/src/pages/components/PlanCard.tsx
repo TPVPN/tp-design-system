@@ -29,7 +29,7 @@ const PLANS: Plan[] = [
     period: '月',
     description: '随时取消，按月续期',
     devices: 2,
-    features: ['2 台设备同时在线', '全部节点 · 智能选路', '公平使用（FUP）200 GB / 月', 'WireGuard · 无日志'],
+    features: ['2 台设备同时在线', '全部节点 · 智能选路', '公平使用（FUP）200 GB / 月', 'WireGuard · 不收集浏览内容'],
     cta: '选择月付',
   },
   {
@@ -39,7 +39,7 @@ const PLANS: Plan[] = [
     period: '年',
     description: '相当于 ¥19 / 月，省 32%',
     devices: 4,
-    features: ['4 台设备同时在线', 'IEPL 优选线路', '场景专线：自动 / 游戏 / AI / 交易所', '公平使用（FUP）300 GB / 月', 'WireGuard · 无日志'],
+    features: ['4 台设备同时在线', 'IEPL 优选线路', '场景专线：自动 / 游戏 / AI / 交易所', '公平使用（FUP）300 GB / 月', 'WireGuard · 不收集浏览内容'],
     cta: '选择年付',
   },
   {
@@ -93,12 +93,12 @@ export default function PlanCardPage() {
 <div className="grid gap-4 md:grid-cols-3">
   <PlanCard
     name="月付" price="¥28" period="月"${description ? `\n    description="随时取消，按月续期"` : ''}
-    features={['2 台设备同时在线', '全部节点 · 智能选路', '公平使用（FUP）200 GB / 月', 'WireGuard · 无日志']}
+    features={['2 台设备同时在线', '全部节点 · 智能选路', '公平使用（FUP）200 GB / 月', 'WireGuard · 不收集浏览内容']}
     cta={<Button variant="secondary" size="lg">选择月付</Button>}
   />
   <PlanCard
     name="年付" price="¥228" period="年"${description ? `\n    description="相当于 ¥19 / 月，省 32%"` : ''}${highlight === 'yearly' ? `\n    highlighted` : ''}${badge ? `\n    badge={<Tag tone="brand" size="md">推荐</Tag>}` : ''}
-    features={['4 台设备同时在线', 'IEPL 优选线路', '场景专线：自动 / 游戏 / AI / 交易所', '公平使用（FUP）300 GB / 月', 'WireGuard · 无日志']}
+    features={['4 台设备同时在线', 'IEPL 优选线路', '场景专线：自动 / 游戏 / AI / 交易所', '公平使用（FUP）300 GB / 月', 'WireGuard · 不收集浏览内容']}
     cta={<Button${highlight === 'yearly' ? '' : ' variant="secondary"'} size="lg">选择年付</Button>}
   />
   <PlanCard
@@ -247,7 +247,7 @@ export default function PlanCardPage() {
                 第一条永远是设备数（<strong>2 / 4 / 8 / 50</strong> 台），其后按「线路 → 场景 → 用量（FUP）→ 基础保障」排序；4–6 条，每条 ≤ 14 字。
               </li>
               <li>
-                只写真实能力：WireGuard、智能选路、场景专线（自动 / 游戏 / AI / 交易所）、IEPL 优选、固定出口 IP（企业）、无日志。<strong>不得</strong>宣称 Kill Switch、分流、广告拦截、桌面端。
+                只写真实能力：WireGuard、智能选路、场景专线（自动 / 游戏 / AI / 交易所）、IEPL 优选、固定出口 IP（企业）、不收集浏览内容。<strong>不得</strong>宣称 Kill Switch、分流、广告拦截、桌面端。
               </li>
               <li>高阶套餐不重复低阶已有的条目时，用「包含月付全部权益」作为第一条之后的一行。</li>
             </ul>

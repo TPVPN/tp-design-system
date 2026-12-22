@@ -39,7 +39,7 @@ export function DurationTable() {
         const ms = parseFloat(String(t.value)) || 0;
         const active = Boolean(on[t.key]);
         return (
-          <tr key={t.path} className="transition-colors hover:bg-bg-surface-hover">
+          <tr key={t.path}>
             <td>
               <CopyName text={t.path} />
               <p className="mt-0.5 mb-0 font-mono text-[11px] text-fg-muted">--duration-{t.key} · duration-(--duration-{t.key})</p>

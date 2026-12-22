@@ -1,5 +1,7 @@
 # 视觉升级 · Clarity in every connection
 
+> 历史记录。2.0 起公开视觉见 [16-press-visual.md](16-press-visual.md)，本文只对 App 与后台界面有效。
+
 2026-09-04 · 本轮保留品牌蓝 `#1677FF`、Logo 字形和品牌资产。继续使用 React、Tailwind、Radix 与 Lucide，不引入新的组件或字体依赖。
 
 ## 设计方向
