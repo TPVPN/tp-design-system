@@ -35,7 +35,7 @@ import { Button } from '@tpvpn/ui/components/ui/button';
 export default function ButtonPage() {
   return (
     <>
-      <PageHeader eyebrow="组件 · Components" title="按钮" en="Button" description="…" />
+      <PageHeader title="按钮" en="Button" description="…" />
       <Section id="preview" title="预览" en="Preview">
         <Preview code={`<Button>连接</Button>`}>
           <Button>连接</Button>

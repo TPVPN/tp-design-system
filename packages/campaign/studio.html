@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8" />
+<title>loading</title>
+<link rel="stylesheet" href="/misans/MiSans-Regular.min.css" />
+<link rel="stylesheet" href="/misans/MiSans-Demibold.min.css" />
+<style>
+  @font-face { font-family: 'TP Display'; src: url(fonts/WDXLLubrifontSC-Regular.ttf); }
+  * { box-sizing: border-box; margin: 0 }
+  html, body { background: transparent }
+  #stage { position: relative; overflow: hidden; width: var(--w); height: var(--h); font: 400 calc(30px * var(--u))/1.5 MiSans; color: #0b0820 }
+  #gl, #bird { position: absolute; inset: 0; width: 100%; height: 100% }
+  .tile { position: absolute; background: #fff; border-radius: calc(26px * var(--u)) }
+  .logo { left: var(--m); top: calc(var(--m) + var(--safe-top)); display: flex; align-items: center; gap: calc(16px * var(--u)); padding: calc(15px * var(--u)) calc(26px * var(--u)) calc(15px * var(--u)) calc(15px * var(--u)); font-weight: 600; font-size: calc(36px * var(--u)); line-height: 1 }
+  .logo img { width: calc(62px * var(--u)); height: calc(62px * var(--u)); display: block }
+  .date { right: var(--m); top: calc(var(--m) + var(--safe-top)); height: calc(92px * var(--u)); padding: 0 calc(26px * var(--u)); display: flex; align-items: center; font: 400 calc(46px * var(--u))/1 'TP Display' }
+  .bar { left: var(--m); right: var(--m); bottom: calc(var(--m) + var(--safe-bottom)); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: calc(36px * var(--u)); padding: calc(36px * var(--u)) }
+  .bar h2 { font: 400 calc(64px * var(--u))/1.14 'TP Display' }
+  .bar p { margin-top: calc(14px * var(--u)); font-size: calc(30px * var(--u)); line-height: 1.55; white-space: pre-line; color: #35314c }
+  .bar .qr { display: grid; justify-items: center; gap: calc(8px * var(--u)); font-weight: 600; font-size: calc(26px * var(--u)); line-height: 1.2 }
+  .bar .qr svg { width: calc(168px * var(--u)); height: calc(168px * var(--u)); display: block }
+  [data-bar=row] .bar { align-items: center; padding: calc(26px * var(--u)) calc(32px * var(--u)) }
+  [data-bar=row] .bar h2 { font-size: calc(50px * var(--u)) }
+  [data-bar=row] .bar p { font-size: calc(26px * var(--u)); margin-top: calc(8px * var(--u)) }
+  [data-bar=row] .bar .qr svg { width: calc(132px * var(--u)); height: calc(132px * var(--u)) }
+  [data-bar=qr] .bar { left: auto; top: 50%; bottom: auto; right: 44px; translate: 0 -50%; display: block; padding: 28px 28px 20px }
+  [data-bar=qr] .bar > div:first-child { display: none }
+  [data-bar=qr] .bar .qr svg { width: 214px; height: 214px }
+  [data-bar=qr] .bar .qr { font-size: 25px }
+  [data-bar=none] .bar, [data-logo=none] .logo, [data-logo=none] .date, [data-logo=corner] .date { display: none }
+  .follow { display: none; position: absolute; left: 6%; bottom: 60px; padding: 10px 22px; border-radius: 14px; background: #fff; font-weight: 600; font-size: 28px }
+  [data-bar=qr] .follow { display: block }
+  .overlay-only #gl, .overlay-only #bird { visibility: hidden }
+</style>
+<div id="stage">
+  <canvas id="gl"></canvas><canvas id="bird"></canvas>
+  <div class="tile logo"><img src="/press-root/public/brand/logo-mark.svg" alt="" /><span></span></div>
+  <div class="tile date"></div>
+  <div class="tile bar"><div><h2></h2><p></p></div><div class="qr"><i></i><span></span></div></div>
+  <div class="follow"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/press-root/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+  import { Press } from '/press-root/components/press/scene.js';
+  import { SHOTS, partsOf } from '/press-root/components/press/shots.js';
+  import { FORMATS, FILMS } from './formats.js';
+  const q = new URLSearchParams(location.search), id = q.get('skin') ?? 'base', lang = q.get('lang') ?? 'zh';
+  const skin = id === 'base' ? null : (await import(`/press-root/components/press/skins/${id}.js`)).default;
+  const copy = (await (await fetch(`copy/${id}.json`)).json())[lang];
+  const shots = { ...SHOTS, ...skin?.shots };
+  const $ = (s) => document.querySelector(s), stage = $('#stage'), gl = $('#gl'), birdCv = $('#bird');
+  const P = new Press(gl, { earth: '/press-root/public/media/press/2026-12-22/earth.webp', still: true, skin });
+  const sprite = new Image(); sprite.src = '/press-root/public/media/press/2026-12-22/' + (skin?.bird ?? 'swallow.png'); await sprite.decode();
+  await document.fonts.load('40px "TP Display"', '隔'); await document.fonts.load('400 40px MiSans', '隔'); await document.fonts.load('600 40px MiSans', '隔');
+  await P.prepare(['land', 'globe', 'flow'], true);
+  let F, env, titleH = 0;
+  /** Lays a format out: tiles in HTML, the big title into the picture (behind the nearest ridge). */
+  window.setup = (name, over = {}) => {
+    const like = FILMS[name];
+    F = { ...(like ? { ...FORMATS[like.like], ...like } : FORMATS[name]), ...skin?.formats?.[name], ...over };
+    const { w, h } = F, u = Math.min(w, h * 1.0, (w * h) ** 0.5 * 0.8) / 1080 * (F.print ? 1 : 1), m = Math.round(w > h ? h * 0.05 : w * 0.045);
+    for (const [k, v] of Object.entries({ '--w': w + 'px', '--h': h + 'px', '--u': u, '--m': m + 'px', '--safe-top': (F.safe?.[0] ?? 0) * h + 'px', '--safe-bottom': (F.safe?.[1] ?? 0) * h + 'px' })) stage.style.setProperty(k, v);
+    stage.dataset.bar = F.bar; stage.dataset.logo = F.logo ?? 'tile';
+    $('.logo span').textContent = copy.brand; $('.date').textContent = copy.date ?? ''; $('.date').hidden = !copy.date; if (!copy.date) $('.date').style.display = 'none';
+    $('.bar h2').textContent = copy.lead; $('.bar p').textContent = copy.body; $('.qr i').innerHTML = window.QR ?? ''; $('.qr span').textContent = copy.url;
+    $('.follow').textContent = copy.follow ?? '';
+    P.dot = F.dot; P.resize(w, h);
+    birdCv.width = w; birdCv.height = h;
+    env = { tall: w / h < 1.1, mouse: { x: 0, y: 0 }, vh: h, vw: w, still: true, side: !!F.side, format: name };
+    if (F.title) {
+      const T = F.title, rows = T.lines === 1 ? [copy.title.join(T.gap ?? ' ')] : copy.title;
+      P.text('h', (x, W) => {
+        let size = T.size * W * (copy.titleScale ?? 1);
+        const set = () => { x.font = `${size}px "TP Display"`; };
+        set(); const wide = Math.max(...rows.map((r) => x.measureText(r).width)), room = W * (F.side ? 0.47 : 1 - 2 * (T.x ?? 0.045));
+        if (wide > room) { size *= room / wide; set(); }
+        x.textAlign = T.align ?? 'center'; x.textBaseline = 'alphabetic';
+        const lead = size * 1.08, top = h * T.y - (rows.length * lead) / 2; titleH = rows.length * lead;
+        rows.forEach((r, i) => x.fillText(r, T.align === 'left' ? W * T.x : W / 2, top + lead * i + size * 0.9));
+      });
+    }
+    return { w, h };
+  };
+  const drawBird = (x, y, frame, face = 1, scale = 1) => {
+    const c = birdCv.getContext('2d'), k = Math.max(1, Math.round((F.w < F.h ? F.w : F.h * 0.82) / 48 / 6.2 * scale)); c.imageSmoothingEnabled = false; c.clearRect(0, 0, F.w, F.h);
+    if (x == null) return; c.save(); c.translate(Math.round((x * F.w) / k) * k, Math.round((y * F.h) / k) * k); c.scale(face, 1); c.drawImage(sprite, (Math.floor(frame) % 6) * 48, 0, 48, 40, -24 * k, -20 * k, 48 * k, 40 * k); c.restore();
+  };
+  /** One frame. `shot` name, `p` progress, `t` seconds, `title` { show, y }, `bird` [x, y, frame, face]. */
+  window.draw = ({ shot = 'dawn', p = 0, t = 2, dev = 1, title = {}, bird = null } = {}) => {
+    const v = shots[shot](p, t, env);
+    if (F.tilt && v.look) v.look[1] += F.tilt * (v.tilt ?? 1);
+    if (F.near != null) v.near = F.near;
+    if (F.air != null) v.air = F.air;
+    if (F.title && title) v.type = { slot: 'h', cy: 0.5, s: 1, y: (title.y ?? 0) * F.h, show: title.show ?? 1 };
+    P.render(v, null, 1e5, t, dev); drawBird(...(bird ?? []));
+  };
+  /** The still of a format, as its skin wants it (`poster` in the skin file) or as the standard. */
+  window.still = (name) => { setup(name); draw({ t: 2, bird: F.bird && [...F.bird, 1, 1], ...skin?.poster, ...skin?.posters?.[name], ...(F.shot ? { shot: F.shot } : {}) }); };
+  const ease = (k) => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
+  /** Standard film: the picture prints in, the title prints in, the swallow crosses, everything rests. A skin may bring `film(t, T, env)`. */
+  window.frame = (t, T) => {
+    const base = { shot: 'dawn', p: ease(t / T) * 0.22, t: t + 1, dev: Math.min(1, t / 1.3), title: { show: ease((t - 0.9) / 1.4), y: (1 - ease((t - 0.7) / 1.8)) * 0.02 },
+      bird: [-0.12 + 1.3 * ((t - 1.6) / (T - 1.6)), 0.55 - 0.05 * Math.sin(t * 1.3) - 0.04 * (t / T), t * 9, 1] };
+    draw({ ...base, ...skin?.film?.(t, T, env, base) });
+    const c = (window.__c ??= document.createElement('canvas')); c.width = F.w; c.height = F.h; const x = c.getContext('2d'); x.drawImage(gl, 0, 0); x.drawImage(birdCv, 0, 0);
+    return c.toDataURL('image/jpeg', 0.95);
+  };
+  document.title = 'ready';
+</script>
+</html>

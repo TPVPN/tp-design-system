@@ -1,21 +1,16 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
-import { FlagProvider } from '@tpvpn/ui/components/tp/flag';
-import App from '@/app/App';
-import { asset } from '@/lib/assets';
+import { BASENAME, Root } from '@/app/Root';
+import { preloadPage } from '@/app/routes';
 import '@/index.css';
 
-// Vite's BASE_URL always ends with "/" ("/" or "/tp-design-system/"); React Router wants no trailing slash.
-const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+const container = document.getElementById('root')!;
+const root = <Root router={(app) => <BrowserRouter basename={BASENAME}>{app}</BrowserRouter>} />;
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <BrowserRouter basename={basename}>
-      {/* circle-flags live in public/brand/flags (mirrored from @tpvpn/brand) */}
-      <FlagProvider baseUrl={asset('brand/flags/')}>
-        <App />
-      </FlagProvider>
-    </BrowserRouter>
-  </StrictMode>,
-);
+if (container.firstElementChild) {
+  // Prerendered page (scripts/prerender.mjs): have its code ready, then take over the markup that is already there.
+  const path = window.location.pathname.slice(BASENAME === '/' ? 0 : BASENAME.length).replace(/(.)\/$/, '$1') || '/';
+  void Promise.resolve(preloadPage(path)).finally(() => hydrateRoot(container, root));
+} else {
+  createRoot(container).render(root);
+}

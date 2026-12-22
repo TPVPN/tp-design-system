@@ -16,8 +16,8 @@ export interface StateTileProps {
 export function StateTile({ label, hint, simulated = false, children, className }: StateTileProps) {
   return (
     <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border-default bg-bg-surface shadow-level-1">
-      <div className={cn('flex min-h-28 flex-1 items-center justify-center bg-bg-canvas p-5', className)}>{children}</div>
-      <div className="flex items-start justify-between gap-2 border-t border-border-subtle px-3.5 py-2.5">
+      <div className={cn('app-scope flex min-h-28 flex-1 items-center justify-center bg-bg-canvas p-5', className)}>{children}</div>
+      <div className="flex items-start justify-between gap-2 border-t-2 border-border-default px-3.5 py-2.5">
         <div className="min-w-0">
           <p className="text-xs font-medium text-fg-primary">{label}</p>
           {hint && <p className="mt-1 break-words font-mono text-[13px] leading-5 text-fg-muted">{hint}</p>}

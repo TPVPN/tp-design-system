@@ -1,6 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { useLocation } from 'react-router';
-import { ArrowUp } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 interface Heading {
@@ -28,8 +27,8 @@ function collectHeadings(root: HTMLElement | null): Heading[] {
     .map((h) => ({ id: h.id, text: headingLabel(h), level: h.tagName === 'H2' ? 2 : 3 }));
 }
 
-/** Right rail (≥ xl, 220px): builds from h2/h3 in the article and tracks the active one. */
-export function Toc({ containerRef, compact = false }: { containerRef: RefObject<HTMLElement | null>; compact?: boolean }) {
+/** Right rail (≥ xl): builds from h2/h3 in the article and tracks the active one. */
+export function Toc({ containerRef }: { containerRef: RefObject<HTMLElement | null> }) {
   const { pathname } = useLocation();
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -88,28 +87,11 @@ export function Toc({ containerRef, compact = false }: { containerRef: RefObject
     return () => io.disconnect();
   }, [headings]);
 
-  if (compact) {
-    return headings.length > 0 ? (
-      <details key={pathname} className="mb-8 rounded-lg border border-border-default bg-bg-surface xl:hidden">
-        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-fg-secondary">本页目录</summary>
-        <nav aria-label="本页目录" className="grid max-h-64 overflow-y-auto border-t border-border-subtle p-2">
-          {headings.map((h) => (
-            <a key={h.id} href={`#${h.id}`} onClick={(e) => e.currentTarget.closest('details')?.removeAttribute('open')}
-              className={cn('rounded-sm px-3 py-3 text-sm text-fg-secondary hover:bg-blue-50 hover:text-blue-700', h.level === 3 && 'pl-6')}>
-              {h.text}
-            </a>
-          ))}
-        </nav>
-      </details>
-    ) : null;
-  }
-
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[208px] shrink-0 overflow-y-auto overscroll-contain py-14 pl-6 xl:block">
-      {headings.length > 0 && (
+    <aside className="sticky top-[var(--header-h)] hidden h-[calc(100dvh-var(--header-h))] w-[196px] shrink-0 overflow-y-auto overscroll-contain py-9 pl-4 xl:block">
+      {headings.length > 1 && (
         <nav aria-label="本页目录">
-          <p className="eyebrow mb-3 text-fg-muted">本页目录</p>
-          <ul className="flex flex-col border-l border-border-default">
+          <ul className="flex flex-col">
             {headings.map((h) => {
               const active = h.id === activeId;
               return (
@@ -118,11 +100,11 @@ export function Toc({ containerRef, compact = false }: { containerRef: RefObject
                     href={`#${h.id}`}
                     aria-current={active ? 'location' : undefined}
                     className={cn(
-                      '-ml-px block border-l-2 py-1 pr-2 text-[13px] leading-5 transition-colors duration-200',
-                      h.level === 3 ? 'pl-6' : 'pl-3',
+                      'relative block py-1.5 text-[14px] leading-snug transition-colors duration-200',
+                      h.level === 3 ? 'pl-8' : 'pl-5',
                       active
-                        ? 'border-blue-600 font-medium text-blue-700'
-                        : 'border-transparent text-fg-muted hover:border-border-strong hover:text-fg-primary',
+                        ? 'font-semibold text-fg-primary before:absolute before:top-[11px] before:left-0 before:size-2.5 before:bg-[var(--blue)]'
+                        : 'text-fg-secondary hover:text-fg-primary',
                     )}
                   >
                     {h.text}
@@ -131,17 +113,6 @@ export function Toc({ containerRef, compact = false }: { containerRef: RefObject
               );
             })}
           </ul>
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-            }}
-            className="mt-6 inline-flex items-center gap-1 text-[12px] text-fg-muted transition-colors hover:text-fg-primary"
-          >
-            <ArrowUp className="size-3.5" aria-hidden />
-            回到顶部
-          </a>
         </nav>
       )}
     </aside>

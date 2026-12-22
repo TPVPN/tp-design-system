@@ -1,0 +1,21 @@
+{
+  "zh": {
+    "brand": "TP 加速器",
+    "date": "01.01",
+    "title": ["跨时区", "跨新年"],
+    "lead": "哪里零点，都在一起",
+    "body": "和家里连线，看跨年晚会，和朋友开黑。\n自有节点覆盖亚洲、欧洲与美洲。",
+    "url": "tpvpn.com",
+    "follow": "扫码下载 TP 加速器"
+  },
+  "en": {
+    "brand": "TP VPN",
+    "date": "01.01",
+    "title": ["Midnight,", "everywhere."],
+    "titleScale": 0.72,
+    "lead": "Count down with everyone",
+    "body": "Call home, watch the shows, play with friends.\nOur own nodes in Asia, Europe and the Americas.",
+    "url": "tpvpn.com",
+    "follow": "Scan to get TP VPN"
+  }
+}

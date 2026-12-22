@@ -10,7 +10,7 @@ export interface GridProps extends HTMLAttributes<HTMLDivElement> {
 const COLS: Record<NonNullable<GridProps['cols']>, string> = {
   1: 'grid-cols-1',
   2: 'grid-cols-1 @min-[480px]:grid-cols-2',
-  3: 'grid-cols-1 @min-[480px]:grid-cols-2 @min-[720px]:grid-cols-3',
+  3: 'grid-cols-1 @min-[480px]:grid-cols-2 @min-[680px]:grid-cols-3',
   4: 'grid-cols-2 @min-[720px]:grid-cols-4',
   5: 'grid-cols-2 @min-[560px]:grid-cols-3 @min-[800px]:grid-cols-5',
   6: 'grid-cols-2 @min-[480px]:grid-cols-3 @min-[800px]:grid-cols-6',

@@ -1,0 +1,1097 @@
+{
+  "base": {
+    "main": [
+      "#ff7d9c",
+      "#1677ff",
+      "#1db48c",
+      "#ffc21a",
+      "#ff4326"
+    ],
+    "type": "#FF4326",
+    "dawn": {
+      "sky": [
+        "#CFE6FF",
+        "#FFFFFF",
+        "#FFE1EA",
+        "#FFA9C0",
+        "#FF7D9C"
+      ],
+      "moon": [
+        "#FFE27A",
+        "#FFC21A"
+      ],
+      "land": [
+        "#FFE9EE",
+        "#BDEFD9",
+        "#1DB48C",
+        "#1677FF",
+        "#0A2AA0"
+      ],
+      "sea": [
+        "#FFF4F7",
+        "#FFB9CC",
+        "#5BA8FF",
+        "#1677FF",
+        "#1677FF"
+      ],
+      "obj": [
+        "#FFFFFF",
+        "#FF4326"
+      ],
+      "type": "#FF4326"
+    },
+    "night": {
+      "sky": [
+        "#0A0F45",
+        "#1626A0",
+        "#2F55F5",
+        "#7FB2FF",
+        "#FFC9DA"
+      ],
+      "moon": [
+        "#FFF7CF",
+        "#FFD84D"
+      ],
+      "land": [
+        "#5D8CFF",
+        "#2A49E0",
+        "#1424A0",
+        "#0B1360",
+        "#070A33"
+      ],
+      "sea": [
+        "#FFE9A8",
+        "#6E9BFF",
+        "#2236D0",
+        "#101A7C",
+        "#0A0F45"
+      ],
+      "obj": [
+        "#FFE27A",
+        "#FF7D9C",
+        "#3A1488"
+      ],
+      "type": "#FF5C7A"
+    },
+    "current": [
+      "#FF5A1F",
+      "#FF7A2E",
+      "#FFA63D",
+      "#FFD75E"
+    ],
+    "ink": [
+      "#0B0820",
+      "#3A1FB8",
+      "#7C4DFF",
+      "#C9B2FF"
+    ],
+    "formats": {}
+  },
+  "xmas": {
+    "main": [
+      "#4467e0",
+      "#ffd24a",
+      "#9c1232",
+      "#0b6a55",
+      "#ffa3c4"
+    ],
+    "type": "#fff7e8",
+    "dawn": {
+      "sky": [
+        "#0d1f66",
+        "#1b38ad",
+        "#4467e0",
+        "#9a8df2",
+        "#ffa3c4"
+      ],
+      "moon": [
+        "#fffaf0",
+        "#ffdf9a"
+      ],
+      "land": [
+        "#ffffff",
+        "#c9e2ff",
+        "#38a07c",
+        "#0b6a55",
+        "#072c4f"
+      ],
+      "sea": [
+        "#ffe9cf",
+        "#b4ceff",
+        "#5577e6",
+        "#2347c4",
+        "#0d1f66"
+      ],
+      "obj": [
+        "#ffffff",
+        "#ffd24a",
+        "#e8372c",
+        "#9c1232",
+        "#2a0a38"
+      ],
+      "type": "#fff7e8"
+    },
+    "night": {
+      "sky": [
+        "#07103d",
+        "#0f2a7a",
+        "#1f6f8f",
+        "#4fd1a5",
+        "#d9ffd0"
+      ],
+      "moon": [
+        "#fffaf0",
+        "#ffdf9a"
+      ],
+      "land": [
+        "#dcebff",
+        "#7fa6f0",
+        "#1f5fa0",
+        "#0b3a62",
+        "#061a3c"
+      ],
+      "sea": [
+        "#ffe08a",
+        "#6fd8c0",
+        "#1f6f9f",
+        "#0f2a7a",
+        "#07103d"
+      ],
+      "obj": [
+        "#ffffff",
+        "#ffd24a",
+        "#e8372c",
+        "#9c1232",
+        "#2a0a38"
+      ],
+      "type": "#fffaf0"
+    },
+    "current": [
+      "#0b6a55",
+      "#12876a",
+      "#3bb487",
+      "#c6efc0"
+    ],
+    "ink": [
+      "#07103d",
+      "#1a3aa8",
+      "#5b86f5",
+      "#d3e4ff"
+    ],
+    "formats": {}
+  },
+  "newyear": {
+    "main": [
+      "#c81e96",
+      "#25cdb8",
+      "#2c1494",
+      "#f0803c",
+      "#8a24b8"
+    ],
+    "type": "#fff6e0",
+    "dawn": {
+      "sky": [
+        "#120a52",
+        "#2a1290",
+        "#6a17b0",
+        "#c81e96",
+        "#ff5f8f",
+        "#ffb27a"
+      ],
+      "moon": [
+        "#ff3d9a",
+        "#ffc94f",
+        "#fff4d6",
+        "#25cdb8",
+        "#0a7f9c"
+      ],
+      "land": [
+        "#ffd9b0",
+        "#ff6fa6",
+        "#7a24c4",
+        "#2c1494",
+        "#0f0848"
+      ],
+      "sea": [
+        "#ffd9b0",
+        "#ff6fa6",
+        "#8a24b8",
+        "#34159c",
+        "#140a58"
+      ],
+      "obj": [
+        "#fff4d6",
+        "#ffc94f",
+        "#f0803c",
+        "#c01a7c",
+        "#34148c",
+        "#120a4a"
+      ],
+      "type": "#fff6e0"
+    },
+    "night": {
+      "sky": [
+        "#2f6cf0",
+        "#7fb8ff",
+        "#cfe8ff",
+        "#fff0cc",
+        "#ffd46a",
+        "#ffa04a"
+      ],
+      "moon": [
+        "#ff5436",
+        "#ff8a3c",
+        "#ffd24a",
+        "#ff3d9a",
+        "#fffbe6"
+      ],
+      "land": [
+        "#fff0b8",
+        "#ffc94f",
+        "#ff944a",
+        "#3a5ee0",
+        "#1a2a9c"
+      ],
+      "sea": [
+        "#fff6d0",
+        "#ffd46a",
+        "#8cc0ff",
+        "#3f78f0",
+        "#1c3cc0"
+      ],
+      "obj": [
+        "#fff4d6",
+        "#ffc94f",
+        "#f0803c",
+        "#c01a7c",
+        "#2c1a94",
+        "#120a4a"
+      ],
+      "type": "#1b0f78"
+    },
+    "current": [
+      "#c0106e",
+      "#e02584",
+      "#ff6a94",
+      "#ffd9a0"
+    ],
+    "ink": [
+      "#0e0840",
+      "#2c1a9c",
+      "#6f55f2",
+      "#ffe2a8"
+    ],
+    "formats": {
+      "story": {
+        "title": {
+          "size": 0.285,
+          "y": 0.365,
+          "lines": 2
+        },
+        "bird": [
+          0.85,
+          0.63
+        ]
+      },
+      "film-tall": {
+        "title": {
+          "size": 0.285,
+          "y": 0.365,
+          "lines": 2
+        }
+      },
+      "xhs": {
+        "title": {
+          "size": 0.262,
+          "y": 0.325,
+          "lines": 2
+        },
+        "bird": [
+          0.82,
+          0.62
+        ]
+      },
+      "print": {
+        "title": {
+          "size": 0.262,
+          "y": 0.32,
+          "lines": 2
+        },
+        "bird": [
+          0.82,
+          0.62
+        ]
+      },
+      "wechat-card": {
+        "title": {
+          "size": 0.262,
+          "y": 0.33,
+          "lines": 2
+        },
+        "bird": [
+          0.82,
+          0.625
+        ]
+      },
+      "square": {
+        "title": {
+          "size": 0.2,
+          "y": 0.335,
+          "lines": 2
+        },
+        "bird": [
+          0.78,
+          0.63
+        ]
+      },
+      "wide": {
+        "bird": [
+          0.478,
+          0.645
+        ]
+      },
+      "wechat-cover": {
+        "bird": [
+          0.482,
+          0.7
+        ]
+      },
+      "wechat-follow": {
+        "title": {
+          "size": 0.132,
+          "y": 0.38,
+          "lines": 2,
+          "align": "left",
+          "x": 0.05
+        }
+      },
+      "wechat-thumb": {
+        "title": {
+          "size": 0.235,
+          "y": 0.28,
+          "lines": 2
+        },
+        "tilt": 4,
+        "air": 0.4
+      },
+      "wechat-divider": {
+        "bird": [
+          0.64,
+          0.4
+        ],
+        "air": 0.08
+      }
+    }
+  },
+  "spring": {
+    "main": [
+      "#e93424",
+      "#103a78",
+      "#ffd84a",
+      "#1b9e8b",
+      "#4a0826"
+    ],
+    "type": "#fff5dd",
+    "dawn": {
+      "sky": [
+        "#a80d20",
+        "#cf1a1e",
+        "#e93424",
+        "#ff7456",
+        "#ffb7a6",
+        "#fff0e6"
+      ],
+      "moon": [
+        "#ffe58c",
+        "#ffc42e",
+        "#f79a1e"
+      ],
+      "land": [
+        "#ffd98f",
+        "#8fd8b4",
+        "#1b9e8b",
+        "#0c6a83",
+        "#103a78"
+      ],
+      "sea": [
+        "#ffe2a0",
+        "#8fdccb",
+        "#1c9aa1",
+        "#0d6787",
+        "#0c3b69"
+      ],
+      "obj": [
+        "#fff7dc",
+        "#ffd84a",
+        "#f5a01c",
+        "#c2182c",
+        "#4a0826"
+      ],
+      "type": "#fff5dd"
+    },
+    "night": {
+      "sky": [
+        "#160a42",
+        "#34126e",
+        "#7a2090",
+        "#d9487c",
+        "#ffa07c",
+        "#ffe3b8"
+      ],
+      "moon": [
+        "#ffe58c",
+        "#ffc42e",
+        "#ff6a4a"
+      ],
+      "land": [
+        "#3f8f9f",
+        "#1f6489",
+        "#173f78",
+        "#141f58",
+        "#0d0f38"
+      ],
+      "sea": [
+        "#ffd46a",
+        "#f0705e",
+        "#6a2a92",
+        "#2a1468",
+        "#160a42"
+      ],
+      "obj": [
+        "#fff3c4",
+        "#ffd23f",
+        "#f58a1c",
+        "#d01f30",
+        "#3d0828"
+      ],
+      "type": "#fff5dd"
+    },
+    "current": [
+      "#d6246a",
+      "#ef4a86",
+      "#ff8fb0",
+      "#ffdbe0"
+    ],
+    "ink": [
+      "#04222c",
+      "#0a5f6e",
+      "#2fbfa8",
+      "#ffe58c"
+    ],
+    "formats": {
+      "story": {
+        "title": {
+          "size": 0.34,
+          "y": 0.364,
+          "lines": 2
+        },
+        "bird": [
+          0.875,
+          0.6
+        ]
+      },
+      "film-tall": {
+        "title": {
+          "size": 0.34,
+          "y": 0.364,
+          "lines": 2
+        }
+      },
+      "xhs": {
+        "title": {
+          "size": 0.3,
+          "y": 0.336,
+          "lines": 2
+        },
+        "bird": [
+          0.88,
+          0.62
+        ]
+      },
+      "wechat-card": {
+        "title": {
+          "size": 0.3,
+          "y": 0.336,
+          "lines": 2
+        },
+        "bird": [
+          0.88,
+          0.62
+        ]
+      },
+      "print": {
+        "title": {
+          "size": 0.32,
+          "y": 0.332,
+          "lines": 2
+        },
+        "bird": [
+          0.88,
+          0.62
+        ]
+      },
+      "square": {
+        "title": {
+          "size": 0.21,
+          "y": 0.332,
+          "lines": 2
+        },
+        "bird": [
+          0.2,
+          0.64
+        ]
+      },
+      "wide": {
+        "bird": [
+          0.48,
+          0.2
+        ]
+      },
+      "wechat-thumb": {
+        "title": {
+          "size": 0.27,
+          "y": 0.31,
+          "lines": 2
+        }
+      },
+      "wechat-divider": {
+        "bird": [
+          0.3,
+          0.5
+        ],
+        "air": 0.06
+      },
+      "wechat-cover": {
+        "bird": [
+          0.405,
+          0.2
+        ]
+      },
+      "wechat-follow": {
+        "title": {
+          "size": 0.125,
+          "y": 0.39,
+          "lines": 2,
+          "align": "left",
+          "x": 0.05
+        }
+      }
+    }
+  },
+  "lantern": {
+    "main": [
+      "#b83a72",
+      "#ffc53d",
+      "#0b1f42",
+      "#b7c4f2",
+      "#7a3fa6"
+    ],
+    "type": "#fff6dc",
+    "dawn": {
+      "sky": [
+        "#25093f",
+        "#4a1064",
+        "#7d1f72",
+        "#b83a72",
+        "#ff8f5e"
+      ],
+      "moon": [
+        "#fffdf2",
+        "#e3eaff",
+        "#b7c4f2"
+      ],
+      "land": [
+        "#f3b7cf",
+        "#9a86d8",
+        "#2f8294",
+        "#134c66",
+        "#0b1f42"
+      ],
+      "sea": [
+        "#f6f2ff",
+        "#b7a4f0",
+        "#7a3fa6",
+        "#471a70",
+        "#260b48"
+      ],
+      "obj": [
+        "#fff6cf",
+        "#ffc53d",
+        "#ff7a1c",
+        "#d92b3c",
+        "#6a0f3f"
+      ],
+      "type": "#fff6dc"
+    },
+    "night": {
+      "sky": [
+        "#06182b",
+        "#0b3049",
+        "#176078",
+        "#5fa9a6",
+        "#ffc58a"
+      ],
+      "moon": [
+        "#fffdf2",
+        "#e3eaff",
+        "#b7c4f2"
+      ],
+      "land": [
+        "#a9d8d2",
+        "#4b9aa3",
+        "#175a72",
+        "#0b3049",
+        "#06182b"
+      ],
+      "sea": [
+        "#fff1cf",
+        "#7fc4c0",
+        "#1f6a80",
+        "#0d3a54",
+        "#071d31"
+      ],
+      "obj": [
+        "#fff6cf",
+        "#ffc53d",
+        "#ff7a1c",
+        "#d92b3c",
+        "#6a0f3f"
+      ],
+      "type": "#fff6dc"
+    },
+    "current": [
+      "#0e3f58",
+      "#17657c",
+      "#3fa3a8",
+      "#ffd59a"
+    ],
+    "ink": [
+      "#25093f",
+      "#6a1a86",
+      "#c95cc0",
+      "#ffd9ee"
+    ],
+    "formats": {
+      "story": {
+        "title": {
+          "size": 0.32,
+          "y": 0.362,
+          "lines": 2
+        }
+      },
+      "film-tall": {
+        "title": {
+          "size": 0.32,
+          "y": 0.362,
+          "lines": 2
+        }
+      },
+      "xhs": {
+        "title": {
+          "size": 0.28,
+          "y": 0.325,
+          "lines": 2
+        }
+      },
+      "wechat-card": {
+        "title": {
+          "size": 0.28,
+          "y": 0.33,
+          "lines": 2
+        }
+      },
+      "print": {
+        "title": {
+          "size": 0.285,
+          "y": 0.32,
+          "lines": 2
+        }
+      },
+      "square": {
+        "title": {
+          "size": 0.205,
+          "y": 0.345,
+          "lines": 2
+        }
+      },
+      "wechat-thumb": {
+        "title": {
+          "size": 0.25,
+          "y": 0.385,
+          "lines": 2
+        }
+      }
+    }
+  },
+  "bloom": {
+    "main": [
+      "#35b4ee",
+      "#ee2f1c",
+      "#c6e63c",
+      "#141a58",
+      "#1c9c68"
+    ],
+    "type": "#0b4a34",
+    "dawn": {
+      "sky": [
+        "#35b4ee",
+        "#7ed4f8",
+        "#d3f3f6",
+        "#fffbdc",
+        "#ffe98c"
+      ],
+      "moon": [
+        "#fff6f8",
+        "#ffd3e0",
+        "#ff9dbb",
+        "#f2648f",
+        "#c23a6c",
+        "#6a2c4a"
+      ],
+      "land": [
+        "#fffbd6",
+        "#ffe01f",
+        "#c6e63c",
+        "#58c45e",
+        "#1c9c68",
+        "#0f6d5e"
+      ],
+      "sea": [
+        "#ffffff",
+        "#cdf4ee",
+        "#7fd9e4",
+        "#35abe0",
+        "#1c7fd0"
+      ],
+      "obj": [
+        "#ffffff",
+        "#ff9dbb",
+        "#ffd21f",
+        "#ee2f1c",
+        "#2746c4",
+        "#141a58"
+      ],
+      "type": "#0b4a34"
+    },
+    "night": {
+      "sky": [
+        "#10244f",
+        "#1c4577",
+        "#3a8796",
+        "#a9cf9c",
+        "#ffe08c"
+      ],
+      "moon": [
+        "#fff3bf",
+        "#ffd0dc",
+        "#f28fb4",
+        "#99508c",
+        "#2b1f4d"
+      ],
+      "land": [
+        "#ffe27a",
+        "#8fb862",
+        "#33806a",
+        "#1c505f",
+        "#133252",
+        "#0b1c3a"
+      ],
+      "sea": [
+        "#fff0b0",
+        "#93d2b2",
+        "#30869a",
+        "#1b4a76",
+        "#10244f"
+      ],
+      "obj": [
+        "#ffffff",
+        "#ff9dbb",
+        "#ffd21f",
+        "#ee2f1c",
+        "#2746c4",
+        "#141a58"
+      ],
+      "type": "#fff3bf"
+    },
+    "current": [
+      "#d62c66",
+      "#ea4a7e",
+      "#ff86a9",
+      "#ffd3de"
+    ],
+    "ink": [
+      "#10195a",
+      "#2b3fb8",
+      "#8f7be8",
+      "#ffc4dc"
+    ],
+    "formats": {
+      "story": {
+        "title": {
+          "size": 0.325,
+          "y": 0.358,
+          "lines": 2
+        },
+        "bird": [
+          0.15,
+          0.6
+        ]
+      },
+      "film-tall": {
+        "title": {
+          "size": 0.325,
+          "y": 0.358,
+          "lines": 2
+        }
+      },
+      "xhs": {
+        "title": {
+          "size": 0.265,
+          "y": 0.33,
+          "lines": 2
+        },
+        "bird": [
+          0.14,
+          0.61
+        ]
+      },
+      "print": {
+        "title": {
+          "size": 0.265,
+          "y": 0.318,
+          "lines": 2
+        },
+        "bird": [
+          0.14,
+          0.61
+        ]
+      },
+      "wechat-card": {
+        "title": {
+          "size": 0.265,
+          "y": 0.33,
+          "lines": 2
+        },
+        "bird": [
+          0.14,
+          0.61
+        ]
+      },
+      "square": {
+        "title": {
+          "size": 0.185,
+          "y": 0.36,
+          "lines": 2,
+          "align": "left",
+          "x": 0.05
+        },
+        "bird": [
+          0.2,
+          0.64
+        ]
+      },
+      "wechat-cover": {
+        "bird": [
+          0.47,
+          0.34
+        ]
+      },
+      "wechat-divider": {
+        "bird": [
+          0.24,
+          0.42
+        ]
+      },
+      "wechat-thumb": {
+        "title": {
+          "size": 0.28,
+          "y": 0.315,
+          "lines": 2
+        }
+      }
+    }
+  },
+  "canton": {
+    "main": [
+      "#ffc870",
+      "#1f4fd6",
+      "#c51f1c",
+      "#0f8f93",
+      "#0c1c62"
+    ],
+    "type": "#12309e",
+    "dawn": {
+      "sky": [
+        "#2fbfae",
+        "#7fdcc0",
+        "#ffeebd",
+        "#ffe39a",
+        "#ffc870"
+      ],
+      "moon": [
+        "#fffdf0",
+        "#ffd23f"
+      ],
+      "land": [
+        "#fff4cd",
+        "#b9ecc4",
+        "#4ccaa4",
+        "#119784",
+        "#0a5f73"
+      ],
+      "sea": [
+        "#fff8df",
+        "#a5ead2",
+        "#35c0ac",
+        "#0f8f93",
+        "#1450a8"
+      ],
+      "obj": [
+        "#fff6dc",
+        "#ffc42e",
+        "#ff5a2a",
+        "#c51f1c",
+        "#1f4fd6",
+        "#0c1c62"
+      ],
+      "type": "#12309e"
+    },
+    "night": {
+      "sky": [
+        "#07133f",
+        "#0c2f74",
+        "#0f6f86",
+        "#ff8f5a",
+        "#ffd27a"
+      ],
+      "moon": [
+        "#fff6dc",
+        "#ffd23f"
+      ],
+      "land": [
+        "#2f9a98",
+        "#12627c",
+        "#0d3c74",
+        "#0a2358",
+        "#07133f"
+      ],
+      "sea": [
+        "#ffd27a",
+        "#ff8f5a",
+        "#14808c",
+        "#0d3c74",
+        "#07133f"
+      ],
+      "obj": [
+        "#fff6dc",
+        "#ffc42e",
+        "#ff5a2a",
+        "#c51f1c",
+        "#1f4fd6",
+        "#07133f"
+      ],
+      "type": "#fff6dc"
+    },
+    "current": [
+      "#e2431c",
+      "#f4602c",
+      "#ff9545",
+      "#ffdf96"
+    ],
+    "ink": [
+      "#062f3f",
+      "#0b6f76",
+      "#2fbfae",
+      "#fff0c0"
+    ],
+    "formats": {
+      "story": {
+        "title": {
+          "size": 0.28,
+          "y": 0.325,
+          "lines": 2
+        },
+        "bird": [
+          0.9,
+          0.42
+        ]
+      },
+      "film-tall": {
+        "title": {
+          "size": 0.28,
+          "y": 0.325,
+          "lines": 2
+        }
+      },
+      "xhs": {
+        "title": {
+          "size": 0.25,
+          "y": 0.31,
+          "lines": 2
+        },
+        "bird": [
+          0.89,
+          0.44
+        ]
+      },
+      "wechat-card": {
+        "title": {
+          "size": 0.25,
+          "y": 0.31,
+          "lines": 2
+        },
+        "bird": [
+          0.89,
+          0.44
+        ]
+      },
+      "print": {
+        "title": {
+          "size": 0.26,
+          "y": 0.305,
+          "lines": 2
+        },
+        "bird": [
+          0.89,
+          0.44
+        ]
+      },
+      "square": {
+        "title": {
+          "size": 0.195,
+          "y": 0.315,
+          "lines": 2
+        },
+        "bird": [
+          0.86,
+          0.44
+        ]
+      },
+      "wechat-thumb": {
+        "title": {
+          "size": 0.25,
+          "y": 0.3,
+          "lines": 2
+        }
+      },
+      "wechat-divider": {
+        "bird": [
+          0.72,
+          0.4
+        ]
+      },
+      "wide": {
+        "bird": [
+          0.47,
+          0.19
+        ]
+      },
+      "wechat-cover": {
+        "bird": [
+          0.53,
+          0.22
+        ]
+      }
+    }
+  }
+}

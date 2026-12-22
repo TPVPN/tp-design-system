@@ -25,30 +25,29 @@ function Card({
 }) {
   const ok = kind === 'do';
   return (
-    <figure className="overflow-hidden rounded-lg border border-border-default bg-bg-surface shadow-level-1">
+    <figure className="overflow-hidden rounded-[20px] bg-[var(--ice)]">
       <div
         className={cn(
-          'flex items-center gap-2 border-b px-4 py-2 text-sm font-semibold',
+          'flex items-center gap-2 px-4 py-2.5 text-[15px] font-semibold text-fg-primary',
           ok
-            ? 'border-status-success-border bg-status-success-bg text-status-success-fg'
-            : 'border-status-error-border bg-status-error-bg text-status-error-fg',
+            ? 'bg-[#b8f2d6]'
+            : 'bg-[#ffc6d5]',
         )}
       >
         <span
           className={cn(
             'flex size-5 items-center justify-center rounded-full text-white',
-            ok ? 'bg-status-success-solid' : 'bg-status-error-solid',
+            'bg-[var(--ink)]',
           )}
           aria-hidden
         >
           {ok ? <Check className="size-3" strokeWidth={3} /> : <X className="size-3" strokeWidth={3} />}
         </span>
         {ok ? '推荐' : '避免'}
-        <span className="font-medium">{ok ? 'Do' : "Don't"}</span>
       </div>
-      <div className={cn('flex min-h-40 items-center justify-center p-6', previewClassName)}>{children}</div>
+      <div className={cn('app-scope m-3 flex min-h-40 items-center justify-center rounded-[12px] bg-bg-canvas p-6', previewClassName)}>{children}</div>
       {caption && (
-        <figcaption className="border-t border-border-subtle px-4 py-3 text-sm leading-6 text-fg-secondary">{caption}</figcaption>
+        <figcaption className="px-4 pt-0.5 pb-4 text-[15px] leading-[1.65] text-fg-secondary">{caption}</figcaption>
       )}
     </figure>
   );

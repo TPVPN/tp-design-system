@@ -4,7 +4,8 @@ import { ToggleGroup, ToggleGroupItem } from '@tpvpn/ui';
 import { asset, brandUrl, downloadUrl, PACKS, type LogoVariant } from '@/lib/assets';
 import { token } from '@/lib/tokens';
 import { cn } from '@/lib/cn';
-import { LOGO_GLYPH_OFFSET, LOGO_MARK_RADIUS, LOGO_MARK_SIZE, TP_BLUE } from '@/components/brand/LogoMark';
+import { worldStill } from '@/lib/worlds';
+import { LogoMark, LOGO_GLYPH_OFFSET, LOGO_MARK_RADIUS, LOGO_MARK_SIZE, TP_BLUE } from '@/components/brand/LogoMark';
 import {
   ButtonLink,
   buttonVariants,
@@ -55,19 +56,19 @@ const SURFACE_CLASS: Record<Surface, string> = {
 const SURFACE_LABEL: Record<Surface, string> = {
   light: '白 / 浅色底',
   brand: '#1677FF / 深色底',
-  dark: '深色底、压暗照片',
+  dark: '纯色深底',
 };
 
 const logo = (id: LogoVariant) => ({ svg: brandUrl.logoSvg(id), png: brandUrl.logoPng(id, 2) });
 
 const VARIANTS: VariantDef[] = [
-  { id: 'horizontal', title: '横版（主）', en: 'Horizontal', file: 'tp-vpn-logo-horizontal', ...logo('horizontal'), surface: 'light', use: '网站头部、文档、邮件签名——默认首选。', heroHeight: 72, cardHeight: 30 },
-  { id: 'horizontal-reversed', title: '横版反白', en: 'Horizontal reversed', file: 'tp-vpn-logo-horizontal-reversed', ...logo('horizontal-reversed'), surface: 'brand', use: '蓝底 Banner、页脚、深色区域；方块填白、字形填 #1677FF。', heroHeight: 72, cardHeight: 30 },
+  { id: 'horizontal', title: '横版（主）', en: 'Horizontal', file: 'tp-vpn-logo-horizontal', ...logo('horizontal'), surface: 'light', use: '文档、邮件签名、合作方页面。', heroHeight: 72, cardHeight: 30 },
+  { id: 'horizontal-reversed', title: '横版反白', en: 'Horizontal reversed', file: 'tp-vpn-logo-horizontal-reversed', ...logo('horizontal-reversed'), surface: 'brand', use: '纯色蓝底和深底；方块填白、字形填 #1677FF。', heroHeight: 72, cardHeight: 30 },
   { id: 'stacked', title: '堆叠', en: 'Stacked', file: 'tp-vpn-logo-stacked', ...logo('stacked'), surface: 'light', use: 'App 启动页、方形版位、印刷居中排版。', heroHeight: 150, cardHeight: 72 },
   { id: 'mark', title: '仅图形', en: 'Mark', file: 'tp-vpn-logo-mark', ...logo('mark'), surface: 'light', use: '小尺寸、头像、favicon 来源；低于最小尺寸时改用它。', heroHeight: 120, cardHeight: 56 },
   { id: 'mark-reversed', title: '图形反白', en: 'Mark reversed', file: 'tp-vpn-logo-mark-reversed', ...logo('mark-reversed'), surface: 'brand', use: '蓝底上的图形：白方块、蓝字形。', heroHeight: 120, cardHeight: 56 },
   { id: 'mark-mono-black', title: '单色黑', en: 'Mono black', file: 'tp-vpn-logo-mark-mono-black', ...logo('mark-mono-black'), surface: 'light', use: '单色印刷、雕刻、压印；字形镂空。', heroHeight: 120, cardHeight: 56 },
-  { id: 'mark-mono-white', title: '单色白', en: 'Mono white', file: 'tp-vpn-logo-mark-mono-white', ...logo('mark-mono-white'), surface: 'dark', use: '深底、压暗后的照片；字形镂空。', heroHeight: 120, cardHeight: 56 },
+  { id: 'mark-mono-white', title: '单色白', en: 'Mono white', file: 'tp-vpn-logo-mark-mono-white', ...logo('mark-mono-white'), surface: 'dark', use: '纯色深底；字形镂空。', heroHeight: 120, cardHeight: 56 },
   {
     id: 'wordmark',
     title: '仅字标',
@@ -115,8 +116,9 @@ const CONSTRUCTION_SPECS: { label: string; value: string; note: string }[] = [
 ];
 
 const USAGE_ROWS: { scene: string; file: string; note: string }[] = [
-  { scene: '网站头部（浅底）', file: 'tp-vpn-logo-horizontal.svg', note: '高度 28–32px，链接回首页，alt="TP VPN"。' },
-  { scene: '网站页脚 / 蓝底 Banner', file: 'tp-vpn-logo-horizontal-reversed.svg', note: '蓝底或深底。' },
+  { scene: '海报、短片、公众号图', file: 'tp-vpn-logo-mark.svg', note: '白色圆角底，图形加「TP 加速器」。' },
+  { scene: '网站头部', file: 'tp-vpn-logo-mark.svg', note: '白色圆角底浮在画面上，高 52–56px，链接回首页。' },
+  { scene: '纯色蓝底、深底', file: 'tp-vpn-logo-horizontal-reversed.svg', note: '只用于没有网点的平面。' },
   { scene: 'App 启动页', file: 'tp-vpn-logo-stacked.svg · tp-vpn-logo-mark.svg', note: '居中；底色 #FAFBFF，或 #1677FF 配反白版。' },
   { scene: 'App Icon / 应用商店', file: 'app-icon/*', note: '图标本体即圆角方块，不要再叠圆角，见 App Icon 页。' },
   { scene: '社交头像', file: 'social/avatar-1024.png', note: 'mark 居中于白底圆内。' },
@@ -124,8 +126,38 @@ const USAGE_ROWS: { scene: string; file: string; note: string }[] = [
   { scene: '邮件签名', file: 'tp-vpn-logo-horizontal@2x.png', note: '显示高度 24–32px。' },
   { scene: '印刷（彩色）', file: 'tp-vpn-logo-horizontal.svg · stacked.svg', note: 'CMYK 近似：#1677FF → C91 M53 Y0 K0。' },
   { scene: '印刷（单色）', file: 'tp-vpn-logo-mark-mono-black.svg', note: '雕刻、压印、单色丝印。' },
-  { scene: '深色照片上', file: 'tp-vpn-logo-mark-mono-white.svg', note: '先压暗背景保证对比。' },
+  { scene: '照片上', file: 'tp-vpn-logo-mark.svg', note: '同样垫白色圆角底。' },
 ];
+
+/** The white tile under the logo on posters and the website header; H = height of the mark. */
+const ON_PICTURE: [string, string][] = [
+  ['底色', '纯白 #FFFFFF，不透明，不加描边和阴影。'],
+  ['圆角', '图形高度 × 0.42。'],
+  ['内边距', '上下和左侧为图形高度 × 0.24，右侧 × 0.42。'],
+  ['文字', '「TP 加速器」，MiSans 600，字号为图形高度 × 0.58，墨色 #0B0820。外文用 TP VPN。'],
+  ['位置', '左上角，与边距线对齐。竖版躲开手机状态栏。'],
+  ['数量', '一张图只放一次。分隔条、次图不放。'],
+  ['燕子', '不飞到白底上，也不和 Logo 拼在一起。'],
+];
+
+function OnPicture({ ok, caption }: { ok?: boolean; caption: string }) {
+  return (
+    <figure className="overflow-hidden rounded-[20px]" style={{ background: ok ? '#b8f2d6' : '#ffc6d5' }}>
+      <div className="relative h-64 overflow-hidden">
+        <img src={worldStill('game')} alt="" width={960} height={576} className="pix absolute top-[-120px] left-[-330px] h-[576px] w-[960px] max-w-none" />
+        {ok ? (
+          <span className="absolute top-5 left-5 flex items-center gap-[11px] rounded-[18px] bg-white py-[10px] pr-[18px] pl-[10px]">
+            <LogoMark size={44} title="" />
+            <span className="text-[25px] leading-none font-semibold whitespace-nowrap">TP 加速器</span>
+          </span>
+        ) : (
+          <img src={brandUrl.logoSvg('horizontal')} alt="直接压在网点画面上的横版标识" className="absolute top-7 left-7 h-11" />
+        )}
+      </div>
+      <figcaption className="px-5 py-3.5 text-[16px] leading-[1.6]">{caption}</figcaption>
+    </figure>
+  );
+}
 
 const HEADER_SNIPPET = `<a href="/" aria-label="TP VPN 首页">
   <img src="/brand/logo/svg/tp-vpn-logo-horizontal.svg" alt="TP VPN" width="101" height="32">
@@ -149,7 +181,7 @@ export default function LogoPage() {
         eyebrow="品牌 · Brand"
         title="Logo"
         en="Logo"
-        description="TP VPN 的标识由一个 24% 圆角的品牌蓝方块与白色 TP 合体字形构成，配 Inter Bold 字标。八个变体、构成网格、安全空间、最小尺寸与禁用示例都在这一页，每个文件可直接下载。"
+        description="蓝色方块，白色 TP。2.0 里唯一没有改的部分。"
         actions={
           <>
             <a href={downloadUrl(PACKS.logo)} download className={buttonVariants({ variant: 'primary', size: 'md' })}>
@@ -164,7 +196,7 @@ export default function LogoPage() {
       />
 
       {/* ------------------------------------------------------------ */}
-      <Section id="variants" title="标识变体" en="Variants" description="横版是默认首选；蓝底用反白版，空间受限用堆叠或仅图形，单色印刷用 mono 版。切换查看每个变体在对应底色上的样子。">
+      <Section id="variants" title="标识变体" en="Variants" description="横版用于文档，图形用于画面和小尺寸，单色用于印刷。">
         <Preview
           padded={false}
           centered={false}
@@ -238,7 +270,31 @@ export default function LogoPage() {
       </Section>
 
       {/* ------------------------------------------------------------ */}
-      <Section id="construction" title="构成" en="Construction" description="所有尺寸都以图形高度为基准比例，放大缩小时关系不变。字形 path 来自 Figma 官方文件，任何重绘都视为改动标识。">
+      <Section id="on-pictures" title="放在网点画面上" description="画面是动的、花的，Logo 不直接压上去，先垫一块白色圆角底。">
+        <div className="grid gap-4 @min-[640px]:grid-cols-2">
+          <OnPicture ok caption="白底圆角，图形加产品名，靠左上角。" />
+          <OnPicture caption="不直接压在网点上，不用反白版代替白底。" />
+        </div>
+        <DocTable
+          caption="白色圆角底的尺寸"
+          head={
+            <>
+              <th className="w-36">项目</th>
+              <th>规则</th>
+            </>
+          }
+        >
+          {ON_PICTURE.map(([k, v]) => (
+            <tr key={k}>
+              <td className="font-semibold">{k}</td>
+              <td>{v}</td>
+            </tr>
+          ))}
+        </DocTable>
+      </Section>
+
+      {/* ------------------------------------------------------------ */}
+      <Section id="construction" title="构成" en="Construction" description="所有尺寸按图形高度换算。字形不得重绘。">
         <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
           <figure className="rounded-xl border border-border-default bg-bg-surface p-6 shadow-level-1">
             <img
@@ -292,7 +348,7 @@ export default function LogoPage() {
       </Section>
 
       {/* ------------------------------------------------------------ */}
-      <Section id="minimum-size" title="最小尺寸" en="Minimum Size" description="低于最小尺寸时字标会糊成一团——改用仅图形。">
+      <Section id="minimum-size" title="最小尺寸" en="Minimum Size" description="低于最小尺寸时改用仅图形。">
         <Preview background="surface" label="最小尺寸演示" centered={false}>
           <div className="flex flex-wrap items-end justify-center gap-x-12 gap-y-8">
           {[minMark, 32, 48].map((s) => (
@@ -340,10 +396,10 @@ export default function LogoPage() {
       </Section>
 
       {/* ------------------------------------------------------------ */}
-      <Section id="misuse" title="禁用示例" en="Misuse" description="以下八种改动一律禁止。示例都由真实 SVG 加 CSS 变形生成——这正是它们看起来「差一点」的原因。">
+      <Section id="misuse" title="禁用示例" en="Misuse" description="以下八种改动一律禁止。">
         <LogoMisuseGrid />
         <Callout tone="info" title="需要变化时怎么办">
-          只从八个官方变体里选。底色太花就先压暗再用 mark-mono-white；空间太小就用 mark；想要「更醒目」请调整版式与留白，而不是改动标识本身。
+          只从官方变体里选。底色太花就垫白色圆角底，空间太小就只用图形。想更醒目，调版式和留白。
         </Callout>
       </Section>
 
@@ -360,7 +416,7 @@ export default function LogoPage() {
           }
         >
           {USAGE_ROWS.map((r) => (
-            <tr key={r.scene} className="transition-colors hover:bg-bg-surface-hover">
+            <tr key={r.scene}>
               <td className="font-medium text-fg-primary">{r.scene}</td>
               <td className="font-mono text-[12px] text-fg-brand">{r.file}</td>
               <td className="text-fg-secondary">{r.note}</td>

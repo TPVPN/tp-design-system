@@ -25,10 +25,10 @@ export function MobilePlayground({ platform, reduce = false }: { platform: Platf
     return () => clearTimeout(timer);
   }, [state, fail]);
   const label = { idle: '点按连接', connecting: '取消连接', connected: '断开连接', error: '重试连接' }[state];
-  return <div className="native-demo">
+  return <div className="native-demo app-scope">
     <div className={`native-phone ${platform}`}>
       <div className="native-status" aria-hidden="true"><span>9:41</span><span>••• <Wifi size={14} /> ▰</span></div>
-      <header className="native-heading"><span className="native-kicker">TP VPN</span><h3>{tab === '首页' ? '轻松连接世界' : tab}</h3><p>Light Mode · {platform === 'ios' ? 'iOS' : 'Android'}</p></header>
+      <header className="native-heading"><span className="native-kicker">TP VPN</span><h3>{tab === '首页' ? '轻松连接世界' : tab}</h3><p>{platform === 'ios' ? 'iOS' : 'Android'}</p></header>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={tab} className="native-body" initial={{ opacity: quiet ? 1 : 0, y: quiet ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: quiet ? 1 : 0 }} transition={{ duration: quiet ? 0 : .18 }}>
           {tab === '首页' && <>

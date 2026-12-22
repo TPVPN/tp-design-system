@@ -50,9 +50,9 @@ export function Preview({
   const hasBar = Boolean(toolbar || code);
 
   return (
-    <figure className="my-6 min-w-0 overflow-hidden rounded-xl border border-border-default bg-bg-surface">
+    <figure className="my-6 min-w-0 overflow-hidden rounded-[20px] border-2 border-[var(--ink)] bg-white">
       {hasBar && (
-        <div className="flex min-h-11 items-center justify-between gap-3 border-b border-border-subtle px-3 py-1.5">
+        <div className="flex min-h-11 items-center justify-between gap-3 border-b-2 border-[var(--ink)] px-3 py-1.5">
           <div className="flex flex-wrap items-center gap-2 text-sm">{toolbar}</div>
           {code && (
             <button
@@ -61,12 +61,12 @@ export function Preview({
               aria-expanded={open}
               aria-controls={panelId}
               className={cn(
-                'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm px-2.5 text-[13px] font-medium transition-colors duration-200',
-                open ? 'bg-blue-50 text-blue-700' : 'text-fg-secondary hover:bg-bg-surface-hover hover:text-fg-primary',
+                'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium transition-colors duration-200',
+                open ? 'bg-[var(--ink)] text-white' : 'text-fg-primary hover:bg-[var(--ice)]',
               )}
             >
               <Code2 className="size-3.5" aria-hidden />
-              Code
+              代码
             </button>
           )}
         </div>
@@ -75,7 +75,7 @@ export function Preview({
         role="region"
         aria-label={label}
         className={cn(
-          'relative min-w-0',
+          'app-scope relative min-w-0',
           BACKGROUNDS[background],
           padded && 'p-4 @min-[480px]:p-6 @min-[720px]:p-8',
           centered && 'flex flex-wrap items-center justify-center gap-4',
@@ -86,7 +86,7 @@ export function Preview({
         {children}
       </div>
       {code && (
-        <div id={panelId} hidden={!open} className="border-t border-border-subtle">
+        <div id={panelId} hidden={!open} className="border-t-2 border-[var(--ink)] bg-[var(--ice)]">
           <CodeBlock code={code} lang={lang} bare maxHeight={420} />
         </div>
       )}

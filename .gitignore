@@ -7,3 +7,6 @@ apps/site/public/tokens/
 *.log
 .vite/
 *.tsbuildinfo
+
+# 海报源图和短片原件体积大，不进仓库；render.py 随时能重出，压缩后的成品在 apps/site/public/campaign
+packages/campaign/dist/

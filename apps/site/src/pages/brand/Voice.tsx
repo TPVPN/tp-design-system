@@ -1,45 +1,88 @@
 import { useState } from 'react';
 import { Check, Globe, House, User, X } from 'lucide-react';
 import { Button, ConnectionButton, SearchBar, TabBar, ToggleGroup, ToggleGroupItem } from '@tpvpn/ui';
-import { cn } from '@/lib/cn';
-import { ButtonLink, Callout, DoDont, DocTable, Grid, PageHeader, Pill, Preview, Prose, Section, SubSection } from '@/components/docs';
+import { ButtonLink, Callout, DocTable, Grid, PageHeader, Preview, Section, SubSection } from '@/components/docs';
 
-/* ------------------------------------------------------------------ */
-/* Data                                                                */
-/* ------------------------------------------------------------------ */
+/* ---- Slogan and names --------------------------------------------------- */
 
-const PRINCIPLES: { title: string; en: string; body: string }[] = [
-  { title: '直接', en: 'Direct', body: '动作即按钮：「连接」「兑换」「查看套餐」。不写「点击这里开始」。' },
-  { title: '可信', en: 'Credible', body: '只说做得到的事：「基于 WireGuard」「不记录连接日志」。不写「军事级」「100% 匿名」。' },
-  { title: '克制', en: 'Restrained', body: '一标题一句话，不用感叹号，不制造焦虑，不卖萌。' },
+const SLOGANS: { lang: string; name: string; lines: [string, string]; plate: string }[] = [
+  { lang: 'zh-CN', name: '简体中文', lines: ['隔山海，', '不隔网。'], plate: '#ffd3df' },
+  { lang: 'zh-HK', name: '繁體中文', lines: ['隔山海，', '不隔網。'], plate: '#ffc24d' },
+  { lang: 'en', name: 'English', lines: ['Oceans away,', 'still connected.'], plate: '#bfe0ff' },
+  { lang: 'es', name: 'Español', lines: ['Lejos en el mapa,', 'cerca en la red.'], plate: '#c3f59a' },
+  { lang: 'hi', name: 'हिन्दी', lines: ['समुद्र पार भी', 'कनेक्टेड रहें'], plate: '#e2d1ff' },
 ];
 
-const TONE_ROWS: { rule: string; good: string; bad: string }[] = [
-  { rule: '一标题一句话', good: '智能选路，自动连接最快节点', bad: '我们用先进的算法为您从全球数百个节点中挑选……' },
-  { rule: '说事实', good: 'WireGuard 协议 · 无日志', bad: '军事级加密 · 100% 匿名' },
-  { rule: '不制造焦虑', good: '网络不可用', bad: '危险！你的数据正在泄露！' },
-  { rule: '不卖萌', good: '连接失败，请重试', bad: '哎呀，好像出了点小问题 🥺' },
-  { rule: '动作即按钮', good: '连接 · 兑换 · 查看套餐', bad: '点击这里开始 · Go!' },
-  { rule: '数字用阿拉伯数字', good: '8 台设备', bad: '八台设备' },
+const NAMES: [string, string, string][] = [
+  ['产品名，中文', 'TP 加速器', 'TP加速器、TP 加速 VPN、TP VPN 加速器'],
+  ['产品名，其他语言', 'TP VPN', 'TPVPN、Tp Vpn、TP Accelerator'],
+  ['第二次提到', 'TP', '小 TP、TP 君'],
+  ['网址', 'tpvpn.com', 'www.TPVPN.com、https://tpvpn.com/'],
+  ['称呼用户', '你', '您、亲、小伙伴'],
 ];
 
-const CAN_CLAIM: { name: string; zh: string; en: string; note?: string }[] = [
-  { name: 'WireGuard 协议', zh: '基于 WireGuard', en: 'Built on WireGuard' },
-  { name: '智能选路', zh: '自动选择最快节点', en: 'Picks the fastest node automatically' },
-  { name: '场景专线 auto / game / ai / exchange', zh: '游戏、AI、交易所专线', en: 'Dedicated lines for gaming, AI and exchanges' },
-  { name: '多设备 2 / 4 / 8 / 50', zh: '最多 8 台设备同时使用', en: 'Up to 8 devices at once', note: '按套餐写实际数字' },
-  { name: 'IEPL 优选', zh: 'IEPL 优选线路', en: 'IEPL premium routes' },
-  { name: '固定出口 IP', zh: '固定出口 IP', en: 'Dedicated exit IP', note: '仅企业套餐' },
-  { name: '无日志', zh: '不记录连接日志', en: "We don't keep connection logs" },
+/* ---- Sentences ----------------------------------------------------------- */
+
+const REWRITES: { bad: string; good: string; rule: string }[] = [
+  { bad: '我们致力于为海外华人提供高速稳定的一站式网络解决方案。', good: '人在海外，用 TP。', rule: '谁，做什么。' },
+  { bad: '一键开启极致流畅的追剧体验，让精彩永不掉线！', good: '在海外追剧、听歌、购物。', rule: '写动作，不写感受。' },
+  { bad: '采用先进的智能算法，为您匹配全球最快节点。', good: '智能选路，自动连接。', rule: '一句一件事。' },
+  { bad: '不只是加速器，更是您与家的桥梁。', good: '离家再远，一连就到。', rule: '不写「不只是……更是……」。' },
+  { bad: '我们非常重视您的隐私安全。', good: '不记录上网内容。', rule: '直接写做法。' },
 ];
 
-const CANNOT_CLAIM: { name: string; why: string }[] = [
-  { name: 'Kill Switch', why: '当前版本没有断网保护，不得暗示「断线自动断网」。' },
-  { name: '分流 / 分应用代理', why: '没有按应用或按域名分流，不得写「智能分流」。' },
-  { name: '广告拦截', why: '不做内容过滤，不得写「拦截广告与追踪」。' },
-  { name: '桌面端', why: '未上线；官网只列 iOS 与 Android，不写「全平台」。' },
-  { name: '「全球最快」「100% 安全」「军事级」', why: '绝对化表述一律不用，无法证实且违反广告规范。' },
+const BANNED: { group: string; words: string[] }[] = [
+  { group: '空话', words: ['赋能', '极致', '无缝', '守护', '一站式', '全方位', '生态', '闭环', '解锁新体验', '重新定义'] },
+  { group: '绝对化', words: ['最快', '最稳', '100%', '永不', '零延迟', '绝对安全', '军事级', '完全匿名'] },
+  { group: '套话', words: ['致力于', '不仅……更……', '无论……都……', '想象一下', '在这个时代', '让……成为可能'] },
+  { group: '客服腔', words: ['亲', '小伙伴', '家人们', '哦～', '啦', '！！！'] },
 ];
+
+/* ---- Claims -------------------------------------------------------------- */
+
+const CAN: [string, string][] = [
+  ['节点', '自有节点覆盖亚洲、欧洲与美洲。'],
+  ['选路', '综合延迟、负载与丢包，自动选出最优线路。'],
+  ['加密', '设备密钥在本机生成，私钥不离开你的设备。'],
+  ['隐私', '浏览内容、DNS 查询与目的地址，一律不收集。'],
+  ['设备', '标准会员 2 台，高级会员 6 台。'],
+  ['试用', '符合条件的新账号可免费试用 3 天。'],
+  ['平台', 'Android、iPhone 与 iPad。'],
+];
+
+const CANNOT: [string, string][] = [
+  ['速度', '不写提速倍数、延迟数字、「最快」。'],
+  ['可用率', '不写 99.9%、「永不掉线」。'],
+  ['解锁', '不写能看某个平台、某部剧、某个地区的内容。'],
+  ['平台关系', '不写与应用、游戏、支付方合作，除非有书面授权。'],
+  ['隐私', '不写「零日志」「完全匿名」。连接时间、节点与流量按公开期限保留。'],
+  ['审计', '独立审计完成前，不写「已通过审计」。'],
+  ['未上线', '不写电脑版、路由器和电视。'],
+  ['地区', '不面向中国内地用户宣传。'],
+];
+
+/* ---- Dates --------------------------------------------------------------- */
+
+const SEASONS: [string, string, string, string][] = [
+  ['圣诞', '12.24', '平安夜，报平安', 'Merry Christmas'],
+  ['元旦', '01.01', '跨时区，跨新年', 'Happy New Year'],
+  ['春节', '正月初一', '隔万里，也团圆', 'Lunar New Year'],
+  ['元宵', '正月十五', '灯万盏，月一轮', 'Lantern Festival'],
+  ['春日', '不写日期', '春风度，万重山', 'Spring'],
+  ['广交会', '04.15', '通四海，达五洲', 'Canton Fair'],
+];
+
+const NUMBERS: [string, string][] = [
+  ['日期', '海报写 12.24、01.01，正文写 12 月 24 日，不写 12/24。'],
+  ['农历', '写正月初一、正月十五，不写成 1.1、1.15。'],
+  ['时区', '活动截止时间写明城市：香港时间 1 月 5 日 24:00。'],
+  ['数字', '用阿拉伯数字：2 台、3 天、30 天。'],
+  ['单位', '数字和单位之间留一个空格：38 ms、12.4 GB。'],
+  ['空格', '中文和英文、数字之间留一个空格：用 TP、支持 iPhone。'],
+  ['标点', '中文用全角标点。省略号用一个「…」。标语不用感叹号。'],
+];
+
+/* ---- Interface strings ---------------------------------------------------- */
 
 type Locale = 'zh-CN' | 'en' | 'zh-HK' | 'es' | 'hi';
 const LOCALES: { id: Locale; label: string; name: string }[] = [
@@ -56,7 +99,7 @@ interface CopyRow {
   strings: Record<Locale, string>;
 }
 
-/** Source: docs/12-voice-and-i18n.md §4, cross-checked against tp-app slang files. */
+/** Source: docs/12-voice-and-i18n.md §6. */
 const COPY_ROWS: CopyRow[] = [
   { key: 'connect', label: '连接', strings: { 'zh-CN': '连接', en: 'Connect', 'zh-HK': '連線', es: 'Conectar', hi: 'कनेक्ट करें' } },
   { key: 'connecting', label: '连接中', strings: { 'zh-CN': '连接中…', en: 'Connecting…', 'zh-HK': '連線中…', es: 'Conectando…', hi: 'कनेक्ट हो रहा है…' } },
@@ -75,19 +118,7 @@ const HOME_LABEL: Record<Locale, string> = { 'zh-CN': '首页', en: 'Home', 'zh-
 
 const t = (key: string, locale: Locale) => COPY_ROWS.find((r) => r.key === key)?.strings[locale] ?? '';
 
-const NUMBER_RULES: { rule: string; example: string }[] = [
-  { rule: '阿拉伯数字，数字与单位之间一个空格', example: '延迟 38 ms · 流量 12.4 GB' },
-  { rule: '单位用国际缩写，大小写固定', example: 'ms · MB · GB · Mbps' },
-  { rule: '千位加逗号，小数最多一位', example: '1,204 ms · 12.4 GB' },
-  { rule: '中文与数字、英文之间加一个空格', example: '8 台设备 · 基于 WireGuard' },
-  { rule: '计时 hh:mm:ss，全部 tabular-nums', example: '00:12:36' },
-  { rule: '兑换码 / IP 用等宽，每 4 位一组', example: 'FZ3K 9QMA 7PLD · 10.8.0.2' },
-  { rule: '价格：货币符号 + 空格 + 金额，周期用「/」', example: '¥ 28 / 月 · US$ 3.99 / mo' },
-];
-
-/* ------------------------------------------------------------------ */
-/* Pieces                                                              */
-/* ------------------------------------------------------------------ */
+/* ---- Pieces --------------------------------------------------------------- */
 
 function LocalizedMock({ locale }: { locale: Locale }) {
   const [query, setQuery] = useState('');
@@ -120,61 +151,29 @@ function LocalizedMock({ locale }: { locale: Locale }) {
   );
 }
 
-function ClaimList({ kind }: { kind: 'can' | 'cannot' }) {
-  const ok = kind === 'can';
+function Pairs({ rows, ok }: { rows: [string, string][]; ok: boolean }) {
+  const Icon = ok ? Check : X;
   return (
-    <div className="overflow-hidden rounded-lg border border-border-default bg-bg-surface shadow-level-1">
-      <div
-        className={cn(
-          'flex items-center gap-2 border-b px-4 py-2.5 text-sm font-semibold',
-          ok ? 'border-status-success-border bg-status-success-bg text-status-success-fg' : 'border-status-error-border bg-status-error-bg text-status-error-fg',
-        )}
-      >
-        <span className={cn('flex size-5 items-center justify-center rounded-full text-white', ok ? 'bg-status-success-solid' : 'bg-status-error-solid')} aria-hidden>
-          {ok ? <Check className="size-3" strokeWidth={3} /> : <X className="size-3" strokeWidth={3} />}
+    <div className="min-w-0 rounded-[20px] p-5 @min-[560px]:p-6" style={{ background: ok ? '#b8f2d6' : '#ffc6d5' }}>
+      <h3 className="mb-3 flex items-center gap-2.5 text-[1.25rem] font-semibold">
+        <span className="flex size-7 items-center justify-center rounded-[8px] bg-[var(--ink)] text-white" aria-hidden>
+          <Icon className="size-4.5" strokeWidth={3} />
         </span>
-        {ok ? '可宣称' : '不可宣称'}
-        <span className="font-medium">{ok ? 'What we can claim' : "What we don't claim"}</span>
-      </div>
-      <ul className="divide-y divide-border-subtle">
-        {ok
-          ? CAN_CLAIM.map((c) => (
-              <li key={c.name} className="px-4 py-3">
-                <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-fg-primary">
-                  {c.name}
-                  {c.note && (
-                    <Pill tone="warning" size="sm">
-                      {c.note}
-                    </Pill>
-                  )}
-                </p>
-                <p className="mt-1 text-sm leading-6 text-fg-secondary">
-                  「{c.zh}」 <span className="text-fg-muted">/ {c.en}</span>
-                </p>
-              </li>
-            ))
-          : CANNOT_CLAIM.map((c) => (
-              <li key={c.name} className="px-4 py-3">
-                <p className="text-sm font-medium text-fg-primary line-through decoration-status-error-solid/60">{c.name}</p>
-                <p className="mt-1 text-sm leading-6 text-fg-secondary">{c.why}</p>
-              </li>
-            ))}
-      </ul>
+        {ok ? '可以写' : '不能写'}
+      </h3>
+      <dl>
+        {rows.map(([k, v]) => (
+          <div key={k} className="grid grid-cols-[5em_1fr] gap-3 border-t border-[rgb(11_8_32/0.18)] py-3 text-[16px] leading-[1.65]">
+            <dt className="font-semibold">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
 
-function ToneSample({ children, bad }: { children: string; bad?: boolean }) {
-  return (
-    <p className={cn('max-w-[18rem] text-center text-title-sm', bad ? 'text-fg-secondary' : 'text-fg-primary')} lang="zh-CN">
-      {children}
-    </p>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Page                                                                */
-/* ------------------------------------------------------------------ */
+/* ---- Page ----------------------------------------------------------------- */
 
 export default function VoicePage() {
   const [locale, setLocale] = useState<Locale>('zh-CN');
@@ -182,72 +181,143 @@ export default function VoicePage() {
   return (
     <>
       <PageHeader
-        eyebrow="品牌 · Brand"
         title="语调与文案"
-        en="Voice & Tone"
-        description="直接、可信、克制。一标题一句话，只说做得到的事。zh-CN 是源语言，en、zh-HK、es、hi 由此翻译；这一页是五语言 UI 文案的对照表与写作规则。"
+        en="Voice"
+        description="短句，说人话。只写事实，不解释，不夸自己。"
         actions={
-          <ButtonLink to="/patterns/connection" variant="outline" size="md">
-            连接流程文案 →
+          <ButtonLink to="/patterns/connection" variant="outline">
+            连接流程文案
           </ButtonLink>
         }
       />
 
-      {/* ------------------------------------------------------------ */}
-      <Section id="principles" title="原则" en="Principles" description="三个词，六条检查项。写完一句文案，对照右边的「不做」一列，命中任何一条就改。">
-        <Grid cols={3} gap="md">
-          {PRINCIPLES.map((p) => (
-            <div key={p.en} className="rounded-lg border border-border-default bg-bg-surface p-5 shadow-level-1">
-              <p className="text-title-md text-fg-primary">
-                {p.title} <span className="text-headline font-medium text-fg-muted">{p.en}</span>
+      <Section id="slogan" title="标语">
+        <div className="grid gap-3 @min-[640px]:grid-cols-2">
+          {SLOGANS.map((s, i) => (
+            <div key={s.lang} className={i === 0 ? 'rounded-[20px] p-6 @min-[640px]:col-span-2 @min-[640px]:p-8' : 'rounded-[20px] p-6'} style={{ background: s.plate }}>
+              <p
+                lang={s.lang}
+                className={i === 0 ? 'display text-[clamp(3.5rem,14cqi,8rem)]' : 'display text-[clamp(1.875rem,5.4cqi,2.75rem)]'}
+                style={s.lang === 'hi' ? { fontFamily: 'var(--font-devanagari)', fontWeight: 500, lineHeight: 1.35 } : undefined}
+              >
+                {s.lines[0]}
+                <br />
+                {s.lines[1]}
               </p>
-              <p className="mt-2 text-sm leading-6 text-fg-secondary">{p.body}</p>
+              <p lang={s.lang} className="mt-4 text-[15px] font-medium">
+                {s.name}
+              </p>
             </div>
           ))}
-        </Grid>
-        <DocTable
-          caption="语调检查表"
-          head={
-            <>
-              <th className="w-40">原则</th>
-              <th>做</th>
-              <th>不做</th>
-            </>
-          }
-        >
-          {TONE_ROWS.map((r) => (
-            <tr key={r.rule} className="transition-colors hover:bg-bg-surface-hover">
-              <td className="font-medium text-fg-primary">{r.rule}</td>
-              <td className="text-fg-primary">
-                <span className="mr-1.5 inline-flex size-4 items-center justify-center rounded-full bg-status-success-solid align-[-2px] text-white" aria-hidden>
-                  <Check className="size-2.5" strokeWidth={3} />
-                </span>
-                {r.good}
-              </td>
-              <td className="text-fg-secondary">
-                <span className="mr-1.5 inline-flex size-4 items-center justify-center rounded-full bg-status-error-solid align-[-2px] text-white" aria-hidden>
-                  <X className="size-2.5" strokeWidth={3} />
-                </span>
-                {r.bad}
-              </td>
-            </tr>
-          ))}
-        </DocTable>
-        <Callout tone="info" title="标点">
-          中文用全角标点；中英文、中文与数字之间加一个空格；省略号用单字符「…」；不用感叹号。英文错误文案用缩略（Couldn't）保持口语，省略号同样用「…」。
+        </div>
+        <Callout tone="info">
+          <p>海报和首屏上不加标点，两行各 3 个字。写进正文时加逗号和句号。</p>
+          <p>节日期间用当季标语，见「节日皮肤库」。不同时出现两句标语。</p>
         </Callout>
       </Section>
 
-      {/* ------------------------------------------------------------ */}
-      <Section id="claims" title="可宣称 / 不可宣称" en="Claims" description="只宣称真实存在的能力。左列的表述可以直接用在官网、商店页与 App 内；右列的功能没有上线，任何渠道都不得暗示。">
-        <Grid cols={2} gap="md">
-          <ClaimList kind="can" />
-          <ClaimList kind="cannot" />
+      <Section id="names" title="名称">
+        <DocTable
+          caption="名称写法"
+          head={
+            <>
+              <th className="w-40">场合</th>
+              <th className="w-40">写法</th>
+              <th>不这样写</th>
+            </>
+          }
+        >
+          {NAMES.map(([k, good, bad]) => (
+            <tr key={k}>
+              <td className="font-semibold">{k}</td>
+              <td className="text-[17px] font-semibold">{good}</td>
+              <td className="text-fg-secondary">{bad}</td>
+            </tr>
+          ))}
+        </DocTable>
+      </Section>
+
+      <Section id="sentences" title="短句" description="标题 4–8 个字。说明一到两句，每句不超过 20 个字。">
+        <ul className="grid gap-3">
+          {REWRITES.map((r) => (
+            <li key={r.good} className="grid gap-x-8 gap-y-2 rounded-[20px] bg-[var(--ice)] p-5 @min-[640px]:grid-cols-[1fr_1fr] @min-[640px]:items-center @min-[640px]:p-6">
+              <p className="text-[16px] leading-[1.7] text-fg-secondary line-through decoration-[#c80f4c] decoration-2">{r.bad}</p>
+              <div>
+                <p className="display text-[clamp(1.625rem,4.6cqi,2.125rem)]">{r.good}</p>
+                <p className="mt-1.5 text-[15px] text-fg-secondary">{r.rule}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="banned" title="禁用词">
+        <Grid cols={2}>
+          {BANNED.map((b) => (
+            <div key={b.group} className="ice-tile p-5">
+              <h3 className="mb-3 text-[1.25rem] font-semibold">{b.group}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {b.words.map((w) => (
+                  <li key={w} className="rounded-[8px] bg-white px-2.5 py-1 text-[16px] line-through decoration-[#c80f4c] decoration-2">
+                    {w}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </Grid>
       </Section>
 
-      {/* ------------------------------------------------------------ */}
-      <Section id="ui-copy" title="五语言 UI 文案" en="UI Strings" description="核心界面文案对照。zh-HK 用香港用词（連線、搜尋、網絡），不是简繁机械转换；es 用中性西班牙语、第二人称 tú；hi 动作按钮用敬语「करें」，外来词保留音译。">
+      <Section id="claims" title="能写和不能写" description="能写的内容以官网当前页面为准。官网没写，海报、公众号和商店页也不写。">
+        <div className="grid gap-3 @min-[720px]:grid-cols-2">
+          <Pairs rows={CAN} ok />
+          <Pairs rows={CANNOT} ok={false} />
+        </div>
+      </Section>
+
+      <Section id="dates" title="节日与日期">
+        <DocTable
+          caption="节日说法"
+          head={
+            <>
+              <th>节日</th>
+              <th>海报日期</th>
+              <th>标语</th>
+              <th>英文</th>
+            </>
+          }
+        >
+          {SEASONS.map(([a, b, c, d]) => (
+            <tr key={a}>
+              <td className="font-semibold">{a}</td>
+              <td>{b}</td>
+              <td>{c}</td>
+              <td lang="en">{d}</td>
+            </tr>
+          ))}
+        </DocTable>
+        <Callout tone="warning">英文写 Lunar New Year，不写 Chinese New Year。中文不写「祝您」。广交会日期以当届公布为准。</Callout>
+        <SubSection title="数字与标点">
+          <DocTable
+            caption="数字与标点"
+            head={
+              <>
+                <th className="w-24">项目</th>
+                <th>写法</th>
+              </>
+            }
+          >
+            {NUMBERS.map(([k, v]) => (
+              <tr key={k}>
+                <td className="font-semibold">{k}</td>
+                <td>{v}</td>
+              </tr>
+            ))}
+          </DocTable>
+        </SubSection>
+      </Section>
+
+      <Section id="ui-copy" title="五语言界面文案" description="繁体用香港说法（連線、搜尋、網絡），西语用 tú，印地语按钮用敬语。">
         <Preview
           background="canvas"
           label="多语言界面预览"
@@ -285,7 +355,7 @@ export default function VoicePage() {
           }
         >
           {COPY_ROWS.map((r) => (
-            <tr key={r.key} className="transition-colors hover:bg-bg-surface-hover">
+            <tr key={r.key}>
               <td>
                 <p className="font-medium text-fg-primary">{r.label}</p>
                 <p className="font-mono text-[11px] text-fg-muted">{r.key}</p>
@@ -308,85 +378,6 @@ export default function VoicePage() {
             </tr>
           ))}
         </DocTable>
-        <SubSection title="长度预算" en="Length budget" description="es 平均比中文长 40–60%，hi 的「कनेक्ट हो रहा है…」需要两行。">
-          <Prose>
-            <ul>
-              <li>Tab 标签：zh-CN 2 字；es / hi 最多 10 字符，超出改图标 + 短词。</li>
-              <li>按钮 md：zh-CN ≤ 6 字；不允许换行，需截断前先改文案。</li>
-              <li>连接状态标题 display-sm：行高 40 已为两行 hi 预留。</li>
-              <li>Toast：≤ 20 字，允许两行。</li>
-              <li>实现：App 用 slang（<code>lib/core/i18n/*.i18n.json</code>），官网用 next-intl（<code>messages/&lt;locale&gt;/*.json</code>），键名与本表一致；新增键先登记再翻译。</li>
-            </ul>
-          </Prose>
-        </SubSection>
-      </Section>
-
-      {/* ------------------------------------------------------------ */}
-      <Section id="tone" title="语气示例" en="Tone" description="同一个场景的两种写法。左边是 TP VPN 的声音。">
-        <DoDont
-          do={<ToneSample>连接失败，请重试</ToneSample>}
-          dont={<ToneSample bad>哎呀，出错啦！</ToneSample>}
-          doCaption="说清发生了什么、下一步做什么。en：Couldn't connect. Try again."
-          dontCaption="拟人化与感叹号都不能替代信息；用户想知道怎么办。"
-          previewClassName="bg-bg-surface"
-        />
-        <DoDont
-          do={<ToneSample>已连接</ToneSample>}
-          dont={<ToneSample bad>太棒了！你已经安全了！</ToneSample>}
-          doCaption="状态就是标题：两个字，display-sm，绿色状态点。"
-          dontCaption="不承诺「安全」这种无法度量的结果，也不庆祝。"
-          previewClassName="bg-bg-surface"
-        />
-        <DoDont
-          do={<ToneSample>智能选路，自动连接最快节点</ToneSample>}
-          dont={<ToneSample bad>军事级加密，全球最快 VPN</ToneSample>}
-          doCaption="一标题一句话，说的是真实功能。"
-          dontCaption="「军事级」「全球最快」是绝对化表述，任何渠道都不用。"
-          previewClassName="bg-bg-surface"
-        />
-      </Section>
-
-      {/* ------------------------------------------------------------ */}
-      <Section id="numbers" title="数字与单位" en="Numbers & Units" description="数字是 VPN 界面里最常变的内容：延迟、网速、流量、计时、设备数、价格。格式统一，才能对齐。">
-        <div className="grid gap-6 lg:grid-cols-[1fr_16rem]">
-          <DocTable
-            caption="数字与单位格式"
-            head={
-              <>
-                <th>规则</th>
-                <th className="w-56">示例</th>
-              </>
-            }
-          >
-            {NUMBER_RULES.map((r) => (
-              <tr key={r.rule} className="transition-colors hover:bg-bg-surface-hover">
-                <td className="text-fg-primary">{r.rule}</td>
-                <td className="font-mono text-[13px] text-fg-secondary tnum">{r.example}</td>
-              </tr>
-            ))}
-          </DocTable>
-          <div className="my-6 rounded-lg border border-border-default bg-bg-surface p-5 shadow-level-1">
-            <p className="eyebrow text-fg-muted">本次连接</p>
-            <p className="mt-2 text-numeric-lg text-fg-primary tnum">00:12:36</p>
-            <dl className="mt-4 divide-y divide-border-subtle">
-              {[
-                ['延迟', '38', 'ms'],
-                ['下载', '86.4', 'Mbps'],
-                ['已用流量', '12.4', 'GB'],
-                ['设备', '3 / 8', '台'],
-              ].map(([k, v, u]) => (
-                <div key={k} className="flex items-baseline justify-between py-2">
-                  <dt className="text-sm text-fg-secondary">{k}</dt>
-                  <dd className="flex items-baseline gap-1">
-                    <span className="text-numeric-sm text-fg-primary tnum">{v}</span>
-                    <span className="text-label-sm text-fg-secondary">{u}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-3 font-mono text-mono text-fg-secondary">FZ3K 9QMA 7PLD</p>
-          </div>
-        </div>
       </Section>
     </>
   );

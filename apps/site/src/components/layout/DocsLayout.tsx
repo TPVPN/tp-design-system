@@ -7,24 +7,21 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { Toc } from '@/components/layout/Toc';
 
-/**
- * Documentation layout (every non-home route):
- * ≥1280 three columns (216 / article ≤ 52rem / 208); ≥1024 two; smaller screens use a drawer.
- */
+/** Every route but the home page: rail (≥ 1024) · article · contents (≥ 1280); a full-screen menu below that. */
 export function DocsLayout() {
   const { pathname } = useLocation();
   const mainRef = useRef<HTMLElement | null>(null);
+  const first = useRef(pathname);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-bg-canvas">
+    <div className="site flex min-h-dvh flex-col">
       <SiteHeader />
-      <div className="mx-auto flex w-full max-w-[1480px] flex-1 px-4 sm:px-8">
+      <div className="mx-auto flex w-full max-w-[1560px] flex-1 px-3 sm:px-[var(--gut)]">
         <Sidebar />
-        <main ref={mainRef} id="main" tabIndex={-1} className="min-w-0 flex-1 py-8 outline-none sm:py-12 lg:pl-10 lg:py-14 xl:pr-8">
-          <div className="doc-content mx-auto w-full max-w-[52rem]">
-            <Toc containerRef={mainRef} compact />
+        <main ref={mainRef} id="main" tabIndex={-1} className="min-w-0 flex-1 pt-3 pb-16 outline-none sm:pt-9 lg:pl-8 xl:pr-8">
+          <div className="doc-content mx-auto w-full max-w-[56rem]">
             <Suspense fallback={<PageSkeleton />}>
-              <div key={pathname} className="page-enter">
+              <div key={pathname} className={pathname === first.current ? undefined : 'page-enter'}>
                 <Outlet />
                 <PageNav />
               </div>

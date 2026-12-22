@@ -1,8 +1,8 @@
 {
   "name": "tp-design-system",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "TP VPN Design System — brand, tokens, UI components and the documentation site",
+  "description": "TP VPN brand standard — visuals, seasonal skins, tokens, UI components and the brand site",
   "packageManager": "pnpm@11.9.0",
   "engines": { "node": ">=20.9" },
   "scripts": {
@@ -12,6 +12,7 @@
     "build:site": "pnpm --filter @tpvpn/site build",
     "dev": "pnpm --filter @tpvpn/site dev",
     "preview": "pnpm --filter @tpvpn/site preview",
+    "fonts:check": "pnpm --filter @tpvpn/site fonts:check",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "pnpm -r --if-present lint",
     "check": "pnpm run build:tokens && pnpm run typecheck && pnpm run build:site"

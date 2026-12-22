@@ -228,7 +228,7 @@ export default function ButtonPage() {
             { name: 'button.height.sm', value: token('button.height.sm'), reference: '{size.control.sm}', description: '小按钮 · 表单行内' },
             { name: 'button.height.md', value: token('button.height.md'), reference: '{size.control.md}', description: '默认 · 触控最小 44' },
             { name: 'button.height.lg', value: token('button.height.lg'), reference: '{size.control.lg}', description: '页面主操作' },
-            { name: 'size.control.xl', value: token('size.control.xl'), description: 'xl · 官网 Hero CTA' },
+            { name: 'size.control.xl', value: token('size.control.xl'), description: 'xl · 引导页主按钮' },
             { name: 'button.padding-x.sm', value: token('button.padding-x.sm'), reference: '{space.3}', preview: 'spacing' },
             { name: 'button.padding-x.md', value: token('button.padding-x.md'), reference: '{space.5}', preview: 'spacing' },
             { name: 'button.padding-x.lg', value: token('button.padding-x.lg'), reference: '{space.6}', preview: 'spacing' },

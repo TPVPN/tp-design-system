@@ -1,41 +1,37 @@
 import { Link, useLocation } from 'react-router';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { preloadPage, siblings, type NavItem } from '@/app/routes';
+import { Phrases } from '@/components/docs/Phrases';
 import { cn } from '@/lib/cn';
 
 function Card({ item, dir }: { item: NavItem; dir: 'prev' | 'next' }) {
   const next = dir === 'next';
+  const Icon = next ? ArrowRight : ArrowLeft;
   return (
     <Link
       to={item.path}
       onMouseEnter={() => preloadPage(item.path)}
       rel={next ? 'next' : 'prev'}
-      className={cn(
-        'group flex flex-1 flex-col gap-1 rounded-lg border border-border-default bg-bg-surface p-4 shadow-level-1 transition-[box-shadow,border-color] duration-200 hover:border-border-strong hover:shadow-level-2',
-        next ? 'items-end text-right' : 'items-start',
-      )}
+      aria-label={`${next ? '下一页' : '上一页'}：${item.title}`}
+      className={cn('ice-tile flex min-h-20 min-w-0 flex-1 items-center gap-4 px-5 py-4', next && 'flex-row-reverse text-right')}
     >
-      <span className="flex items-center gap-1 text-xs text-fg-muted">
-        {!next && <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden />}
-        {next ? '下一页' : '上一页'}
-        {next && <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />}
-      </span>
-      <span className="font-medium text-fg-primary group-hover:text-blue-700">
-        {item.title}
+      <Icon className="size-6 shrink-0" aria-hidden />
+      <span className="display min-w-0 text-[1.5rem] text-fg-primary">
+        <Phrases text={item.title} />
       </span>
     </Link>
   );
 }
 
-/** Previous / next links derived from the NAV manifest — injected by DocsLayout under every page. */
+/** Previous / next page, from the navigation manifest — added by DocsLayout under every page. */
 export function PageNav({ className }: { className?: string }) {
   const { pathname } = useLocation();
   const { prev, next } = siblings(pathname);
   if (!prev && !next) return null;
   return (
-    <nav aria-label="分页导航" className={cn('mt-16 flex flex-col gap-4 border-t border-border-subtle pt-8 @min-[480px]:flex-row', className)}>
-      {prev ? <Card item={prev} dir="prev" /> : <div className="flex-1" />}
-      {next ? <Card item={next} dir="next" /> : <div className="flex-1" />}
+    <nav aria-label="分页导航" className={cn('mt-4 flex flex-col gap-3 @min-[480px]:flex-row', className)}>
+      {prev && <Card item={prev} dir="prev" />}
+      {next && <Card item={next} dir="next" />}
     </nav>
   );
 }

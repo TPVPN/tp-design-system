@@ -3,6 +3,8 @@
 > 本文件是整个 `tp-design-system` 的**唯一事实来源**（single source of truth）。所有 token、资产、组件、文档站页面都必须与本文一致；发现冲突以本文为准，并回写本文。
 > 语言约定：文档站 UI 以简体中文为主、英文为副标题（例：「色彩系统 / Color System」）；代码、token 名、文件名全部英文 kebab-case。
 
+> **2.0 起（2026-12-22）**：本文适用于设计 Token、组件库和 App、后台界面。官网、海报、社媒、公众号、短片以及本站外观以 [16-press-visual.md](16-press-visual.md) 为准；与本文「Light Mode Only」「单一强调色」「站点视觉」冲突时，公开视觉按 16 执行。
+
 ## 0. 目标与验收标准
 
 - **目标**：为 TP VPN（WireGuard 商业 VPN，产品线：iOS / Android Flutter App、官网 tp-web Next.js、后台 tp-admin、未来桌面端、营销物料、应用商店素材）提供**一套跨平台的品牌 + 设计 token + 组件 + 资产下载**体系，并以一个部署在 Vercel（自定义域名 brand.tpvpn.com）的 React 文档站作为验收物。
@@ -210,7 +212,7 @@ tp-design-system/
 | `/patterns/subscription` | 套餐与付费 | PlanCard 排布、价格排版、兑换码输入 |
 | `/platforms` | 平台接入 | Web(CSS/Tailwind)、Flutter(Dart)、iOS(Swift)、Android(Kotlin/XML)、Figma(Tokens Studio) 代码块与文件下载 |
 | `/downloads` | 下载中心 | 品牌全包 ZIP、Logo 包、App Icon 包、社交图、Token 全格式、字体（Inter OFL）、国旗包；每项显示大小与包含清单 |
-| `/changelog` | 更新日志 | 1.0.0 |
+| `/changelog` | 更新日志 | 渲染 `CHANGELOG.md` |
 
 站点视觉：白底 `#FAFBFF` 页面、白卡片 `level-1` 阴影 + `slate-200` 描边、`radius-lg`；标题 Inter 700 -0.02em；顶部 64px 半透明白毛玻璃导航（唯一允许的 blur）；Hero 背景为非常淡的蓝 → 青径向渐变 + 细网格；所有交互 200ms `standard`；页面切换淡入上浮 12px。响应式：≥1280 三栏（侧栏 260 / 内容 / TOC 220），768–1279 两栏，<768 单栏 + 抽屉侧栏。Light only：`color-scheme: light`，不做暗色。
 
@@ -221,4 +223,4 @@ tp-design-system/
 3. 每个下载按钮指向真实存在的文件（`public/downloads/*.zip`、`public/brand/**`、`public/tokens/**`），构建后 `dist/` 中可验证。
 4. Lighthouse（桌面）Performance ≥ 90、A11y = 100、Best Practices ≥ 95。
 5. 站点在 360px 宽下无横向滚动。
-6. `BASE_PATH` 环境变量决定 Vite `base`（默认 `/`，站点部署在 Vercel 自定义根域名 brand.tpvpn.com，不需要设置）；SPA 回退由 `vercel.json` 的 `rewrites` 提供（`404.html` = `index.html` 拷贝仍保留，供 GitHub Pages 等静态托管场景使用）；所有资源链接使用 `import.meta.env.BASE_URL` 前缀。
+6. `BASE_PATH` 环境变量决定 Vite `base`（默认 `/`，站点部署在 Vercel 自定义根域名 brand.tpvpn.com，不需要设置）；每个路由输出自己的 HTML（`apps/site/scripts/prerender.mjs`），未知路径返回 `404.html` 与 404 状态码；所有资源链接使用 `import.meta.env.BASE_URL` 前缀。

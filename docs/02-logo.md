@@ -66,7 +66,19 @@
 
 低于最小尺寸时改用 `mark`（仅图形）。
 
-## 5. 禁用示例 / Misuse
+## 5. 放在网点画面上 / On Pictures
+
+先垫一块白色圆角底，再放图形和产品名。H = 图形高度。
+
+| 项目 | 规则 |
+|---|---|
+| 底色 | `#FFFFFF`，不透明，无描边和阴影 |
+| 圆角 | H × 0.42 |
+| 内边距 | 上、下、左 H × 0.24，右 H × 0.42 |
+| 文字 | 「TP 加速器」，MiSans 600，字号 H × 0.58，`#0B0820`；外文用 TP VPN |
+| 位置 | 左上角，一张图一次 |
+
+## 6. 禁用示例 / Misuse
 
 站点以真实 SVG 变形演示以下 8 条，均**禁止**：
 
@@ -77,11 +89,11 @@
 | 3 | 改布局 | 字标不得置于图形上方、左侧；不得改字体 |
 | 4 | 加投影 | Logo 本身不带阴影或发光 |
 | 5 | 旋转 / 倾斜 | 任何角度都不允许 |
-| 6 | 复杂图片背景 | 需要时先压暗并使用 `mark-mono-white` |
+| 6 | 复杂图片背景 | 先垫白色圆角底，见第 5 节 |
 | 7 | 加描边 | 不得给方块或字形加轮廓线 |
 | 8 | 低对比底色 | 蓝底上用蓝 Logo、浅灰底用白 Logo 等 |
 
-## 6. 文件清单与用途 / Files & Usage
+## 7. 文件清单与用途 / Files & Usage
 
 | 路径 | 格式 | 用途 |
 |---|---|---|
@@ -91,12 +103,12 @@
 | `packages/brand/dist/packs/tp-vpn-brand-assets-all.zip` | ZIP | 品牌全包（Logo + App Icon + 社交图 + 字体 + 国旗） |
 | 站点 `/downloads` | — | 在线下载中心，显示大小与清单 |
 
-## 7. 场景选型 / Which File Where
+## 8. 场景选型 / Which File Where
 
 | 场景 | 使用文件 | 说明 |
 |---|---|---|
-| 网站头部（浅底） | `tp-vpn-logo-horizontal.svg` | 高度 28–32 px，链接回首页；`alt="TP VPN"` |
-| 网站页脚 / 蓝底 Banner | `tp-vpn-logo-horizontal-reversed.svg` | 蓝底或深底 |
+| 网站头部、海报、短片 | `tp-vpn-logo-mark.svg` + 「TP 加速器」 | 白色圆角底，见第 5 节 |
+| 纯色蓝底、深底 | `tp-vpn-logo-horizontal-reversed.svg` | 只用于没有网点的平面 |
 | App 启动页 | `tp-vpn-logo-stacked` 或 `mark` | 居中；底色 `#FAFBFF` 或 `#1677FF`（用反白） |
 | App Icon / 应用商店 | 见 [03-app-icon.md](03-app-icon.md) | 图标本体即圆角方块，**不要**再叠圆角 |
 | 社交头像 | `dist/social/avatar-1024.png` | mark 居中于白底圆内 |
@@ -104,4 +116,4 @@
 | 邮件签名 | `dist/logo/png/tp-vpn-logo-horizontal@2x.png` | 显示高度 24–32 px |
 | 印刷（彩色） | `tp-vpn-logo-horizontal.svg` / `stacked.svg` | CMYK 近似：`#1677FF` → C91 M53 Y0 K0 |
 | 印刷（单色） | `tp-vpn-logo-mark-mono-black.svg` | 雕刻、压印、单色丝印 |
-| 深色照片上 | `tp-vpn-logo-mark-mono-white.svg` | 先压暗背景保证对比 |
+| 照片上 | `tp-vpn-logo-mark.svg` | 垫白色圆角底 |

@@ -2,6 +2,8 @@
 
 > 站点路由：`/brand/color`（品牌）· `/foundations/color`（token）· token 源：`packages/tokens/src/primitives/color.json`、`src/semantic/color.json` · 产物：`dist/css/tokens.css`（`--tp-color-*`）、`dist/tailwind/theme.css`（`--color-*`）
 
+> **适用范围（2.0）**：本文适用于 App 与后台界面。官网、海报、社媒、公众号见 [16-press-visual.md](16-press-visual.md)。
+
 ## 1. 品牌蓝 / TP Blue
 
 **`#1677FF`**（blue-500）是唯一强调色。全部色阶由 OKLCH 等步生成并做过对比度核验；以下 hex 为定稿值，**不得**用工具重新生成或手动微调。

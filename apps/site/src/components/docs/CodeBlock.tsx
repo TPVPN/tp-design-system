@@ -11,6 +11,8 @@ export interface CodeBlockProps {
   showLineNumbers?: boolean;
   /** Frameless variant used inside <Preview>. */
   bare?: boolean;
+  /** Prose such as a prompt: no highlighting, long lines wrap. */
+  plain?: boolean;
   /** Max height of the scroll area (default none). */
   maxHeight?: number | string;
   className?: string;
@@ -30,7 +32,7 @@ const LANG_LABEL: Record<CodeLang, string> = {
 };
 
 /** Syntax-highlighted code (shiki `github-light-high-contrast`, lazy-loaded) with a copy button. */
-export function CodeBlock({ code, lang = 'tsx', filename, showLineNumbers = false, bare = false, maxHeight, className }: CodeBlockProps) {
+export function CodeBlock({ code, lang = 'tsx', filename, showLineNumbers = false, bare = false, plain = false, maxHeight, className }: CodeBlockProps) {
   const [html, setHtml] = useState<string | null>(null);
   const trimmed = code.replace(/^\n+|\n+$/g, '');
   const normalized = normalizeLang(lang);
@@ -38,25 +40,26 @@ export function CodeBlock({ code, lang = 'tsx', filename, showLineNumbers = fals
   useEffect(() => {
     let alive = true;
     setHtml(null);
+    if (plain) return;
     highlight(trimmed, normalized)
       .then((out) => alive && setHtml(out))
       .catch(() => alive && setHtml(null));
     return () => {
       alive = false;
     };
-  }, [trimmed, normalized]);
+  }, [trimmed, normalized, plain]);
 
   return (
     <div
       className={cn(
         'code-block group relative text-left',
-        !bare && 'my-6 overflow-hidden rounded-lg border border-border-default bg-bg-surface shadow-level-1',
+        !bare && 'my-6 overflow-hidden rounded-[16px] bg-[var(--mist)]',
         className,
       )}
       data-line-numbers={showLineNumbers ? 'true' : undefined}
     >
       {(filename || !bare) && (
-        <div className="flex h-10 items-center justify-between gap-3 border-b border-border-subtle bg-bg-canvas px-4">
+        <div className="flex h-11 items-center justify-between gap-3 px-4 pt-2">
           <span className="truncate font-mono text-xs text-fg-muted">{filename ?? LANG_LABEL[normalized]}</span>
           <CopyButton text={trimmed} size="sm" />
         </div>
@@ -70,10 +73,10 @@ export function CodeBlock({ code, lang = 'tsx', filename, showLineNumbers = fals
         {html ? (
           <div dangerouslySetInnerHTML={{ __html: html }} />
         ) : (
-          <pre className="m-0 overflow-x-auto px-5 py-4 font-mono text-[13px] leading-5 text-fg-primary">
+          <pre className={cn('m-0 overflow-x-auto px-5 py-4 font-mono text-[13px] leading-5 text-fg-primary', plain && 'text-[14px] leading-6 break-words whitespace-pre-wrap')}>
             <code>
               {trimmed.split('\n').map((line, i) => (
-                <span key={i} className="line block min-w-max">
+                <span key={i} className={plain ? 'block' : 'line block min-w-max'}>
                   {line || ' '}
                 </span>
               ))}

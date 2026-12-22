@@ -43,7 +43,7 @@ const PLANS: PlanSpec[] = [
     price: '¥30',
     period: '月',
     description: '按月付费，随时停止',
-    features: ['2 台设备同时在线', '50 GB 高速流量（FUP）', '智能选路 + 场景专线', 'WireGuard · 无日志'],
+    features: ['2 台设备同时在线', '50 GB 高速流量（FUP）', '智能选路 + 场景专线', 'WireGuard · 不收集浏览内容'],
     cta: <Button variant="secondary">选择月付</Button>,
   },
   {
@@ -58,7 +58,7 @@ const PLANS: PlanSpec[] = [
         推荐
       </Tag>
     ),
-    features: ['8 台设备同时在线', '3 TB 高速流量（FUP）', 'IEPL 优选线路', '智能选路 + 场景专线', 'WireGuard · 无日志'],
+    features: ['8 台设备同时在线', '3 TB 高速流量（FUP）', 'IEPL 优选线路', '智能选路 + 场景专线', 'WireGuard · 不收集浏览内容'],
     cta: <Button>选择年付</Button>,
   },
   {
@@ -66,7 +66,7 @@ const PLANS: PlanSpec[] = [
     name: '企业',
     price: '按需',
     description: '团队与业务场景',
-    features: ['50 台设备', '不限流量', '固定出口 IP', 'IEPL 优选线路', 'WireGuard · 无日志'],
+    features: ['50 台设备', '不限流量', '固定出口 IP', 'IEPL 优选线路', 'WireGuard · 不收集浏览内容'],
     cta: <Button variant="outline">联系我们</Button>,
   },
 ];
@@ -86,7 +86,7 @@ const CODE_PLANS = `import { Button, PlanCard, Tag } from '@tpvpn/ui';
     price="¥30"
     period="月"
     description="按月付费，随时停止"
-    features={['2 台设备同时在线', '50 GB 高速流量（FUP）', '智能选路 + 场景专线', 'WireGuard · 无日志']}
+    features={['2 台设备同时在线', '50 GB 高速流量（FUP）', '智能选路 + 场景专线', 'WireGuard · 不收集浏览内容']}
     cta={<Button variant="secondary">选择月付</Button>}
   />
   <PlanCard
@@ -96,7 +96,7 @@ const CODE_PLANS = `import { Button, PlanCard, Tag } from '@tpvpn/ui';
     description="一次付清，相当于每月 ¥21"
     highlighted
     badge={<Tag tone="brand" size="md">推荐</Tag>}
-    features={['8 台设备同时在线', '3 TB 高速流量（FUP）', 'IEPL 优选线路', '智能选路 + 场景专线', 'WireGuard · 无日志']}
+    features={['8 台设备同时在线', '3 TB 高速流量（FUP）', 'IEPL 优选线路', '智能选路 + 场景专线', 'WireGuard · 不收集浏览内容']}
     cta={<Button>选择年付</Button>}
     className="lg:-translate-y-2"
   />
@@ -104,7 +104,7 @@ const CODE_PLANS = `import { Button, PlanCard, Tag } from '@tpvpn/ui';
     name="企业"
     price="按需"
     description="团队与业务场景"
-    features={['50 台设备', '不限流量', '固定出口 IP', 'IEPL 优选线路', 'WireGuard · 无日志']}
+    features={['50 台设备', '不限流量', '固定出口 IP', 'IEPL 优选线路', 'WireGuard · 不收集浏览内容']}
     cta={<Button variant="outline">联系我们</Button>}
   />
 </div>`;

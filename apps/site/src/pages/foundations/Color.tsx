@@ -5,6 +5,7 @@ import { Callout, DoDont, PageHeader, Prose, Section, SubSection } from '@/compo
 import { cn } from '@/lib/cn';
 import { contrastRatio, PAPER } from '@/lib/contrast';
 import { groupTokens, token, tokenCssVar, tokenReference, tokensByPrefix } from '@/lib/tokens';
+import { AppPalettes } from './_parts/AppPalettes';
 import { ColorTokenTable } from './_parts/ColorTokenTable';
 import { rowsFor, SUBGROUP_LABEL } from './_parts/colorRows';
 import { camelName, colorUtility, colorUtilityKind, cssVarRef, dartColor, kotlinColor, swiftColor, tailwindThemeVar } from './_parts/naming';
@@ -316,6 +317,8 @@ export default function ColorPage() {
       <Section id="ring" title="聚焦环" en="Focus Ring" description="3px 半透明品牌蓝环，与 elevation.focus 同值；错误态用红色环。">
         <ColorTokenTable rows={rowsFor(tokensByPrefix('color.ring'))} caption="color.ring token" />
       </Section>
+
+      <AppPalettes />
 
       <Section id="reference" title="CSS / Tailwind / Dart / Swift 引用方式" en="Reference" description="同一个 token 在每个平台的写法。Flutter 用 TpTokens 常量，iOS 用 TPTokens 枚举，Android Compose 用 TpTokens 对象。">
         <ReferenceFormats />

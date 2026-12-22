@@ -1,90 +1,49 @@
-import { Link, NavLink, useLocation } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { Search } from 'lucide-react';
-import { SITE, TOP_NAV, findSection, preloadPage } from '@/app/routes';
-import { GitHubMark } from '@/components/brand/GitHubMark';
-import { brandUrl } from '@/lib/assets';
-import { Kbd } from '@/components/docs/Kbd';
-import { Pill } from '@/components/docs/Pill';
+import { TOP_NAV, findSection, preloadPage } from '@/app/routes';
+import { Brand } from '@/components/brand/Brand';
 import { CommandMenu, useCommandMenu } from '@/components/layout/CommandMenu';
 import { MobileNav } from '@/components/layout/MobileNav';
-import { cn } from '@/lib/cn';
 
-/** 64px sticky header — the only place backdrop-blur is allowed (BRIEF §5). */
-export function SiteHeader() {
+/** Sticky bar under a 3px rule; on the home page white tiles float over the picture instead. */
+export function SiteHeader({ over = false }: { over?: boolean }) {
   const { pathname } = useLocation();
   const current = findSection(pathname);
   const palette = useCommandMenu();
+  const [past, setPast] = useState(false);
+
+  // Once the picture has scrolled away, the floating tiles need a ground of their own on white.
+  useEffect(() => {
+    if (!over) return;
+    const update = () => setPast(window.scrollY > window.innerHeight * 0.85);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [over]);
 
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-border-default bg-bg-glass backdrop-blur-md">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-bg-surface focus:px-3 focus:py-2 focus:text-sm focus:shadow-level-2"
-      >
+    <header className="shell-header" data-over={over ? (past ? 'sheet' : 'picture') : undefined}>
+      <a href="#main" className="btn sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50">
         跳到主内容
       </a>
-      <div className="mx-auto flex h-full max-w-[1480px] items-center gap-2 px-4 sm:gap-4 sm:px-8">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-md whitespace-nowrap">
-          <img src={brandUrl.logoSvg('horizontal')} alt={SITE.shortName} className="h-8 w-auto" />
-          <span className="hidden text-[13px] whitespace-nowrap text-fg-muted xl:inline">{SITE.label}</span>
-          <Pill tone="neutral" size="sm" className="hidden 2xl:inline-flex">
-            v{SITE.version}
-          </Pill>
-          <span className="sr-only"> · 首页</span>
+      <div className="shell-header-row">
+        <Link to="/" className="shell-tile shell-logo gap-2.5">
+          <Brand />
+          <span className="sr-only">首页</span>
         </Link>
-
-        <nav aria-label="主导航" className="ml-auto hidden h-full items-center lg:flex">
-          {TOP_NAV.map((section) => {
-            const active = current?.id === section.id;
-            return (
-              <NavLink
-                key={section.id}
-                to={section.path}
-                aria-current={active ? 'page' : undefined}
-                onMouseEnter={() => preloadPage(section.path)}
-                className={cn(
-                  'relative flex h-16 items-center px-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 lg:px-3',
-                  'after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-t-full after:bg-blue-600 after:transition-opacity after:duration-200',
-                  active ? 'text-fg-primary after:opacity-100' : 'text-fg-secondary after:opacity-0 hover:text-fg-primary',
-                )}
-              >
-                {section.title}
-              </NavLink>
-            );
-          })}
+        <nav aria-label="主导航" className="shell-tile shell-nav ml-auto">
+          {TOP_NAV.map((section) => (
+            <Link key={section.id} to={section.path} aria-current={current?.id === section.id ? 'page' : undefined} onMouseEnter={() => preloadPage(section.path)}>
+              {section.title}
+            </Link>
+          ))}
         </nav>
-
-        <div className="ml-auto flex items-center lg:ml-2">
-          <button
-            type="button"
-            onClick={() => palette.setOpen(true)}
-            aria-label="搜索文档（⌘K）"
-            className="hidden h-11 items-center gap-2 rounded-md border border-border-default bg-bg-surface pr-2 pl-3 text-sm whitespace-nowrap text-fg-muted transition-colors duration-200 hover:border-border-strong hover:text-fg-secondary sm:inline-flex"
-          >
-            <Search className="size-4" aria-hidden />
-            <span className="hidden pr-4 lg:inline">搜索</span>
-            <span className="flex items-center gap-0.5">
-              <Kbd>⌘</Kbd>
-              <Kbd>K</Kbd>
-            </span>
+        <div className="shell-tile ml-auto shrink-0 xl:ml-0">
+          <button type="button" onClick={() => palette.setOpen(true)} aria-label="搜索（⌘K）" className="shell-icon px-2.5">
+            <Search className="size-5" strokeWidth={2.25} aria-hidden />
+            <span className="hidden text-[14px] font-medium text-fg-secondary xl:inline">⌘K</span>
           </button>
-          <button
-            type="button"
-            onClick={() => palette.setOpen(true)}
-            aria-label="搜索文档"
-            className="inline-flex size-11 items-center justify-center rounded-md text-fg-secondary transition-colors hover:bg-bg-surface-hover hover:text-fg-primary sm:hidden"
-          >
-            <Search className="size-5" aria-hidden />
-          </button>
-          <a
-            href={SITE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub 仓库"
-            className="inline-flex size-11 items-center justify-center rounded-md text-fg-secondary transition-colors hover:bg-bg-surface-hover hover:text-fg-primary"
-          >
-            <GitHubMark size={18} />
-          </a>
           <MobileNav />
         </div>
       </div>

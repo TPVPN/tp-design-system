@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "updated": "2026-12-22",
+  "use": "Generate a draft picture only. Print it with ordered dithering in the plate's inks, then set logo, title and info bar as live type.",
+  "negative": "text, letters, numbers, logo, watermark, people, faces, real landmarks, national emblems, brand characters, app icons, photo, lens blur, bokeh, glow, neon haze, glass, chrome, drop shadow, smooth gradient, dense dots, honeycomb holes",
+  "size": {
+    "story": "1080x1920",
+    "square": "1080x1080",
+    "wide": "1920x1080"
+  },
+  "composition": {
+    "story": "title area: upper 45%. object: centre, 50-72% from the top. bottom 25% quiet for the info bar.",
+    "square": "title area: upper half. object: below it. bottom quarter quiet.",
+    "wide": "title area: left 45%. object: right half. bottom quarter quiet."
+  },
+  "prompts": {
+    "dawn": {
+      "plate": "dawn",
+      "prompt": "River landscape of steep karst mountains, calm river running to the horizon, large round moon or sun. Flat graphic shapes with clear light and shadow sides, printed like a limited-ink poster. A single great sun stands over the river. Palette: #cfe6ff, #ffffff, #ffe1ea, #ffa9c0, #bdefd9, #1db48c, #1677ff, #ff4326. One main object, generous empty sky for a title, sparse details. No text, no letters, no logo, no people, no landmarks, no UI, no photo texture, no blur, no glow, no gradients."
+    },
+    "bridge": {
+      "plate": "biz",
+      "prompt": "River landscape of steep karst mountains, calm river running to the horizon, large round moon or sun. Flat graphic shapes with clear light and shadow sides, printed like a limited-ink poster. One arched stone bridge crosses the river between two peaks. Palette: #0b55d9, #1677ff, #63b0ff, #c5e6ff, #7cc2ff, #1a6ff0, #0a37a8, #ffe27a, #ff9a1f. One main object, generous empty sky for a title, sparse details. No text, no letters, no logo, no people, no landmarks, no UI, no photo texture, no blur, no glow, no gradients."
+    },
+    "ring": {
+      "plate": "china",
+      "prompt": "River landscape of steep karst mountains, calm river running to the horizon, large round moon or sun. Flat graphic shapes with clear light and shadow sides, printed like a limited-ink poster. One huge ring stands upright in the river, the moon behind it. Palette: #e5271e, #ff4a2b, #ff8240, #ffc24a, #ff7a3a, #d9201f, #8e0f2e, #ffe9b0, #c2182a. One main object, generous empty sky for a title, sparse details. No text, no letters, no logo, no people, no landmarks, no UI, no photo texture, no blur, no glow, no gradients."
+    },
+    "lighthouse": {
+      "plate": "harbor",
+      "prompt": "River landscape of steep karst mountains, calm river running to the horizon, large round moon or sun. Flat graphic shapes with clear light and shadow sides, printed like a limited-ink poster. One white lighthouse stands on a rock and throws a beam across the sky. Palette: #2a49e0, #5d7cff, #a9b8ff, #ffd3df, #a9a4ff, #4a55e0, #1a2390, #ffffff, #ff5a3c. One main object, generous empty sky for a title, sparse details. No text, no letters, no logo, no people, no landmarks, no UI, no photo texture, no blur, no glow, no gradients."
+    },
+    "moons": {
+      "plate": "tide",
+      "prompt": "River landscape of steep karst mountains, calm river running to the horizon, large round moon or sun. Flat graphic shapes with clear light and shadow sides, printed like a limited-ink poster. A row of moons from crescent to full crosses the sky. Palette: #06363a, #0a5a5c, #0f8a84, #5fd0b8, #38b49c, #0c7a78, #074a50, #fffbe0, #ffd84d. One main object, generous empty sky for a title, sparse details. No text, no letters, no logo, no people, no landmarks, no UI, no photo texture, no blur, no glow, no gradients."
+    },
+    "night": {
+      "plate": "night",
+      "prompt": "River landscape of steep karst mountains, calm river running to the horizon, large round moon or sun. Flat graphic shapes with clear light and shadow sides, printed like a limited-ink poster. A full moon rises out of the river between two peaks. Palette: #0a0f45, #1626a0, #2f55f5, #7fb2ff, #2a49e0, #1424a0, #0b1360, #ffe27a, #ff7d9c. One main object, generous empty sky for a title, sparse details. No text, no letters, no logo, no people, no landmarks, no UI, no photo texture, no blur, no glow, no gradients."
+    },
+    "season": {
+      "plate": "choose or mix a new one, five bands",
+      "prompt": "River landscape of steep karst mountains, calm river running to the horizon, large round moon or sun. Flat graphic shapes with clear light and shadow sides, printed like a limited-ink poster. One surreal, oversized object for [season], standing in the river: [object]. Seasonal air: [snow / fireworks / lanterns / petals], sparse, three sizes. Palette: [five main colours of the season]. One main object, generous empty sky for a title, sparse details. No text, no letters, no logo, no people, no landmarks, no UI, no photo texture, no blur, no glow, no gradients."
+    }
+  }
+}

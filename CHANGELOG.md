@@ -4,7 +4,34 @@
 
 All notable changes to this project are documented here. The format is based on Keep a Changelog and the project adheres to Semantic Versioning. One version number covers the whole monorepo; tokens are the public API.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-22
+
+品牌视觉换代：官网、海报、社媒、公众号和短片改用「网点山水」。Logo 不变，设计 Token 不变，App 与后台界面沿用原组件规范。
+
+### Changed — 品牌标准
+
+- 主视觉改为印成方形网点的江山画面：五条墨带、多色平涂、超大标题、一只像素燕子、白色圆角信息条。「只用浅色」「单一品牌蓝」「70/20/10」只对 App 与后台界面有效。
+- 色彩：`#1677FF` 保留为 Logo 与焦点色，链接用 `#0B57DC`；新增墨色、13 块平涂色、14 套画面色版与皮肤配色规则。
+- 字体：标题 WDXL Lubrifont SC，中文正文 MiSans，拉丁字母 Allo，印地语 Noto Sans Devanagari；新增字号阶梯与中文标题断行规则。Inter 用于 App、后台和字标。
+- 文案：标语「隔山海，不隔网」；中文产品名「TP 加速器」，其他语言 TP VPN；重写短句规则、禁用词、能写与不能写的内容、节日日期写法。
+- Logo：新增放在网点画面上的规则，垫白色圆角底。
+- AI 设计标准：重写 `ai-design-standard.json`、`AI-DESIGN-GUIDE.md`，新增 `prompts.json`。
+
+### Added — `@tpvpn/site`
+
+- 主视觉栏目：节日皮肤库、海报标准、公众号标准、版式标准、动效标准。
+- 首页、页头、侧栏、手机菜单、搜索、页脚、目录和全部文档组件换新。组件预览在 `.app-scope` 内保持原样。
+- 每个路由输出自己的 HTML：独立标题、描述、canonical、分享信息、结构化数据和完整正文。
+- `scripts/fonts.mjs`：按站点用字裁剪字体，`--check` 检查标题缺字；`scripts/build-media.mjs`：把节日海报转成网页图。
+
+### Fixed — `@tpvpn/site`
+
+- 除首页外的页面不再返回 404 状态码；不存在的地址返回真正的 404。
+- 页面 HTML 不再随 `/brand/*` 素材缓存一天。
+
+### Deprecated
+
+- 1.0 的四张浅色 3D 主视觉和提示词停用，归档在 `/brand/social`。
 
 ### Added — Mobile & Social · 2026-09-04
 
@@ -89,5 +116,5 @@ All notable changes to this project are documented here. The format is based on 
 - Issue 模板（设计需求、缺陷）与 PR 模板。
 - `LICENSE`（MIT，代码）、`LICENSE-BRAND.md`（品牌资产）、`CONTRIBUTING.md`、`.editorconfig`、`.prettierrc`。
 
-[Unreleased]: https://github.com/TPVPN/tp-design-system/compare/v1.0.0...HEAD
+[2.0.0]: https://github.com/TPVPN/tp-design-system/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/TPVPN/tp-design-system/releases/tag/v1.0.0

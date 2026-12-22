@@ -233,35 +233,11 @@ export default function ChangelogPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="更新 · Updates"
-        title="更新日志"
-        en="Changelog"
-        description={CHANGELOG.intro[0] ? <span>{renderInline(CHANGELOG.intro[0])}</span> : undefined}
-        actions={
-          <>
-            <Pill tone="brand" size="md">
-              当前版本 v{SITE.version}
-            </Pill>
-            <Pill tone="outline" size="md">
-              {published.length} 个已发布版本
-            </Pill>
-            {latest?.date && (
-              <Pill tone="outline" size="md">
-                最近更新 {latest.date}
-              </Pill>
-            )}
-          </>
-        }
-      />
+      <PageHeader title="更新日志" en="Changelog" description={`当前版本 v${SITE.version}${latest?.date ? `，${latest.date}` : ''}。`} />
 
-      {CHANGELOG.intro.slice(1).length > 0 && (
-        <Prose className="mb-12 text-sm text-fg-muted">
-          {CHANGELOG.intro.slice(1).map((p, i) => (
-            <p key={i}>{renderInline(p)}</p>
-          ))}
-        </Prose>
-      )}
+      {CHANGELOG.releases.map((release) => (
+        <ReleaseSection key={release.version} release={release} latest={release === latest} />
+      ))}
 
       <Section id="policy" title="版本策略" en="Versioning policy" description="整个仓库共用一个语义化版本号（tag v<major>.<minor>.<patch>）；token 是公开 API。">
         <Callout title="Token 就是 API">
@@ -293,9 +269,6 @@ export default function ChangelogPage() {
         </Prose>
       </Section>
 
-      {CHANGELOG.releases.map((release) => (
-        <ReleaseSection key={release.version} release={release} latest={release === latest} />
-      ))}
     </>
   );
 }

@@ -9,21 +9,21 @@ export interface PillProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const TONES: Record<PillTone, string> = {
-  neutral: 'bg-bg-surface-sunken text-fg-secondary',
-  brand: 'bg-blue-50 text-blue-700',
-  success: 'bg-status-success-bg text-status-success-fg',
-  warning: 'bg-status-warning-bg text-status-warning-fg',
-  error: 'bg-status-error-bg text-status-error-fg',
-  outline: 'border border-border-default bg-bg-surface text-fg-secondary',
+  neutral: 'bg-[var(--hover)]',
+  brand: 'bg-[#bfe0ff]',
+  success: 'bg-[#b8f2d6]',
+  warning: 'bg-[#ffd84d]',
+  error: 'bg-[#ffc6d5]',
+  outline: 'bg-white shadow-[inset_0_0_0_1.5px_var(--ink)]',
 };
 
-/** Small rounded label (radius-xs, 50-tint background + 700 text). */
+/** Small label on a flat plate. */
 export function Pill({ tone = 'neutral', size = 'md', className, ...props }: PillProps) {
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center gap-1 rounded-xs font-medium whitespace-nowrap tnum',
-        size === 'sm' ? 'h-5 px-1.5 text-[11px]' : 'h-6 px-2 text-xs',
+        'inline-flex shrink-0 items-center gap-1 rounded-[7px] font-medium whitespace-nowrap text-fg-primary tnum',
+        size === 'sm' ? 'h-[22px] px-1.5 text-[12px]' : 'h-7 px-2.5 text-[13px]',
         TONES[tone],
         className,
       )}

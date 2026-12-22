@@ -1,0 +1,20 @@
+{
+  "zh": {
+    "brand": "TP 加速器",
+    "date": "正月初一",
+    "title": ["隔万里", "也团圆"],
+    "lead": "人没到家，拜年先到",
+    "body": "和爸妈视频，看春晚，在群里抢红包。\n自有节点覆盖亚洲、欧洲与美洲。",
+    "url": "tpvpn.com",
+    "follow": "扫码下载 TP 加速器"
+  },
+  "en": {
+    "brand": "TP VPN",
+    "date": "02.06",
+    "title": ["So far", "So near"],
+    "lead": "Call home for New Year",
+    "body": "Video with your parents, the gala, the family chat.\nOur own servers in Asia, Europe and the Americas.",
+    "url": "tpvpn.com",
+    "follow": "Scan to get TP VPN"
+  }
+}

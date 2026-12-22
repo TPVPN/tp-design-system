@@ -51,7 +51,7 @@ const DIST = path.join(ROOT, 'dist');
 const FONTS_DIR = path.join(ROOT, 'fonts');
 const FLAGS_DIR = path.join(ROOT, 'vendor', 'circle-flags');
 
-const VERSION = '1.0.0';
+const VERSION = '2.0.0';
 const LICENSE_NOTE =
   'TP VPN brand assets — © TP VPN, all rights reserved; fonts under OFL; flags MIT';
 /** Fixed timestamp for zip entries so packs are byte-reproducible. */

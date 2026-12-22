@@ -31,7 +31,7 @@ export function PropsTable({ rows, caption, className }: PropsTableProps) {
       }
     >
       {rows.map((row) => (
-        <tr key={row.name} className="transition-colors hover:bg-bg-surface-hover">
+        <tr key={row.name}>
           <td>
             <code className="font-mono text-[13px] text-fg-brand">{row.name}</code>
             {row.required && (

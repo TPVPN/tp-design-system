@@ -2,6 +2,12 @@
 
 > 集成核查记录（2026-09-02，第二轮）。第一轮建成 tokens · brand · ui · site 壳层与 docs；第二轮由五个并行工作流写完全部 38 个文档页，随后做了一次端到端 QA。本文列出**已完成的内容、实际通过的命令、QA 结果与修复、与 [BRIEF](BRIEF.md) 的偏差**。后续每次发布前应更新本文。
 
+## 2.0.0（2026-12-22）
+
+- 品牌站换成网点山水视觉，新增主视觉栏目，内容按 [16-press-visual.md](16-press-visual.md) 更新。
+- 路由由 `rewrites` 回退改为逐页预渲染，未知路径返回 404。
+- 以下各节是 1.x 的记录。
+
 ## 0. 第三轮：部署改道 Vercel + 深度无障碍 / 性能审查（2026-09-02 晚）
 
 **部署目标变更**：原计划的 GitHub Pages 改为 **Vercel**，自定义域名 **brand.tpvpn.com**。已移除 `.github/workflows/deploy-pages.yml`，新增仓库根目录 [`vercel.json`](../vercel.json)（构建/输出目录/SPA `rewrites`），`README.md` §部署已重写为 Vercel 首次接入步骤。因为是自定义根域名，`BASE_PATH` 保持默认 `/`，不需要在 Vercel 项目里设置环境变量。`ci.yml` 保留作为 PR/push 的构建 + 类型检查闸门，与部署解耦。

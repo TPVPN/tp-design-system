@@ -9,7 +9,6 @@ import { LogoLockup } from './LogoLockup';
 interface MisuseCase {
   id: string;
   title: string;
-  en: string;
   caption: string;
   /** Background of the preview area. */
   surface?: string;
@@ -23,7 +22,6 @@ const CASES: MisuseCase[] = [
   {
     id: 'stretch',
     title: '拉伸变形',
-    en: 'Stretching',
     caption: '只允许等比缩放。这里横向拉伸了 140%。',
     preview: (
       <img
@@ -38,21 +36,18 @@ const CASES: MisuseCase[] = [
   {
     id: 'recolor',
     title: '改色',
-    en: 'Recolouring',
     caption: '图形只能是品牌蓝、黑或白（单色版）。绿、红或渐变都不行。',
     preview: <LogoLockup height={H} markFill={token('color.mint.500')} label="被改成绿色的 TP VPN 标识" />,
   },
   {
     id: 'relayout',
     title: '改布局',
-    en: 'Re-laying out',
     caption: '字标不得放到图形上方或左侧；堆叠请用官方 stacked 版本。',
     preview: <LogoLockup height={H} layout="wordmark-top" label="字标被放到图形上方的 TP VPN 标识" />,
   },
   {
     id: 'shadow',
     title: '加投影',
-    en: 'Drop shadow',
     caption: 'Logo 本身不带阴影或发光；需要层次时改变底色。',
     preview: (
       <img
@@ -67,7 +62,6 @@ const CASES: MisuseCase[] = [
   {
     id: 'rotate',
     title: '旋转 / 倾斜',
-    en: 'Rotating',
     caption: '任何角度都不允许。这里旋转了 12°。',
     preview: (
       <img
@@ -82,8 +76,7 @@ const CASES: MisuseCase[] = [
   {
     id: 'busy',
     title: '复杂图片背景',
-    en: 'Busy background',
-    caption: '需要放在照片上时先压暗背景，并改用 mark-mono-white。',
+    caption: '放在画面或照片上时，先垫白色圆角底。',
     surface: [
       `radial-gradient(60% 80% at 15% 20%, ${token('color.amber.300')} 0%, transparent 60%)`,
       `radial-gradient(50% 70% at 85% 30%, ${token('color.cyan.400')} 0%, transparent 60%)`,
@@ -96,14 +89,12 @@ const CASES: MisuseCase[] = [
   {
     id: 'outline',
     title: '加描边',
-    en: 'Outlining',
     caption: '不得给方块或字形加轮廓线，也不能做成线框版。',
     preview: <LogoLockup height={H} stroke={token('color.slate.900')} label="加了描边的 TP VPN 标识" />,
   },
   {
     id: 'low-contrast',
     title: '低对比底色',
-    en: 'Low contrast',
     caption: '蓝底上用蓝图形会消失；蓝底请改用 horizontal-reversed。',
     surface: token('color.blue.400'),
     preview: <img src={horizontal} alt="放在中蓝色底上、几乎看不清的 TP VPN 横版标识" height={H} style={{ height: H }} draggable={false} />,
@@ -114,18 +105,17 @@ const CASES: MisuseCase[] = [
 export function LogoMisuseGrid() {
   return (
     <Grid cols={4} gap="md" role="list" aria-label="Logo 禁用示例">
-      {CASES.map((c, i) => (
+      {CASES.map((c) => (
         <figure
           key={c.id}
           role="listitem"
-          className="flex flex-col overflow-hidden rounded-lg border border-border-default bg-bg-surface shadow-level-1"
+          className="flex flex-col overflow-hidden rounded-[16px] bg-[var(--ice)]"
         >
-          <div className="flex items-center gap-2 border-b border-status-error-border bg-status-error-bg px-3 py-1.5 text-xs font-semibold text-status-error-fg">
-            <span className="flex size-4 items-center justify-center rounded-full bg-status-error-solid text-white" aria-hidden>
+          <div className="flex items-center gap-2 bg-[#ffc6d5] px-3 py-2 text-[14px] font-semibold text-fg-primary">
+            <span className="flex size-4 items-center justify-center rounded-full bg-[var(--ink)] text-white" aria-hidden>
               <X className="size-2.5" strokeWidth={3} />
             </span>
-            {String(i + 1).padStart(2, '0')} · {c.title}
-            <span className="ml-auto font-medium">{c.en}</span>
+            {c.title}
           </div>
           <div
             className={cn('flex min-h-28 flex-1 items-center justify-center overflow-hidden px-4 py-5', !c.surface && 'bg-bg-canvas')}
@@ -133,7 +123,7 @@ export function LogoMisuseGrid() {
           >
             {c.preview}
           </div>
-          <figcaption className="border-t border-border-subtle px-3 py-2.5 text-xs leading-5 text-fg-secondary">{c.caption}</figcaption>
+          <figcaption className="px-3 py-3 text-[14px] leading-[1.55] text-fg-secondary">{c.caption}</figcaption>
         </figure>
       ))}
     </Grid>

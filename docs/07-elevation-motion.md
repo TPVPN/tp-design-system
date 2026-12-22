@@ -2,6 +2,8 @@
 
 > 站点路由：`/foundations/elevation` · `/foundations/motion` · token 源：`packages/tokens/src/semantic/elevation.json`、`src/semantic/motion.json` · 产物：CSS `--tp-elevation-*`、`--tp-duration-*`、`--tp-easing-*`；Tailwind `--shadow-*`、`--duration-*`、`--ease-*`；Dart `TpTokens.elevationLevel1`（`List<BoxShadow>`）、`TpTokens.durationBase`（`Duration`）、`TpTokens.easingStandard`（`Cubic`）
 
+> **适用范围（2.0）**：本文适用于 App 与后台界面。官网、海报、社媒、公众号见 [16-press-visual.md](16-press-visual.md)。
+
 ## 1. 阴影 / Elevation
 
 环境光为蓝灰 `rgb(15 23 42)`（slate-900），**不用纯黑**。Light only，因此阴影是唯一的层级手段，配合 `slate-200` 描边使用。

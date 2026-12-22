@@ -14,17 +14,17 @@ const byKey = new Map(ROLES.map((r) => [r.key, r]));
 const typo = (key: string): TypographyValue => byKey.get(key)!.value as TypographyValue;
 
 const SAMPLES: Record<string, string> = {
-  'display-2xl': '更快、更安心的连接',
+  'display-2xl': '已连接',
   'display-xl': '连接世界，无需等待',
-  'display-lg': '为游戏与 AI 准备的专线',
+  'display-lg': '游戏与 AI 线路',
   'display-md': '多设备，一个账号',
   'display-sm': '已连接',
   'title-lg': '节点',
   'title-md': '推荐线路',
   'title-sm': 'US · Los Angeles #102',
   headline: '香港 · 优质节点',
-  'body-lg': 'TP VPN 基于 WireGuard，智能选路自动匹配最优线路，支持 2 / 4 / 8 / 50 台设备同时在线。',
-  'body-md': '连接后所有流量经加密隧道传输，我们不记录任何日志。',
+  'body-lg': '智能选路综合延迟、负载与丢包，自动选出线路。',
+  'body-md': '浏览内容、DNS 查询与目的地址，一律不收集。',
   body: '上次连接：香港 · 2 分钟前 · 42 ms',
   'body-sm': '延迟 42 ms · 丢包 0% · 负载 36%',
   'label-lg': '连接 Connect',
@@ -39,9 +39,9 @@ const SAMPLES: Record<string, string> = {
 };
 
 const GROUPS: { id: string; title: string; en: string; description: string; keys: string[] }[] = [
-  { id: 'display', title: '展示', en: 'Display', description: '官网首屏与区块标题；App 内最大只到 display-sm（「已连接」）。', keys: ['display-2xl', 'display-xl', 'display-lg', 'display-md', 'display-sm'] },
+  { id: 'display', title: '展示', en: 'Display', description: 'App 内最大只到 display-sm（「已连接」）；更大的几档留给后台大屏和演示。官网和海报标题不用这组字阶。', keys: ['display-2xl', 'display-xl', 'display-lg', 'display-md', 'display-sm'] },
   { id: 'title', title: '标题', en: 'Title', description: '页面、模块、卡片标题与列表主文字。CJK 标题最多 600。', keys: ['title-lg', 'title-md', 'title-sm', 'headline'] },
-  { id: 'body', title: '正文', en: 'Body', description: 'App 默认正文 body（14/22），官网默认 body-md（16/24），长文 body-lg。', keys: ['body-lg', 'body-md', 'body', 'body-sm'] },
+  { id: 'body', title: '正文', en: 'Body', description: 'App 默认正文 body（14/22），后台默认 body-md（16/24），长文 body-lg。', keys: ['body-lg', 'body-md', 'body', 'body-sm'] },
   { id: 'label', title: '标签与说明', en: 'Label · Caption · Overline', description: '按钮、表单标签、Tab、辅助说明与分组小标（overline 大写只对拉丁文字生效）。', keys: ['label-lg', 'label-md', 'label-sm', 'caption', 'overline'] },
   { id: 'numeric', title: '数字与等宽', en: 'Numeric · Mono', description: '网速、计时、延迟一律 tabular-nums；IP、密钥、兑换码用 mono。', keys: ['numeric-lg', 'numeric-md', 'numeric-sm', 'mono'] },
 ];
@@ -54,12 +54,8 @@ const EXTRA: TokenEntry[] = ROLES.filter((r) => !listed.has(r.key));
 /* ------------------------------------------------------------------ */
 
 const RESPONSIVE: { use: string; xs: string; sm: string; lg: string; xl: string }[] = [
-  { use: '官网首屏标题', xs: 'display-md · 40', sm: 'display-lg · 48', lg: 'display-xl · 64', xl: 'display-2xl · 72' },
-  { use: '官网区块标题', xs: 'display-sm · 32', sm: 'display-md · 40', lg: 'display-lg · 48', xl: 'display-lg · 48' },
-  { use: '官网次级标题', xs: 'title-lg · 24', sm: 'display-sm · 32', lg: 'display-md · 40', xl: 'display-md · 40' },
-  { use: '官网正文', xs: 'body-md · 16', sm: 'body-md · 16', lg: 'body-lg · 17', xl: 'body-lg · 17' },
   { use: 'App 显示标题（已连接）', xs: 'display-sm · 32', sm: 'display-sm · 32', lg: '—', xl: '—' },
-  { use: 'App / 站点页面标题', xs: 'title-lg · 24', sm: 'title-lg · 24', lg: 'title-lg · 24', xl: 'title-lg · 24' },
+  { use: 'App / 后台页面标题', xs: 'title-lg · 24', sm: 'title-lg · 24', lg: 'title-lg · 24', xl: 'title-lg · 24' },
   { use: 'App 正文', xs: 'body · 14', sm: 'body · 14', lg: '—', xl: '—' },
 ];
 
@@ -93,7 +89,7 @@ function CjkDemo() {
     >
       <div className="grid w-full gap-6 md:grid-cols-2">
         <p lang="zh-CN" className="m-0 text-fg-primary" style={{ fontSize: body.fontSize, lineHeight: `${lh}px`, letterSpacing: 0, transition: 'line-height 200ms var(--ease-standard)' }}>
-          连接后所有流量经加密隧道传输，我们不记录任何日志。智能选路会在几百毫秒内比较可用线路，为游戏、AI 与交易所场景自动匹配最合适的出口；多设备套餐支持 2、4、8 或 50 台设备同时在线。
+          设备密钥在本机生成，私钥不离开你的设备。智能选路会在几百毫秒内比较可用线路，为游戏、AI 与交易所场景自动匹配最合适的出口；多设备套餐支持 2、4、8 或 50 台设备同时在线。
         </p>
         <p lang="en" className="m-0 text-fg-secondary" style={{ fontSize: body.fontSize, lineHeight: `${body.lineHeight}px` }}>
           Once connected, all traffic travels through an encrypted tunnel and we keep no logs. Smart routing compares the available lines within a few hundred milliseconds and picks the best exit for gaming, AI and exchange scenarios; multi-device plans allow 2, 4, 8 or 50 devices at once.
@@ -175,7 +171,7 @@ export default function TypographyPage() {
           }
         >
           {RESPONSIVE.map((row) => (
-            <tr key={row.use} className="transition-colors hover:bg-bg-surface-hover">
+            <tr key={row.use}>
               <td className="font-medium text-fg-primary">{row.use}</td>
               {[row.xs, row.sm, row.lg, row.xl].map((v, i) => (
                 <td key={i} className="font-mono text-[12px] whitespace-nowrap text-fg-secondary">
@@ -235,7 +231,7 @@ export default function TypographyPage() {
           <div className="my-6 grid gap-3 sm:grid-cols-5">
             {tokensByPrefix('font.weight').map((w) => (
               <div key={w.path} className="rounded-lg border border-border-default bg-bg-surface px-4 py-4 shadow-level-1">
-                <p className="m-0 text-[28px] leading-none text-fg-primary" style={{ fontWeight: Number(w.value) }}>
+                <p className="app-scope m-0 text-[28px] leading-none" style={{ fontWeight: Number(w.value) }}>
                   Aa 字
                 </p>
                 <p className="mt-3 mb-0 font-mono text-[12px] text-fg-brand">{w.key}</p>

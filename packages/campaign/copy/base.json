@@ -1,0 +1,24 @@
+{
+  "zh": {
+    "brand": "TP 加速器",
+    "title": [
+      "隔山海",
+      "不隔网"
+    ],
+    "lead": "人在海外，用 TP",
+    "body": "回国追剧、打游戏、用 AI、做生意。\n自有节点覆盖亚洲、欧洲与美洲。",
+    "url": "tpvpn.com",
+    "follow": "扫码下载 TP 加速器"
+  },
+  "en": {
+    "brand": "TP VPN",
+    "url": "tpvpn.com",
+    "title": [
+      "Oceans away,",
+      "still connected"
+    ],
+    "lead": "A VPN for life abroad",
+    "body": "Shows, games, AI and business.\nOur own servers across Asia, Europe and the Americas.",
+    "follow": "Scan to get TP VPN"
+  }
+}

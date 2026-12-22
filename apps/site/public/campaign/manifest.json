@@ -1,0 +1,1155 @@
+{
+ "skins": {
+  "base": {
+   "files": {
+    "story": {
+     "href": "campaign/base/story.webp",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 44172,
+     "src": "13c2ecc720a2"
+    },
+    "xhs": {
+     "href": "campaign/base/xhs.webp",
+     "w": 1242,
+     "h": 1660,
+     "bytes": 46254,
+     "src": "a46fdb580635"
+    },
+    "square": {
+     "href": "campaign/base/square.webp",
+     "w": 1080,
+     "h": 1080,
+     "bytes": 33754,
+     "src": "39a53268409b"
+    },
+    "wide": {
+     "href": "campaign/base/wide.webp",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 40432,
+     "src": "fba8e2843df6"
+    },
+    "print": {
+     "href": "campaign/base/print.webp",
+     "w": 2480,
+     "h": 3508,
+     "bytes": 79674,
+     "src": "6c52847e64c4"
+    },
+    "wechat-cover": {
+     "href": "campaign/base/wechat-cover.webp",
+     "w": 1800,
+     "h": 766,
+     "bytes": 22594,
+     "src": "d4ef8940097d"
+    },
+    "wechat-thumb": {
+     "href": "campaign/base/wechat-thumb.webp",
+     "w": 800,
+     "h": 800,
+     "bytes": 18962,
+     "src": "6f50b9a318a1"
+    },
+    "wechat-card": {
+     "href": "campaign/base/wechat-card.webp",
+     "w": 1080,
+     "h": 1440,
+     "bytes": 39598,
+     "src": "9d6cc8ca7955"
+    },
+    "wechat-follow": {
+     "href": "campaign/base/wechat-follow.webp",
+     "w": 1080,
+     "h": 480,
+     "bytes": 20478,
+     "src": "c9fc9edc105f"
+    },
+    "wechat-divider": {
+     "href": "campaign/base/wechat-divider.webp",
+     "w": 1080,
+     "h": 160,
+     "bytes": 2546,
+     "src": "c6ab11c710f6"
+    }
+   },
+   "films": {
+    "film-tall": {
+     "href": "campaign/base/film-tall.mp4",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 1479587,
+     "src": "13fdf28faf95"
+    },
+    "film-wide": {
+     "href": "campaign/base/film-wide.mp4",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 1758523,
+     "src": "7b95e3713cee"
+    }
+   },
+   "article": {
+    "href": "campaign/base/wechat-article.html",
+    "bytes": 9941,
+    "src": "8d953c32c83c"
+   },
+   "zip": {
+    "href": "campaign/base/tp-base.zip",
+    "bytes": 2170761,
+    "count": 12,
+    "src": "a7db0c3b480d"
+   }
+  },
+  "xmas": {
+   "files": {
+    "story": {
+     "href": "campaign/xmas/story.webp",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 45690,
+     "src": "cb045e4af366"
+    },
+    "xhs": {
+     "href": "campaign/xmas/xhs.webp",
+     "w": 1242,
+     "h": 1660,
+     "bytes": 47966,
+     "src": "1c508d27f31e"
+    },
+    "square": {
+     "href": "campaign/xmas/square.webp",
+     "w": 1080,
+     "h": 1080,
+     "bytes": 35508,
+     "src": "51b548ce973c"
+    },
+    "wide": {
+     "href": "campaign/xmas/wide.webp",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 44338,
+     "src": "eee86979a4a6"
+    },
+    "print": {
+     "href": "campaign/xmas/print.webp",
+     "w": 2480,
+     "h": 3508,
+     "bytes": 83332,
+     "src": "3f61b202c012"
+    },
+    "wechat-cover": {
+     "href": "campaign/xmas/wechat-cover.webp",
+     "w": 1800,
+     "h": 766,
+     "bytes": 26154,
+     "src": "56cf4fc2dece"
+    },
+    "wechat-thumb": {
+     "href": "campaign/xmas/wechat-thumb.webp",
+     "w": 800,
+     "h": 800,
+     "bytes": 18884,
+     "src": "02919c22466a"
+    },
+    "wechat-card": {
+     "href": "campaign/xmas/wechat-card.webp",
+     "w": 1080,
+     "h": 1440,
+     "bytes": 40908,
+     "src": "1ff78e145cfa"
+    },
+    "wechat-follow": {
+     "href": "campaign/xmas/wechat-follow.webp",
+     "w": 1080,
+     "h": 480,
+     "bytes": 20814,
+     "src": "c07c0c5e4997"
+    },
+    "wechat-divider": {
+     "href": "campaign/xmas/wechat-divider.webp",
+     "w": 1080,
+     "h": 160,
+     "bytes": 4082,
+     "src": "bba65fc7a1ee"
+    }
+   },
+   "films": {
+    "film-tall": {
+     "href": "campaign/xmas/film-tall.mp4",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 2491718,
+     "src": "63a1c09a6419"
+    },
+    "film-wide": {
+     "href": "campaign/xmas/film-wide.mp4",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 3992507,
+     "src": "959b66c29114"
+    }
+   },
+   "article": {
+    "href": "campaign/xmas/wechat-article.html",
+    "bytes": 10128,
+    "src": "f4d1da754c4b"
+   },
+   "langs": {
+    "en": {
+     "story": {
+      "href": "campaign/xmas/en/story.webp",
+      "w": 1080,
+      "h": 1920,
+      "bytes": 38092,
+      "src": "c02acb8b0b51"
+     },
+     "xhs": {
+      "href": "campaign/xmas/en/xhs.webp",
+      "w": 1242,
+      "h": 1660,
+      "bytes": 41760,
+      "src": "81a8f8e7ae1b"
+     },
+     "square": {
+      "href": "campaign/xmas/en/square.webp",
+      "w": 1080,
+      "h": 1080,
+      "bytes": 33886,
+      "src": "6e38d59745b9"
+     },
+     "wide": {
+      "href": "campaign/xmas/en/wide.webp",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 41332,
+      "src": "6d63fc364f98"
+     },
+     "print": {
+      "href": "campaign/xmas/en/print.webp",
+      "w": 2480,
+      "h": 3508,
+      "bytes": 74100,
+      "src": "625eb95fc180"
+     },
+     "wechat-cover": {
+      "href": "campaign/xmas/en/wechat-cover.webp",
+      "w": 1800,
+      "h": 766,
+      "bytes": 23178,
+      "src": "bf83d6ae3f0f"
+     },
+     "wechat-thumb": {
+      "href": "campaign/xmas/en/wechat-thumb.webp",
+      "w": 800,
+      "h": 800,
+      "bytes": 14592,
+      "src": "b5a125edf7f1"
+     },
+     "wechat-card": {
+      "href": "campaign/xmas/en/wechat-card.webp",
+      "w": 1080,
+      "h": 1440,
+      "bytes": 35324,
+      "src": "4ae69d726771"
+     },
+     "wechat-follow": {
+      "href": "campaign/xmas/en/wechat-follow.webp",
+      "w": 1080,
+      "h": 480,
+      "bytes": 18100,
+      "src": "fe72437680f2"
+     },
+     "wechat-divider": {
+      "href": "campaign/xmas/en/wechat-divider.webp",
+      "w": 1080,
+      "h": 160,
+      "bytes": 4082,
+      "src": "bba65fc7a1ee"
+     }
+    }
+   },
+   "zip": {
+    "href": "campaign/xmas/tp-xmas.zip",
+    "bytes": 4662266,
+    "count": 22,
+    "src": "c8d9f5fd88a1"
+   }
+  },
+  "newyear": {
+   "files": {
+    "story": {
+     "href": "campaign/newyear/story.webp",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 45906,
+     "src": "1473f789800f"
+    },
+    "xhs": {
+     "href": "campaign/newyear/xhs.webp",
+     "w": 1242,
+     "h": 1660,
+     "bytes": 49350,
+     "src": "a2a378a28aea"
+    },
+    "square": {
+     "href": "campaign/newyear/square.webp",
+     "w": 1080,
+     "h": 1080,
+     "bytes": 35310,
+     "src": "a19d7d313d3e"
+    },
+    "wide": {
+     "href": "campaign/newyear/wide.webp",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 46126,
+     "src": "ae03b4111272"
+    },
+    "print": {
+     "href": "campaign/newyear/print.webp",
+     "w": 2480,
+     "h": 3508,
+     "bytes": 85004,
+     "src": "d29666d8c7d0"
+    },
+    "wechat-cover": {
+     "href": "campaign/newyear/wechat-cover.webp",
+     "w": 1800,
+     "h": 766,
+     "bytes": 25942,
+     "src": "64742b081fe9"
+    },
+    "wechat-thumb": {
+     "href": "campaign/newyear/wechat-thumb.webp",
+     "w": 800,
+     "h": 800,
+     "bytes": 16920,
+     "src": "cff5bdb5c29c"
+    },
+    "wechat-card": {
+     "href": "campaign/newyear/wechat-card.webp",
+     "w": 1080,
+     "h": 1440,
+     "bytes": 42954,
+     "src": "58a216081909"
+    },
+    "wechat-follow": {
+     "href": "campaign/newyear/wechat-follow.webp",
+     "w": 1080,
+     "h": 480,
+     "bytes": 20534,
+     "src": "ef1174037ac6"
+    },
+    "wechat-divider": {
+     "href": "campaign/newyear/wechat-divider.webp",
+     "w": 1080,
+     "h": 160,
+     "bytes": 3186,
+     "src": "8d49aa89ace4"
+    }
+   },
+   "films": {
+    "film-tall": {
+     "href": "campaign/newyear/film-tall.mp4",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 3431201,
+     "src": "c9b3ce35cd45"
+    },
+    "film-wide": {
+     "href": "campaign/newyear/film-wide.mp4",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 3736694,
+     "src": "1637fe009727"
+    }
+   },
+   "article": {
+    "href": "campaign/newyear/wechat-article.html",
+    "bytes": 10070,
+    "src": "59d0c7febc76"
+   },
+   "langs": {
+    "en": {
+     "story": {
+      "href": "campaign/newyear/en/story.webp",
+      "w": 1080,
+      "h": 1920,
+      "bytes": 41954,
+      "src": "b93df5c99d8f"
+     },
+     "xhs": {
+      "href": "campaign/newyear/en/xhs.webp",
+      "w": 1242,
+      "h": 1660,
+      "bytes": 44298,
+      "src": "9d17ccd98cd4"
+     },
+     "square": {
+      "href": "campaign/newyear/en/square.webp",
+      "w": 1080,
+      "h": 1080,
+      "bytes": 32288,
+      "src": "5734a70b9bd8"
+     },
+     "wide": {
+      "href": "campaign/newyear/en/wide.webp",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 42868,
+      "src": "40f096d7f21a"
+     },
+     "print": {
+      "href": "campaign/newyear/en/print.webp",
+      "w": 2480,
+      "h": 3508,
+      "bytes": 76028,
+      "src": "5cbd48772a04"
+     },
+     "wechat-cover": {
+      "href": "campaign/newyear/en/wechat-cover.webp",
+      "w": 1800,
+      "h": 766,
+      "bytes": 23614,
+      "src": "ddb518aa1787"
+     },
+     "wechat-thumb": {
+      "href": "campaign/newyear/en/wechat-thumb.webp",
+      "w": 800,
+      "h": 800,
+      "bytes": 14518,
+      "src": "ef45d5d0cbc5"
+     },
+     "wechat-card": {
+      "href": "campaign/newyear/en/wechat-card.webp",
+      "w": 1080,
+      "h": 1440,
+      "bytes": 38406,
+      "src": "d1b23ea78a45"
+     },
+     "wechat-follow": {
+      "href": "campaign/newyear/en/wechat-follow.webp",
+      "w": 1080,
+      "h": 480,
+      "bytes": 19202,
+      "src": "4ab0cf861b28"
+     },
+     "wechat-divider": {
+      "href": "campaign/newyear/en/wechat-divider.webp",
+      "w": 1080,
+      "h": 160,
+      "bytes": 3186,
+      "src": "8d49aa89ace4"
+     }
+    }
+   },
+   "zip": {
+    "href": "campaign/newyear/tp-newyear.zip",
+    "bytes": 4170448,
+    "count": 22,
+    "src": "8b52f9eec235"
+   }
+  },
+  "spring": {
+   "files": {
+    "story": {
+     "href": "campaign/spring/story.webp",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 42288,
+     "src": "919d2ef5eaf6"
+    },
+    "xhs": {
+     "href": "campaign/spring/xhs.webp",
+     "w": 1242,
+     "h": 1660,
+     "bytes": 44990,
+     "src": "b14f904e87a9"
+    },
+    "square": {
+     "href": "campaign/spring/square.webp",
+     "w": 1080,
+     "h": 1080,
+     "bytes": 31726,
+     "src": "f204b4fbd249"
+    },
+    "wide": {
+     "href": "campaign/spring/wide.webp",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 45250,
+     "src": "8801f051af13"
+    },
+    "print": {
+     "href": "campaign/spring/print.webp",
+     "w": 2480,
+     "h": 3508,
+     "bytes": 78870,
+     "src": "564f2440fad3"
+    },
+    "wechat-cover": {
+     "href": "campaign/spring/wechat-cover.webp",
+     "w": 1800,
+     "h": 766,
+     "bytes": 23130,
+     "src": "371166cc3e17"
+    },
+    "wechat-thumb": {
+     "href": "campaign/spring/wechat-thumb.webp",
+     "w": 800,
+     "h": 800,
+     "bytes": 14494,
+     "src": "9be2bc21a995"
+    },
+    "wechat-card": {
+     "href": "campaign/spring/wechat-card.webp",
+     "w": 1080,
+     "h": 1440,
+     "bytes": 37974,
+     "src": "d7001dae167b"
+    },
+    "wechat-follow": {
+     "href": "campaign/spring/wechat-follow.webp",
+     "w": 1080,
+     "h": 480,
+     "bytes": 18588,
+     "src": "e8fa8d5b5818"
+    },
+    "wechat-divider": {
+     "href": "campaign/spring/wechat-divider.webp",
+     "w": 1080,
+     "h": 160,
+     "bytes": 2872,
+     "src": "7d17e316dcc8"
+    }
+   },
+   "films": {
+    "film-tall": {
+     "href": "campaign/spring/film-tall.mp4",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 2439313,
+     "src": "0c6b62ba5379"
+    },
+    "film-wide": {
+     "href": "campaign/spring/film-wide.mp4",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 3554246,
+     "src": "316453def6fc"
+    }
+   },
+   "article": {
+    "href": "campaign/spring/wechat-article.html",
+    "bytes": 10060,
+    "src": "554d601b5bcd"
+   },
+   "langs": {
+    "en": {
+     "story": {
+      "href": "campaign/spring/en/story.webp",
+      "w": 1080,
+      "h": 1920,
+      "bytes": 38188,
+      "src": "7ea086673c26"
+     },
+     "xhs": {
+      "href": "campaign/spring/en/xhs.webp",
+      "w": 1242,
+      "h": 1660,
+      "bytes": 39650,
+      "src": "105fa66d08e9"
+     },
+     "square": {
+      "href": "campaign/spring/en/square.webp",
+      "w": 1080,
+      "h": 1080,
+      "bytes": 28250,
+      "src": "6c44063ccb89"
+     },
+     "wide": {
+      "href": "campaign/spring/en/wide.webp",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 41752,
+      "src": "dd9b5dbfaa3e"
+     },
+     "print": {
+      "href": "campaign/spring/en/print.webp",
+      "w": 2480,
+      "h": 3508,
+      "bytes": 71618,
+      "src": "81b8f7a1bd43"
+     },
+     "wechat-cover": {
+      "href": "campaign/spring/en/wechat-cover.webp",
+      "w": 1800,
+      "h": 766,
+      "bytes": 21034,
+      "src": "d9075ef9f75a"
+     },
+     "wechat-thumb": {
+      "href": "campaign/spring/en/wechat-thumb.webp",
+      "w": 800,
+      "h": 800,
+      "bytes": 12538,
+      "src": "00c5f068ed64"
+     },
+     "wechat-card": {
+      "href": "campaign/spring/en/wechat-card.webp",
+      "w": 1080,
+      "h": 1440,
+      "bytes": 34664,
+      "src": "ceebabb61898"
+     },
+     "wechat-follow": {
+      "href": "campaign/spring/en/wechat-follow.webp",
+      "w": 1080,
+      "h": 480,
+      "bytes": 17068,
+      "src": "24f96dd205b6"
+     },
+     "wechat-divider": {
+      "href": "campaign/spring/en/wechat-divider.webp",
+      "w": 1080,
+      "h": 160,
+      "bytes": 2872,
+      "src": "7d17e316dcc8"
+     }
+    }
+   },
+   "zip": {
+    "href": "campaign/spring/tp-spring.zip",
+    "bytes": 4049664,
+    "count": 22,
+    "src": "a47c93dfcbc1"
+   }
+  },
+  "lantern": {
+   "files": {
+    "story": {
+     "href": "campaign/lantern/story.webp",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 38622,
+     "src": "723c57db3a05"
+    },
+    "xhs": {
+     "href": "campaign/lantern/xhs.webp",
+     "w": 1242,
+     "h": 1660,
+     "bytes": 39870,
+     "src": "b806c88887c0"
+    },
+    "square": {
+     "href": "campaign/lantern/square.webp",
+     "w": 1080,
+     "h": 1080,
+     "bytes": 29600,
+     "src": "1c454aa9d090"
+    },
+    "wide": {
+     "href": "campaign/lantern/wide.webp",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 39342,
+     "src": "a301ae37b50a"
+    },
+    "print": {
+     "href": "campaign/lantern/print.webp",
+     "w": 2480,
+     "h": 3508,
+     "bytes": 69044,
+     "src": "015cf234fb06"
+    },
+    "wechat-cover": {
+     "href": "campaign/lantern/wechat-cover.webp",
+     "w": 1800,
+     "h": 766,
+     "bytes": 20012,
+     "src": "584c056373aa"
+    },
+    "wechat-thumb": {
+     "href": "campaign/lantern/wechat-thumb.webp",
+     "w": 800,
+     "h": 800,
+     "bytes": 12470,
+     "src": "11eda8d14c65"
+    },
+    "wechat-card": {
+     "href": "campaign/lantern/wechat-card.webp",
+     "w": 1080,
+     "h": 1440,
+     "bytes": 34544,
+     "src": "8368780503d2"
+    },
+    "wechat-follow": {
+     "href": "campaign/lantern/wechat-follow.webp",
+     "w": 1080,
+     "h": 480,
+     "bytes": 17896,
+     "src": "1b3934c06006"
+    },
+    "wechat-divider": {
+     "href": "campaign/lantern/wechat-divider.webp",
+     "w": 1080,
+     "h": 160,
+     "bytes": 2724,
+     "src": "5e9adb01e579"
+    }
+   },
+   "films": {
+    "film-tall": {
+     "href": "campaign/lantern/film-tall.mp4",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 2255195,
+     "src": "1140799ef646"
+    },
+    "film-wide": {
+     "href": "campaign/lantern/film-wide.mp4",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 2740404,
+     "src": "53b125953cee"
+    }
+   },
+   "article": {
+    "href": "campaign/lantern/wechat-article.html",
+    "bytes": 10059,
+    "src": "a314ee04ee6b"
+   },
+   "langs": {
+    "en": {
+     "story": {
+      "href": "campaign/lantern/en/story.webp",
+      "w": 1080,
+      "h": 1920,
+      "bytes": 37430,
+      "src": "8534a04a99d7"
+     },
+     "xhs": {
+      "href": "campaign/lantern/en/xhs.webp",
+      "w": 1242,
+      "h": 1660,
+      "bytes": 38266,
+      "src": "3c1215743edf"
+     },
+     "square": {
+      "href": "campaign/lantern/en/square.webp",
+      "w": 1080,
+      "h": 1080,
+      "bytes": 28310,
+      "src": "960128c327a7"
+     },
+     "wide": {
+      "href": "campaign/lantern/en/wide.webp",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 38850,
+      "src": "3e9084c5410c"
+     },
+     "print": {
+      "href": "campaign/lantern/en/print.webp",
+      "w": 2480,
+      "h": 3508,
+      "bytes": 67732,
+      "src": "29d1ea8f29ed"
+     },
+     "wechat-cover": {
+      "href": "campaign/lantern/en/wechat-cover.webp",
+      "w": 1800,
+      "h": 766,
+      "bytes": 19420,
+      "src": "9ee05ac8e645"
+     },
+     "wechat-thumb": {
+      "href": "campaign/lantern/en/wechat-thumb.webp",
+      "w": 800,
+      "h": 800,
+      "bytes": 11848,
+      "src": "56967e7ff6ce"
+     },
+     "wechat-card": {
+      "href": "campaign/lantern/en/wechat-card.webp",
+      "w": 1080,
+      "h": 1440,
+      "bytes": 33106,
+      "src": "1819f8462e27"
+     },
+     "wechat-follow": {
+      "href": "campaign/lantern/en/wechat-follow.webp",
+      "w": 1080,
+      "h": 480,
+      "bytes": 17478,
+      "src": "e2fffb9658c4"
+     },
+     "wechat-divider": {
+      "href": "campaign/lantern/en/wechat-divider.webp",
+      "w": 1080,
+      "h": 160,
+      "bytes": 2724,
+      "src": "5e9adb01e579"
+     }
+    }
+   },
+   "zip": {
+    "href": "campaign/lantern/tp-lantern.zip",
+    "bytes": 3300832,
+    "count": 22,
+    "src": "83989fe88f6e"
+   }
+  },
+  "bloom": {
+   "files": {
+    "story": {
+     "href": "campaign/bloom/story.webp",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 39852,
+     "src": "8fb0ca481391"
+    },
+    "xhs": {
+     "href": "campaign/bloom/xhs.webp",
+     "w": 1242,
+     "h": 1660,
+     "bytes": 41770,
+     "src": "636ace4322bc"
+    },
+    "square": {
+     "href": "campaign/bloom/square.webp",
+     "w": 1080,
+     "h": 1080,
+     "bytes": 30628,
+     "src": "86ffd2c9927a"
+    },
+    "wide": {
+     "href": "campaign/bloom/wide.webp",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 39778,
+     "src": "799cd399f260"
+    },
+    "print": {
+     "href": "campaign/bloom/print.webp",
+     "w": 2480,
+     "h": 3508,
+     "bytes": 70794,
+     "src": "021120c46285"
+    },
+    "wechat-cover": {
+     "href": "campaign/bloom/wechat-cover.webp",
+     "w": 1800,
+     "h": 766,
+     "bytes": 22262,
+     "src": "b0eb09ec3352"
+    },
+    "wechat-thumb": {
+     "href": "campaign/bloom/wechat-thumb.webp",
+     "w": 800,
+     "h": 800,
+     "bytes": 16266,
+     "src": "212cd8ab371c"
+    },
+    "wechat-card": {
+     "href": "campaign/bloom/wechat-card.webp",
+     "w": 1080,
+     "h": 1440,
+     "bytes": 35786,
+     "src": "c8e30aae225e"
+    },
+    "wechat-follow": {
+     "href": "campaign/bloom/wechat-follow.webp",
+     "w": 1080,
+     "h": 480,
+     "bytes": 19346,
+     "src": "fcc5faa79b50"
+    },
+    "wechat-divider": {
+     "href": "campaign/bloom/wechat-divider.webp",
+     "w": 1080,
+     "h": 160,
+     "bytes": 3444,
+     "src": "86b8c79489b8"
+    }
+   },
+   "films": {
+    "film-tall": {
+     "href": "campaign/bloom/film-tall.mp4",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 2123496,
+     "src": "ea89b5d03f25"
+    },
+    "film-wide": {
+     "href": "campaign/bloom/film-wide.mp4",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 2951012,
+     "src": "d83c5825c635"
+    }
+   },
+   "article": {
+    "href": "campaign/bloom/wechat-article.html",
+    "bytes": 9903,
+    "src": "f1f372a58e21"
+   },
+   "langs": {
+    "en": {
+     "story": {
+      "href": "campaign/bloom/en/story.webp",
+      "w": 1080,
+      "h": 1920,
+      "bytes": 35212,
+      "src": "0220aee86327"
+     },
+     "xhs": {
+      "href": "campaign/bloom/en/xhs.webp",
+      "w": 1242,
+      "h": 1660,
+      "bytes": 36474,
+      "src": "40aa3c0e3474"
+     },
+     "square": {
+      "href": "campaign/bloom/en/square.webp",
+      "w": 1080,
+      "h": 1080,
+      "bytes": 27316,
+      "src": "d51fecec407e"
+     },
+     "wide": {
+      "href": "campaign/bloom/en/wide.webp",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 35910,
+      "src": "a0c7eb2e7133"
+     },
+     "print": {
+      "href": "campaign/bloom/en/print.webp",
+      "w": 2480,
+      "h": 3508,
+      "bytes": 63358,
+      "src": "615acb96646c"
+     },
+     "wechat-cover": {
+      "href": "campaign/bloom/en/wechat-cover.webp",
+      "w": 1800,
+      "h": 766,
+      "bytes": 18318,
+      "src": "eb6612808010"
+     },
+     "wechat-thumb": {
+      "href": "campaign/bloom/en/wechat-thumb.webp",
+      "w": 800,
+      "h": 800,
+      "bytes": 12530,
+      "src": "b44c462896a5"
+     },
+     "wechat-card": {
+      "href": "campaign/bloom/en/wechat-card.webp",
+      "w": 1080,
+      "h": 1440,
+      "bytes": 31448,
+      "src": "9ce3fa31e4df"
+     },
+     "wechat-follow": {
+      "href": "campaign/bloom/en/wechat-follow.webp",
+      "w": 1080,
+      "h": 480,
+      "bytes": 16678,
+      "src": "5e4bc457a49d"
+     },
+     "wechat-divider": {
+      "href": "campaign/bloom/en/wechat-divider.webp",
+      "w": 1080,
+      "h": 160,
+      "bytes": 3444,
+      "src": "86b8c79489b8"
+     }
+    }
+   },
+   "zip": {
+    "href": "campaign/bloom/tp-bloom.zip",
+    "bytes": 3727514,
+    "count": 22,
+    "src": "ba202a6ebfb9"
+   }
+  },
+  "canton": {
+   "files": {
+    "story": {
+     "href": "campaign/canton/story.webp",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 44296,
+     "src": "7de17d53f311"
+    },
+    "xhs": {
+     "href": "campaign/canton/xhs.webp",
+     "w": 1242,
+     "h": 1660,
+     "bytes": 45922,
+     "src": "281ad9a94ada"
+    },
+    "square": {
+     "href": "campaign/canton/square.webp",
+     "w": 1080,
+     "h": 1080,
+     "bytes": 33342,
+     "src": "1a8a44e40e96"
+    },
+    "wide": {
+     "href": "campaign/canton/wide.webp",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 45618,
+     "src": "532e3182e80c"
+    },
+    "print": {
+     "href": "campaign/canton/print.webp",
+     "w": 2480,
+     "h": 3508,
+     "bytes": 80900,
+     "src": "c6a30c42dd71"
+    },
+    "wechat-cover": {
+     "href": "campaign/canton/wechat-cover.webp",
+     "w": 1800,
+     "h": 766,
+     "bytes": 23950,
+     "src": "20883fba1853"
+    },
+    "wechat-thumb": {
+     "href": "campaign/canton/wechat-thumb.webp",
+     "w": 800,
+     "h": 800,
+     "bytes": 15426,
+     "src": "77a1b4fb863c"
+    },
+    "wechat-card": {
+     "href": "campaign/canton/wechat-card.webp",
+     "w": 1080,
+     "h": 1440,
+     "bytes": 38964,
+     "src": "00f43d5dae82"
+    },
+    "wechat-follow": {
+     "href": "campaign/canton/wechat-follow.webp",
+     "w": 1080,
+     "h": 480,
+     "bytes": 20432,
+     "src": "d7621894a753"
+    },
+    "wechat-divider": {
+     "href": "campaign/canton/wechat-divider.webp",
+     "w": 1080,
+     "h": 160,
+     "bytes": 3006,
+     "src": "6575dd83b8a9"
+    }
+   },
+   "films": {
+    "film-tall": {
+     "href": "campaign/canton/film-tall.mp4",
+     "w": 1080,
+     "h": 1920,
+     "bytes": 2618203,
+     "src": "c81ca33c8134"
+    },
+    "film-wide": {
+     "href": "campaign/canton/film-wide.mp4",
+     "w": 1920,
+     "h": 1080,
+     "bytes": 3644620,
+     "src": "2643f5bd4386"
+    }
+   },
+   "article": {
+    "href": "campaign/canton/wechat-article.html",
+    "bytes": 10090,
+    "src": "59d97aa7f0ae"
+   },
+   "langs": {
+    "en": {
+     "story": {
+      "href": "campaign/canton/en/story.webp",
+      "w": 1080,
+      "h": 1920,
+      "bytes": 35070,
+      "src": "1b3406429ebf"
+     },
+     "xhs": {
+      "href": "campaign/canton/en/xhs.webp",
+      "w": 1242,
+      "h": 1660,
+      "bytes": 35896,
+      "src": "9ae8e76bb972"
+     },
+     "square": {
+      "href": "campaign/canton/en/square.webp",
+      "w": 1080,
+      "h": 1080,
+      "bytes": 26482,
+      "src": "72ab6899b2e9"
+     },
+     "wide": {
+      "href": "campaign/canton/en/wide.webp",
+      "w": 1920,
+      "h": 1080,
+      "bytes": 37130,
+      "src": "bf419e8a5eab"
+     },
+     "print": {
+      "href": "campaign/canton/en/print.webp",
+      "w": 2480,
+      "h": 3508,
+      "bytes": 63060,
+      "src": "e3d0910672e0"
+     },
+     "wechat-cover": {
+      "href": "campaign/canton/en/wechat-cover.webp",
+      "w": 1800,
+      "h": 766,
+      "bytes": 17806,
+      "src": "28e90adf8855"
+     },
+     "wechat-thumb": {
+      "href": "campaign/canton/en/wechat-thumb.webp",
+      "w": 800,
+      "h": 800,
+      "bytes": 10608,
+      "src": "348f21da1a0f"
+     },
+     "wechat-card": {
+      "href": "campaign/canton/en/wechat-card.webp",
+      "w": 1080,
+      "h": 1440,
+      "bytes": 31170,
+      "src": "c71a3f53dad2"
+     },
+     "wechat-follow": {
+      "href": "campaign/canton/en/wechat-follow.webp",
+      "w": 1080,
+      "h": 480,
+      "bytes": 16144,
+      "src": "8b4757130987"
+     },
+     "wechat-divider": {
+      "href": "campaign/canton/en/wechat-divider.webp",
+      "w": 1080,
+      "h": 160,
+      "bytes": 3006,
+      "src": "6575dd83b8a9"
+     }
+    }
+   },
+   "zip": {
+    "href": "campaign/canton/tp-canton.zip",
+    "bytes": 4013322,
+    "count": 22,
+    "src": "24cdf34b8f15"
+   }
+  }
+ }
+}

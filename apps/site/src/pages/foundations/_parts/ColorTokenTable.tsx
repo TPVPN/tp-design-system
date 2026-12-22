@@ -49,7 +49,7 @@ export function ColorTokenTable({ rows, caption, className }: { rows: ColorRow[]
         const isCopied = copied === entry.path;
         const transparent = value === 'transparent';
         return (
-          <tr key={entry.path} className="transition-colors hover:bg-bg-surface-hover">
+          <tr key={entry.path}>
             <td>
               <span
                 className={cn('inline-block size-7 rounded-sm ring-hairline', transparent && 'bg-checker')}

@@ -12,22 +12,29 @@ import {
   Download,
   History,
   LayoutGrid,
+  Image,
   Layers,
   Monitor,
   Shapes,
   type LucideIcon,
 } from 'lucide-react';
+import type { WorldName } from '@/lib/worlds';
 
 export const SITE = {
-  name: 'TP VPN Design System',
+  name: 'TP 品牌标准',
   shortName: 'TP VPN',
-  label: 'Design System',
-  version: '1.0.0',
+  product: 'TP 加速器',
+  label: '品牌标准',
+  slogan: '隔山海，不隔网',
+  version: '2.0.0',
+  updated: '2026-12-22',
+  origin: 'https://brand.tpvpn.com',
   github: 'https://github.com/TPVPN',
   year: 2026,
+  description: 'TP 加速器品牌标准：Logo、色彩、字体、节日皮肤、海报、公众号、版式与动效，附设计 Token、组件和素材下载。',
 } as const;
 
-export type SectionId = 'brand' | 'foundations' | 'components' | 'patterns' | 'platforms' | 'downloads' | 'changelog';
+export type SectionId = 'brand' | 'visual' | 'foundations' | 'components' | 'patterns' | 'platforms' | 'downloads' | 'changelog';
 
 export interface NavItem {
   path: string;
@@ -37,6 +44,8 @@ export interface NavItem {
   en: string;
   /** One-line summary of what the page covers (BRIEF §5) — shown on placeholders & overview cards */
   description?: string;
+  /** Picture of this page's header (defaults to the section's) */
+  world?: WorldName;
 }
 
 export interface NavSection {
@@ -48,10 +57,12 @@ export interface NavSection {
   icon: LucideIcon;
   /** Show in the 64px header nav */
   topNav: boolean;
+  /** Picture and flat colour of the section's page headers (src/lib/worlds.ts) */
+  world: WorldName;
   items: NavItem[];
 }
 
-export const HOME: NavItem = { path: '/', title: '概览', en: 'Overview' };
+export const HOME: NavItem = { path: '/', title: '首页', en: 'Home', description: SITE.description };
 
 export const NAV: readonly NavSection[] = [
   {
@@ -61,14 +72,31 @@ export const NAV: readonly NavSection[] = [
     path: '/brand/logo',
     icon: Shapes,
     topNav: true,
+    world: 'dawn',
     items: [
-      { path: '/brand/logo', title: 'Logo', en: 'Logo', description: '主 Logo、反白、堆叠、仅图形、单色；构成网格、安全空间、最小尺寸、禁用示例与下载。' },
-      { path: '/brand/app-icon', title: 'App Icon', en: 'App Icon', description: '1024 → 32 展示、iOS / Android / Web 规格表、maskable 安全区与下载。' },
-      { path: '/brand/color', title: '品牌色彩', en: 'Color', description: '主色（含 OKLCH）、5 条 11 阶色带、中性色、状态色、渐变板、70/20/10 使用比例与配色禁忌。' },
-      { path: '/brand/typography', title: '字体', en: 'Typography', description: 'Inter 展示、多语言样张、tabular 数字演示与字阶表。' },
-      { path: '/brand/voice', title: '语调与文案', en: 'Voice & Tone', description: '原则、可宣称 / 不可宣称能力表、五语言 UI 文案对照。' },
-      { path: '/brand/social', title: '社媒与主视觉', en: 'Social & Main KV', description: '四套 Light Mode KV、可编辑模板、尺寸与版式标准。' },
-      { path: '/brand/ai-guidelines', title: 'AI 设计标准', en: 'AI Design Guidelines', description: '可下载的品牌约束、提示词与 AI Agent 检查清单。' },
+      { path: '/brand/logo', title: 'Logo', en: 'Logo', description: '标识变体、构成、安全空间、最小尺寸、放在网点画面上的规则与下载。' },
+      { path: '/brand/app-icon', title: 'App Icon', en: 'App Icon', world: 'devices', description: 'iOS、Android、Web 图标规格，maskable 安全区与下载。' },
+      { path: '/brand/color', title: '品牌色彩', en: 'Color', world: 'ai', description: '品牌蓝、墨色、平涂色板、五条墨带、皮肤配色与对比度。' },
+      { path: '/brand/typography', title: '字体', en: 'Typography', world: 'stele', description: '标题 WDXL Lubrifont SC，正文 MiSans，拉丁 Allo，印地 Noto Sans Devanagari；字号阶梯与断行规则。' },
+      { path: '/brand/voice', title: '语调与文案', en: 'Voice', world: 'lighthouse', description: '标语、名称、短句规则、禁用词、不可承诺清单与节日日期写法。' },
+      { path: '/brand/ai-guidelines', title: 'AI 设计标准', en: 'AI Guidelines', world: 'tunnel', description: '给设计师和 AI Agent 的约束文件、提示词与验收清单。' },
+    ],
+  },
+  {
+    id: 'visual',
+    title: '主视觉',
+    en: 'Visuals',
+    path: '/brand/skins',
+    icon: Image,
+    topNav: true,
+    world: 'night',
+    items: [
+      { path: '/brand/skins', title: '节日皮肤库', en: 'Skins', world: 'night', description: '圣诞、元旦、春节、元宵、春日、广交会：每套皮肤的配色、主物件与素材。' },
+      { path: '/brand/posters', title: '海报标准', en: 'Posters', world: 'china', description: '海报尺寸、标题、信息条、二维码与安全区。' },
+      { path: '/brand/wechat', title: '公众号标准', en: 'WeChat', world: 'game', description: '头图、次图、分隔条、文末关注卡与转发图的规格。' },
+      { path: '/brand/layout', title: '版式标准', en: 'Layout', world: 'bridge', description: '画面、标题、白色信息条与平涂色块的排法。' },
+      { path: '/brand/motion', title: '动效标准', en: 'Motion', world: 'route', description: '镜头、物件、燕子与转场的动法和时长。' },
+      { path: '/brand/social', title: '社媒素材', en: 'Social', world: 'network', description: '社媒素材入口，以及 1.0 四张主视觉的归档。' },
     ],
   },
   {
@@ -78,6 +106,7 @@ export const NAV: readonly NavSection[] = [
     path: '/foundations/color',
     icon: Layers,
     topNav: true,
+    world: 'tunnel',
     items: [
       { path: '/foundations/color', title: '色彩 Token', en: 'Color Tokens', description: '语义 token 表（bg / fg / border / action / status / state / scene）：色块、名称、值、引用、说明、对比度；三层架构图。' },
       { path: '/foundations/typography', title: '字阶 Token', en: 'Type Scale', description: '每个角色实时渲染 + token 名 + CSS / Dart 片段。' },
@@ -95,6 +124,7 @@ export const NAV: readonly NavSection[] = [
     path: '/components',
     icon: Component,
     topNav: true,
+    world: 'frame',
     items: [
       { path: '/components', title: '组件总览', en: 'Overview', description: '全部组件的卡片网格。' },
       { path: '/components/button', title: '按钮', en: 'Button', description: '实时预览、代码、Props、Do / Don\'t 与 Flutter / iOS 提示。' },
@@ -124,6 +154,7 @@ export const NAV: readonly NavSection[] = [
     path: '/patterns/connection',
     icon: LayoutGrid,
     topNav: true,
+    world: 'route',
     items: [
       { path: '/patterns/connection', title: '连接流程', en: 'Connection', description: '三态时序、错误处理、计时、文案。' },
       { path: '/patterns/nodes', title: '节点列表', en: 'Nodes', description: '搜索 + 分组 + 延迟着色规则（<80 绿 / 80–180 黄 / >180 红）+ 空态。' },
@@ -138,6 +169,7 @@ export const NAV: readonly NavSection[] = [
     path: '/platforms',
     icon: Monitor,
     topNav: true,
+    world: 'devices',
     items: [
       { path: '/platforms', title: '平台接入', en: 'Platforms', description: 'Web（CSS / Tailwind）、Flutter（Dart）、iOS（Swift）、Android（Kotlin / XML）、Figma（Tokens Studio）代码块与文件下载。' },
       { path: '/platforms/ios', title: 'iOS 组件', en: 'iOS Components', description: '连接、节点、设置与原生 SwiftUI 参考。' },
@@ -152,6 +184,7 @@ export const NAV: readonly NavSection[] = [
     path: '/downloads',
     icon: Download,
     topNav: true,
+    world: 'bridge',
     items: [
       { path: '/downloads', title: '下载中心', en: 'Downloads', description: '品牌全包、Logo 包、App Icon 包、社交图、Token 全格式、字体、国旗包；每项显示大小与清单。' },
       { path: '/sitemap', title: '网站地图', en: 'Sitemap', description: '全部规范、组件、平台和素材入口。' },
@@ -164,7 +197,8 @@ export const NAV: readonly NavSection[] = [
     path: '/changelog',
     icon: History,
     topNav: false,
-    items: [{ path: '/changelog', title: '更新日志', en: 'Changelog', description: '版本记录，从 1.0.0 开始。' }],
+    world: 'relief',
+    items: [{ path: '/changelog', title: '更新日志', en: 'Changelog', description: '版本记录。' }],
   },
 ];
 
@@ -180,7 +214,7 @@ export function findNavItem(pathname: string): NavItem | undefined {
 }
 
 export function findSection(pathname: string): NavSection | undefined {
-  return NAV.find((s) => pathname === `/${s.id}` || pathname.startsWith(`/${s.id}/`));
+  return NAV.find((s) => s.items.some((i) => i.path === pathname)) ?? NAV.find((s) => pathname.startsWith(`/${s.id}/`));
 }
 
 export function siblings(pathname: string): { prev?: NavItem; next?: NavItem } {
@@ -189,9 +223,20 @@ export function siblings(pathname: string): { prev?: NavItem; next?: NavItem } {
   return { prev: DOC_ITEMS[i - 1], next: DOC_ITEMS[i + 1] };
 }
 
-/** `Logo · TP VPN Design System` */
+/** Picture of a page's header. */
+export function worldFor(pathname: string): WorldName {
+  return findNavItem(pathname)?.world ?? findSection(pathname)?.world ?? 'dawn';
+}
+
+export function pageDescription(pathname: string): string {
+  if (pathname === '/') return SITE.description;
+  const item = findNavItem(pathname);
+  return item ? `${item.title}：${item.description ?? ''}TP 加速器（TP VPN）品牌标准。` : '这个地址没有对应的页面。';
+}
+
+/** `Logo · TP 品牌标准` */
 export function pageTitle(pathname: string): string {
-  if (pathname === '/') return SITE.name;
+  if (pathname === '/') return `${SITE.name}｜${SITE.product} TP VPN`;
   const item = findNavItem(pathname);
   return item ? `${item.title} · ${SITE.name}` : `未找到页面 · ${SITE.name}`;
 }
@@ -211,6 +256,11 @@ const loaders: Record<string, PageLoader> = {
   '/brand/color': () => import('@/pages/brand/Color'),
   '/brand/typography': () => import('@/pages/brand/Typography'),
   '/brand/voice': () => import('@/pages/brand/Voice'),
+  '/brand/skins': () => import('@/pages/brand/Skins'),
+  '/brand/posters': () => import('@/pages/brand/Posters'),
+  '/brand/wechat': () => import('@/pages/brand/Wechat'),
+  '/brand/layout': () => import('@/pages/brand/Layout'),
+  '/brand/motion': () => import('@/pages/brand/Motion'),
   '/brand/social': () => import('@/pages/brand/Social'),
   '/brand/ai-guidelines': () => import('@/pages/brand/AIGuidelines'),
 
@@ -260,10 +310,13 @@ export const PAGES: Record<string, LazyExoticComponent<ComponentType>> = Object.
   Object.entries(loaders).map(([path, load]) => [path, lazy(load)]),
 );
 
-/** Warm a page chunk (used on hover/focus of nav links). */
-export function preloadPage(path: string): void {
-  void loaders[path]?.();
+/** Warm a page chunk (used on hover/focus of nav links, and before hydration). */
+export function preloadPage(path: string): Promise<unknown> | undefined {
+  return loaders[path]?.();
 }
+
+/** Every page of the site, home first. */
+export const ALL_PATHS: readonly string[] = [HOME.path, ...DOC_ITEMS.map((i) => i.path)];
 
 if (import.meta.env.DEV) {
   for (const item of [HOME, ...DOC_ITEMS]) {

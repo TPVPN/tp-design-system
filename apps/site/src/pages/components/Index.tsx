@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { motion } from 'motion/react';
 import { ArrowUpRight, CircleCheck, Globe, Home, User } from 'lucide-react';
 import {
   Button,
@@ -27,7 +26,6 @@ import {
 import { NAV, type NavItem } from '@/app/routes';
 import { CodeBlock, Grid, PageHeader, Prose, Section } from '@/components/docs';
 import { cn } from '@/lib/cn';
-import { useReveal, VIEWPORT_ONCE } from '@/lib/motion';
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                 */
@@ -295,18 +293,16 @@ function previewFor(path: string): PreviewSpec {
 /* ------------------------------------------------------------------ */
 
 function ComponentCard({ item }: { item: NavItem }) {
-  const { item: variants } = useReveal();
   const preview = previewFor(item.path);
   return (
-    <motion.article
-      variants={variants}
+    <article
       className="group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-border-default bg-bg-surface shadow-level-1 transition-[box-shadow,border-color,transform] duration-300 ease-emphasized hover:-translate-y-0.5 hover:border-border-strong hover:shadow-level-2 has-[a:focus-visible]:shadow-focus"
     >
       {/* Decorative live preview — inert so the nested controls never receive focus. */}
       <div
         inert
         aria-hidden
-        className={cn('relative flex h-40 items-center justify-center overflow-hidden border-b border-border-subtle bg-bg-canvas px-5', preview.stage)}
+        className={cn('app-scope relative flex h-40 items-center justify-center overflow-hidden border-b border-border-subtle bg-bg-canvas px-5', preview.stage)}
       >
         {preview.node}
       </div>
@@ -325,20 +321,19 @@ function ComponentCard({ item }: { item: NavItem }) {
           aria-hidden
         />
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 function CardGrid({ items }: { items: readonly NavItem[] }) {
-  const { container } = useReveal({ stagger: 0.05 });
   return (
-    <motion.div variants={container} initial="hidden" whileInView="show" viewport={VIEWPORT_ONCE}>
+    <div>
       <Grid cols={2}>
         {items.map((item) => (
           <ComponentCard key={item.path} item={item} />
         ))}
       </Grid>
-    </motion.div>
+    </div>
   );
 }
 

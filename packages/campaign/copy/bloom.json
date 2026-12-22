@@ -1,0 +1,19 @@
+{
+  "zh": {
+    "brand": "TP 加速器",
+    "title": ["春风度", "万重山"],
+    "lead": "人在远方，线在手里",
+    "body": "看国内的花，追国内的剧，和家里视频。\n自有节点覆盖亚洲、欧洲与美洲。",
+    "url": "tpvpn.com",
+    "follow": "扫码下载 TP 加速器"
+  },
+  "en": {
+    "brand": "TP VPN",
+    "title": ["Over the", "hills"],
+    "titleScale": 0.86,
+    "lead": "Far away, still on the line",
+    "body": "Watch, call and play with people back home.\nOur own servers in Asia, Europe and the Americas.",
+    "url": "tpvpn.com",
+    "follow": "Scan to get TP VPN"
+  }
+}

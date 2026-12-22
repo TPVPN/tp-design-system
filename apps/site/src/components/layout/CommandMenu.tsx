@@ -11,7 +11,6 @@ import {
 } from '@tpvpn/ui/components/ui/command';
 import { NAV, SITE } from '@/app/routes';
 import { GitHubMark } from '@/components/brand/GitHubMark';
-import { Kbd } from '@/components/docs/Kbd';
 
 /** ⌘K / Ctrl+K toggles the palette. */
 export function useCommandMenu() {
@@ -30,7 +29,7 @@ export function useCommandMenu() {
 }
 
 const itemClass =
-  'gap-2.5 rounded-sm px-2.5 py-2 text-sm text-fg-primary data-[selected=true]:bg-blue-50 data-[selected=true]:text-blue-700 [&_svg]:text-fg-muted data-[selected=true]:[&_svg]:text-blue-600';
+  'gap-3 rounded-[10px] px-3 py-2.5 text-[16px] text-fg-primary data-[selected=true]:bg-[var(--ink)] data-[selected=true]:text-white [&_svg]:text-current data-[selected=true]:[&_svg]:!text-white';
 
 export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const navigate = useNavigate();
@@ -43,26 +42,24 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
     <CommandDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="搜索文档"
-      description="输入页面、组件或 Token 名称，回车打开"
+      title="搜索"
+      description="输入页面、组件或 Token 名称"
       showCloseButton={false}
-      className="top-[12%] max-w-[calc(100%-2rem)] translate-y-0 overflow-hidden rounded-2xl border-border-default bg-bg-surface p-0 shadow-level-4 sm:max-w-[600px]"
+      className="site top-[10%] max-w-[calc(100%-1.5rem)] translate-y-0 overflow-hidden rounded-[20px] border-[3px] border-[var(--ink)] p-0 sm:max-w-[620px]"
     >
-      <CommandInput placeholder="搜索页面、组件、Token…" className="h-12 text-[15px]" />
-      <CommandList className="max-h-[min(60vh,440px)] px-1 pb-1">
+      <CommandInput placeholder="搜索页面、组件、Token…" className="h-14 text-[17px]" />
+      <CommandList className="max-h-[min(60vh,440px)] px-2 pb-2">
         <CommandEmpty className="py-10 text-sm text-fg-muted">没有匹配的结果</CommandEmpty>
-        <CommandGroup heading="概览">
-          <CommandItem value="概览 overview home /" onSelect={() => go('/')} className={itemClass}>
+        <CommandGroup heading="首页">
+          <CommandItem value="首页 概览 home" onSelect={() => go('/')} className={itemClass}>
             <Home />
-            <span>概览</span>
-            <span className="text-fg-muted">Overview</span>
-            <span className="ml-auto font-mono text-[11px] text-fg-muted">/</span>
+            <span>首页</span>
           </CommandItem>
         </CommandGroup>
         {NAV.map((section) => {
           const Icon = section.icon;
           return (
-            <CommandGroup key={section.id} heading={`${section.title} · ${section.en}`}>
+            <CommandGroup key={section.id} heading={section.title}>
               {section.items.map((item) => (
                 <CommandItem
                   key={item.path}
@@ -72,8 +69,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
                 >
                   <Icon />
                   <span>{item.title}</span>
-                  <span className="text-fg-muted">{item.en}</span>
-                  <span className="ml-auto hidden font-mono text-[11px] text-fg-muted sm:inline">{item.path}</span>
+                  <span className="ml-auto text-[14px] opacity-70">{item.en}</span>
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -94,19 +90,6 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
           </CommandItem>
         </CommandGroup>
       </CommandList>
-      <div className="flex items-center gap-4 border-t border-border-subtle bg-bg-canvas px-4 py-2 text-[11px] text-fg-muted">
-        <span className="flex items-center gap-1.5">
-          <Kbd>↑</Kbd>
-          <Kbd>↓</Kbd> 选择
-        </span>
-        <span className="flex items-center gap-1.5">
-          <Kbd>↵</Kbd> 打开
-        </span>
-        <span className="flex items-center gap-1.5">
-          <Kbd>Esc</Kbd> 关闭
-        </span>
-        <span className="ml-auto hidden sm:inline">TP VPN Design System</span>
-      </div>
     </CommandDialog>
   );
 }
